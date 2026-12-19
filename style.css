@@ -1,5 +1,5 @@
 
-/* CARDONIOR - COMPLETE WEBSITE DESIGN */
+/* CARDONIOR - RESPONSIVE WEBSITE DESIGN */
 
 * {
   box-sizing: border-box;
@@ -21,6 +21,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -54,6 +55,16 @@ textarea {
 
 button {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
 }
 
 h1, h2, h3, h4 {
@@ -123,6 +134,7 @@ p {
   text-decoration: none;
   padding: 10px;
   border-radius: 7px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .navigation a:hover {
@@ -178,10 +190,12 @@ button.primary {
   display: inline-block;
   text-decoration: none;
   text-align: center;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .primary:hover {
   background: #16b997;
+  transform: translateY(-1px);
 }
 
 .balance,
@@ -325,6 +339,15 @@ textarea:focus {
   margin-bottom: 15px;
 }
 
+.notice {
+  background: #172b43;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 18px 0;
+  color: var(--muted);
+}
+
 footer {
   text-align: center;
   padding: 35px 18px;
@@ -340,14 +363,6 @@ footer h2 {
 footer a {
   display: inline-block;
   margin: 5px;
-}
-
-.notice {
-  background: #172b43;
-  border: 1px solid var(--border);
-  padding: 15px;
-  border-radius: 10px;
-  margin: 18px 0;
 }
 
 table {
@@ -437,5 +452,18 @@ th, td {
 
   .container {
     padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
