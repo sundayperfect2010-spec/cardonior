@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Gift Card Rates | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 35px 0 20px; }
+    .rate-tools {
+      background: #111e30;
+      padding: 18px;
+      border-radius: 14px;
+      margin-top: 20px;
+    }
+    .rate-tools input,
+    .rate-tools select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      background: #08111f;
+      color: white;
+      border: 1px solid #26364c;
+      border-radius: 9px;
+    }
+    .rate-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
+    .rate-card {
+      background: #111e30;
+      border: 1px solid #26364c;
+      padding: 18px;
+      border-radius: 12px;
+    }
+    .rate-card h3 { margin-bottom: 7px; }
+    .rate-card p { color: #aab8ca; font-size: 14px; }
+    .status {
+      display: inline-block;
+      margin-top: 10px;
+      background: #44351a;
+      color: #f6d28a;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+    .notice {
+      background: #172b43;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">CARDONIOR RATE CENTRE</p>
+    <h1>Gift Card Rates</h1>
+    <p>Explore gift-card brands and their rate information.</p>
+  </section>
+
+  <section class="rate-tools">
+    <h2>Find a Rate</h2>
+
+    <label for="search">Search brand</label>
+    <input type="search" id="search"
+      placeholder="Search Amazon, Apple, Steam...">
+
+    <label for="country">Choose country</label>
+    <select id="country">
+      <option value="all">All countries</option>
+      <option>United States</option>
+      <option>United Kingdom</option>
+      <option>Canada</option>
+      <option>Australia</option>
+      <option>Germany</option>
+      <option>France</option>
+      <option>India</option>
+      <option>Japan</option>
+      <option>South Africa</option>
+    </select>
+  </section>
+
+  <section class="features">
+    <h2>Available Rate Information</h2>
+
+    <div class="rate-list" id="rateList">
+
+      <article class="rate-card"
+        data-brand="amazon"
+        data-country="United States United Kingdom Canada Germany">
+        <h3>Amazon</h3>
+        <p>Shopping gift card</p>
+        <p>Rate: Not yet verified</p>
+        <span class="status">Awaiting verified rate</span>
+      </article>
+
+      <article class="rate-card"
+        data-brand="apple"
+        data-country="United States United Kingdom Canada Australia">
+        <h3>Apple</h3>
+        <p>Digital gift card</p>
+        <p>Rate: Not yet verified</p>
+        <span class="status">Awaiting verified rate</span>
+      </article>
+
+      <article class="rate-card"
+        data-brand="google play"
+        data-country="United States United Kingdom Canada Australia">
+        <h3>Google Play</h3>
+        <p>Entertainment gift card</p>
+        <p>Rate: Not yet verified</p>
+        <span class="status">Awaiting verified rate</span>
+      </article>
+
+      <article class="rate-card"
+        data-brand="steam"
+        data-country="United States United Kingdom Canada Australia">
+        <h3>Steam</h3>
+        <p>Gaming gift card</p>
+        <p>Rate: Not yet verified</p>
+        <span class="status">Awaiting verified rate</span>
+      </article>
+
+      <article class="rate-card"
+        data-brand="playstation"
+        data-country="United States United Kingdom Canada Australia">
+        <h3>PlayStation</h3>
+        <p>Gaming gift card</p>
+        <p>Rate: Not yet verified</p>
+        <span class="status">Awaiting verified rate</span>
+      </article>
+
+      <article class="rate-card"
+        data-brand="xbox"
+        data-country="United States United Kingdom Canada Australia">
+        <h3>Xbox</h3>
+        <p>Gaming gift card</p>
+        <p>Rate: Not yet verified</p>
+        <span class="status">Awaiting verified rate</span>
+      </article>
+
+    </div>
+
+    <p id="emptyMessage" hidden>No matching rate information found.</p>
+  </section>
+
+  <section class="notice">
+    <h3>About Our Rates</h3>
+    <p>
+      Gift-card rates are different from ordinary currency
+      exchange rates. They depend on brand, country, card
+      type and market conditions. Cardonior will display
+      actual quotes only when verified rate information
+      is available.
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="sell.html">Sell Cards</a> |
+      <a href="help.html">Help</a>
+    </p>
+    <small>Development prototype · Rates are not live</small>
+  </footer>
+
+</main>
+
+<script>
+  const search = document.getElementById("search");
+  const country = document.getElementById("country");
+  const cards = document.querySelectorAll(".rate-card");
+  const empty = document.getElementById("emptyMessage");
+
+  function filterRates() {
+    const term = search.value.toLowerCase().trim();
+    const selectedCountry = country.value;
+    let visible = 0;
+
+    cards.forEach(card => {
+      const matchesBrand = card.dataset.brand.includes(term);
+      const matchesCountry =
+        selectedCountry === "all" ||
+        card.dataset.country.includes(selectedCountry);
+
+      card.hidden = !(matchesBrand && matchesCountry);
+      if (!card.hidden) visible++;
+    });
+
+    empty.hidden = visible !== 0;
+  }
+
+  search.addEventListener("input", filterRates);
+  country.addEventListener("change", filterRates);
+
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
+
+</body>
+</html>
