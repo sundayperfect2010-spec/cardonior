@@ -4,315 +4,151 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Cardonior | Gift Card Exchange</title>
+  <title>Cardonior | Gift Card Trading</title>
 
-<style>
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-
-font-family:Arial,sans-serif;
-
-background:#080e1a;color:#fff;
-
-padding:20px;max-width:650px;margin:auto;
-
-}
-
-header{
-
-display:flex;justify-content:space-between;
-
-align-items:center;margin:12px 0 35px;
-
-}
-
-.logo{font-size:27px;font-weight:800;color:#55d6a0}
-
-.logo span{color:white}
-
-.tag{color:#9aa8bb;font-size:12px}
-
-h1{font-size:29px;margin-bottom:12px}
-
-.subtitle{color:#9aa8bb;line-height:1.6}
-
-.balance{
-
-background:linear-gradient(135deg,#173c36,#102b38);
-
-padding:25px;border-radius:20px;margin:25px 0;
-
-}
-
-.balance small{color:#b9d9d0}
-
-.amount{font-size:34px;font-weight:bold;margin:14px 0}
-
-.demo{font-size:11px;color:#b9d9d0}
-
-.actions{display:flex;gap:12px;margin-top:20px}
-
-button{
-
-border:0;padding:13px 18px;border-radius:10px;
-
-background:#55d6a0;color:#071810;
-
-font-weight:bold;cursor:pointer;
-
-}
-
-button.secondary{background:#263347;color:white}
-
-.section{margin:30px 0}
-
-.section h2{font-size:20px;margin-bottom:17px}
-
-.cards{
-
-display:grid;grid-template-columns:repeat(2,1fr);
-
-gap:13px;
-
-}
-
-.card{
-
-background:#141e2e;border:1px solid #27364b;
-
-padding:17px;border-radius:15px;
-
-}
-
-.flag{font-size:26px;margin-bottom:12px}
-
-.card h3{font-size:15px;margin-bottom:6px}
-
-.card p{font-size:12px;color:#9aa8bb}
-
-form{
-
-background:#141e2e;padding:20px;
-
-border-radius:18px;border:1px solid #27364b;
-
-}
-
-label{display:block;margin:16px 0 8px;color:#c4cede;font-size:13px}
-
-input,select{
-
-width:100%;padding:14px;border-radius:10px;
-
-border:1px solid #34445a;background:#0b1422;
-
-color:white;font-size:15px;
-
-}
-
-.result{
-
-margin-top:20px;background:#0b2824;
-
-padding:18px;border-radius:12px;
-
-}
-
-.result small{color:#9bbdb0}
-
-.result h2{color:#55d6a0;margin-top:8px}
-
-.notice{font-size:11px;color:#9aa8bb;line-height:1.6;margin-top:12px}
-
-footer{text-align:center;color:#64748b;font-size:12px;padding:30px 0}
-
-</style>
+  <link rel="stylesheet" href="style.css">
 
 </head>
 
 <body>
 
-<header>
+<header class="header">
 
-<div>
+  <h2>Cardonior<span>.</span></h2>
 
-<div class="logo">card<span>onior</span></div>
-
-<div class="tag">GLOBAL GIFT CARD EXCHANGE</div>
-
-</div>
-
-<div>🌍</div>
+  <button class="menu">☰</button>
 
 </header>
 
-<h1>Welcome to Cardonior</h1>
+<main class="container">
 
-<p class="subtitle">Your global gift card exchange dashboard. Explore gift cards from different countries and view estimated values in Nigerian Naira.</p>
+  <section class="welcome">
 
-<div class="balance">
+    <p class="tag">YOUR GLOBAL GIFT CARD PLATFORM</p>
 
-<small>DEMO WALLET BALANCE</small>
+    <h1>Trade Gift Cards.<br><span>Get Paid in Naira.</span></h1>
 
-<div class="amount">₦0.00</div>
+    <p>Exchange gift cards from supported countries and view their estimated value in Nigerian Naira.</p>
 
-<div class="demo">Private preview · No real funds</div>
+    <button class="primary" onclick="showTrade()">Start Trading</button>
 
-<div class="actions">
+  </section>
 
-<button onclick="document.getElementById('trade').scrollIntoView({behavior:'smooth'})">Explore Trading</button>
+  <section class="balance">
 
-<button class="secondary" onclick="alert('Wallet is a demo feature.')">My Wallet</button>
+    <p>DEMO WALLET BALANCE</p>
 
-</div>
+    <h2 id="balance">₦0.00</h2>
 
-</div>
+    <small>Private prototype · Simulated balance</small>
 
-<div class="section">
+  </section>
 
-<h2>Supported Gift Cards</h2>
+  <section class="trade" id="trade">
 
-<div class="cards">
+    <h2>Trade a Gift Card</h2>
 
-<div class="card"><div class="flag">🇺🇸</div><h3>USA Gift Cards</h3><p>Amazon, Apple, Google Play</p></div>
+    <label>Choose country</label>
 
-<div class="card"><div class="flag">🇬🇧</div><h3>UK Gift Cards</h3><p>Amazon, Apple, Steam</p></div>
+    <select id="country">
 
-<div class="card"><div class="flag">🇨🇦</div><h3>Canada Gift Cards</h3><p>Amazon, Apple, Google Play</p></div>
+      <option value="">Select country</option>
 
-<div class="card"><div class="flag">🇦🇺</div><h3>Australia Gift Cards</h3><p>Amazon, Apple, Steam</p></div>
+      <option>United States</option>
 
-<div class="card"><div class="flag">🇩🇪</div><h3>Germany Gift Cards</h3><p>Amazon, Apple, Steam</p></div>
+      <option>United Kingdom</option>
 
-<div class="card"><div class="flag">🌍</div><h3>More Countries</h3><p>International gift cards</p></div>
+      <option>Canada</option>
 
-</div>
+      <option>Australia</option>
 
-</div>
+      <option>Germany</option>
 
-<div class="section" id="trade">
+      <option>France</option>
 
-<h2>Gift Card Calculator</h2>
+    </select>
 
-<p class="subtitle">Estimate the Naira value of a gift card.</p>
+    <label>Choose gift card</label>
 
-<form onsubmit="calculate(event)">
+    <select id="card">
 
-<label>Choose country</label>
+      <option value="">Select gift card</option>
 
-<select id="country">
+      <option>Amazon</option>
 
-<option>United States</option>
+      <option>Apple</option>
 
-<option>United Kingdom</option>
+      <option>Steam</option>
 
-<option>Canada</option>
+      <option>Google Play</option>
 
-<option>Australia</option>
+      <option>iTunes</option>
 
-<option>Germany</option>
+      <option>Walmart</option>
 
-</select>
+      <option>Razer Gold</option>
 
-<label>Choose gift card</label>
+      <option>eBay</option>
 
-<select id="gift">
+    </select>
 
-<option>Amazon</option>
+    <label>Gift card value</label>
 
-<option>Apple</option>
+    <input type="number" id="amount" placeholder="Enter card value">
 
-<option>Google Play</option>
+    <button class="primary" onclick="calculateTrade()">Calculate Estimated Value</button>
 
-<option>Steam</option>
+    <div id="result"></div>
 
-<option>Razer Gold</option>
+  </section>
 
-</select>
+  <section class="features">
 
-<label>Card value (USD equivalent)</label>
+    <h2>Why Cardonior?</h2>
 
-<input type="number" id="value" min="1" placeholder="Enter card value">
+    <div class="feature">
 
-<label>Demo exchange rate (₦ per USD)</label>
+      <h3>🌍 Global Coverage</h3>
 
-<input type="number" id="rate" min="1" value="1500">
+      <p>Designed for gift cards from supported countries worldwide.</p>
 
-<button type="submit" style="width:100%;margin-top:20px">Calculate Estimate</button>
+    </div>
 
-<div class="result">
+    <div class="feature">
 
-<small>ESTIMATED VALUE</small>
+      <h3>₦ Nigerian Naira</h3>
 
-<h2 id="result">₦0.00</h2>
+      <p>All displayed estimates are converted into Naira.</p>
 
-<p class="notice">Illustrative calculation only. This is not a live exchange rate or a confirmed trading offer.</p>
+    </div>
 
-</div>
+    <div class="feature">
 
-</form>
+      <h3>🔐 Private Platform</h3>
 
-</div>
+      <p>Your private development dashboard.</p>
 
-<div class="section">
+    </div>
 
-<h2>Why Cardonior?</h2>
+  </section>
 
-<div class="card">
+  <footer>
 
-<p>🌍 International gift card support</p><br>
+    <h2>Cardonior.</h2>
 
-<p>💱 Naira-based value estimates</p><br>
+    <p>Global Gift Card Trading</p>
 
-<p>🔐 Private dashboard design</p><br>
+    <small>Private development prototype</small>
 
-<p>📊 Simple trading interface</p>
+  </footer>
 
-</div>
+</main>
 
-</div>
-
-<footer>
-
-CARDONIOR © 2026<br>
-
-Global Gift Card Exchange · Private Preview
-
-</footer>
-
-<script>
-
-function calculate(event){
-
-event.preventDefault();
-
-const value=Number(document.getElementById('value').value);
-
-const rate=Number(document.getElementById('rate').value);
-
-if(value<=0||rate<=0){
-
-alert('Please enter valid numbers.');
-
-return;
-
-}
-
-const total=value*rate;
-
-document.getElementById('result').textContent=
-
-'₦'+total.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
-
-}
-
-</script>
+<script src="app.js"></script>
 
 </body>
 
