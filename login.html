@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Login | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-wrapper {
+      max-width: 460px;
+      margin: 55px auto;
+      padding: 25px;
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 15px;
+    }
+    .login-wrapper h1 { margin-bottom: 10px; }
+    .muted { color: #aab8ca; font-size: 14px; }
+    .login-wrapper label { display: block; margin-top: 20px; }
+    .login-wrapper input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      background: #08111f;
+      color: white;
+      border: 1px solid #26364c;
+      border-radius: 9px;
+    }
+    .login-wrapper button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #2d8cff;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+    .notice {
+      background: #172b43;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="login-wrapper">
+    <p class="tag">WELCOME BACK</p>
+    <h1>Login to Cardonior</h1>
+    <p class="muted">
+      This is a demonstration screen. Real account access
+      is not available yet.
+    </p>
+
+    <form id="loginForm">
+      <label for="email">Email Address</label>
+      <input type="email" id="email"
+        placeholder="Enter a demo email" required>
+
+      <button type="submit">Continue to Demo</button>
+    </form>
+
+    <p id="message" class="muted" style="margin-top:15px;"></p>
+
+    <div class="notice">
+      <strong>Demo only</strong>
+      <p class="muted">
+        No password is requested or stored. This page does
+        not authenticate users or create accounts.
+      </p>
+    </div>
+
+    <p style="margin-top:20px;">
+      <a href="index.html">← Back to Home</a>
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p>International Gift Card Platform</p>
+    <small>Development prototype</small>
+  </footer>
+</main>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+  });
+
+  document.getElementById("loginForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    document.getElementById("message").textContent =
+      "Demo mode only. Real login is not available yet.";
+  });
+</script>
+
+</body>
+</html>
