@@ -1,38 +1,89 @@
 
+/* CARDONIOR - COMPLETE WEBSITE DESIGN */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+:root {
+  --background: #08111f;
+  --surface: #101d30;
+  --card: #13233a;
+  --border: #263951;
+  --primary: #20d6b1;
+  --blue: #2878e5;
+  --white: #ffffff;
+  --muted: #b9c6d8;
+}
+
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: Arial, sans-serif;
-  background: #08111f;
-  color: #ffffff;
+  background: var(--background);
+  color: var(--white);
   line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+p {
+  overflow-wrap: anywhere;
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 6%;
-  background: #101d30;
+  gap: 15px;
+  padding: 16px 6%;
+  background: var(--surface);
   position: sticky;
   top: 0;
-  z-index: 100;
-  border-bottom: 1px solid #263951;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border);
 }
 
 .logo {
-  color: #20d6b1;
+  color: var(--primary);
   font-size: 25px;
   font-weight: bold;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .logo span {
@@ -40,13 +91,12 @@ body {
 }
 
 .menu {
-  background: #20d6b1;
-  color: #08111f;
+  background: var(--primary);
+  color: var(--background);
   border: none;
   padding: 10px 15px;
   border-radius: 8px;
   font-size: 20px;
-  cursor: pointer;
 }
 
 .navigation {
@@ -55,70 +105,79 @@ body {
   top: 100%;
   left: 0;
   width: 100%;
-  background: #101d30;
-  padding: 15px 6%;
-  border-top: 1px solid #263951;
+  max-height: 75vh;
+  overflow-y: auto;
+  background: var(--surface);
+  padding: 18px 6%;
+  border-top: 1px solid var(--border);
 }
 
 .navigation.open {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .navigation a {
   color: white;
   text-decoration: none;
-  padding: 8px;
+  padding: 10px;
+  border-radius: 7px;
 }
 
 .navigation a:hover {
-  color: #20d6b1;
+  color: var(--primary);
+  background: var(--card);
 }
 
 .container {
   width: 100%;
-  overflow: hidden;
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 18px;
 }
 
 .welcome {
   padding: 75px 6%;
   text-align: center;
-  background: linear-gradient(145deg, #101d30, #08111f);
+  background: linear-gradient(145deg, var(--surface), var(--background));
+}
+
+.welcome h1 {
+  font-size: clamp(30px, 6vw, 52px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.welcome h1 span {
+  color: var(--primary);
+}
+
+.welcome > p:not(.tag) {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0 auto 25px;
 }
 
 .tag {
-  color: #20d6b1;
+  color: var(--primary);
   font-size: 12px;
   letter-spacing: 2px;
   font-weight: bold;
   margin-bottom: 18px;
 }
 
-.welcome h1 {
-  font-size: clamp(30px, 6vw, 48px);
-  line-height: 1.2;
-  margin-bottom: 20px;
-}
-
-.welcome h1 span {
-  color: #20d6b1;
-}
-
-.welcome > p:not(.tag) {
-  color: #b9c6d8;
-  max-width: 600px;
-  margin: 0 auto 25px;
-}
-
-.primary {
-  background: #20d6b1;
-  color: #08111f;
+.primary,
+button.primary {
+  background: var(--primary);
+  color: var(--background);
   border: none;
   padding: 14px 22px;
   border-radius: 9px;
   font-weight: bold;
-  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
 }
 
 .primary:hover {
@@ -127,13 +186,16 @@ body {
 
 .balance,
 .trade,
-.feature {
-  background: #13233a;
-  margin: 22px auto;
-  padding: 25px;
+.feature,
+.card,
+.panel {
+  background: var(--card);
+  margin: 20px auto;
+  padding: 24px;
   border-radius: 14px;
-  max-width: 700px;
-  border: 1px solid #263951;
+  border: 1px solid var(--border);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .balance {
@@ -141,54 +203,76 @@ body {
 }
 
 .balance > p {
-  color: #a9bad0;
+  color: var(--muted);
   font-size: 13px;
   letter-spacing: 1px;
 }
 
 .balance h2 {
-  color: #20d6b1;
-  font-size: 32px;
+  color: var(--primary);
+  font-size: clamp(25px, 5vw, 34px);
   margin: 8px 0;
 }
 
 .balance small,
 .trade small {
-  color: #9aabc1;
+  color: #aabbd0;
 }
 
 .trade h2,
 .features h2 {
-  color: #20d6b1;
+  color: var(--primary);
   margin-bottom: 12px;
 }
 
 .trade > p {
-  color: #b9c6d8;
+  color: var(--muted);
   margin-bottom: 15px;
 }
 
-.trade label {
+.trade label,
+form label {
   display: block;
-  margin-top: 17px;
+  margin-top: 16px;
   font-weight: bold;
 }
 
 .trade select,
-.trade input {
-  display: block;
+.trade input,
+input,
+select,
+textarea {
   width: 100%;
-  padding: 14px;
+  min-width: 0;
+  padding: 13px;
   margin-top: 7px;
   border-radius: 8px;
   border: 1px solid #344861;
-  background: #08111f;
+  background: var(--background);
   color: white;
-  font-size: 15px;
+  font-size: 16px;
 }
 
-.trade select:disabled {
-  opacity: 0.6;
+input::placeholder,
+textarea::placeholder {
+  color: #91a2b8;
+}
+
+select option {
+  background: var(--surface);
+  color: white;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: var(--primary);
 }
 
 .trade button {
@@ -198,7 +282,7 @@ body {
 
 #result {
   margin-top: 18px;
-  color: #20d6b1;
+  color: var(--primary);
   font-weight: bold;
   overflow-wrap: anywhere;
 }
@@ -210,38 +294,73 @@ body {
 
 .features {
   padding: 35px 6%;
-  max-width: 1000px;
+  max-width: 1100px;
   margin: auto;
 }
 
 .features > p {
-  color: #b9c6d8;
+  color: var(--muted);
   margin-bottom: 15px;
 }
 
 .feature {
-  max-width: 100%;
   margin: 15px 0;
 }
 
 .feature h3 {
-  color: #20d6b1;
+  color: var(--primary);
   margin-bottom: 7px;
 }
 
 .feature p {
-  color: #b9c6d8;
+  color: var(--muted);
+}
+
+.card img,
+.feature img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
 }
 
 footer {
   text-align: center;
-  padding: 35px 15px;
-  background: #101d30;
-  color: #9aabc1;
+  padding: 35px 18px;
+  background: var(--surface);
+  color: #aabbd0;
+  margin-top: 35px;
 }
 
 footer h2 {
-  color: #20d6b1;
+  color: var(--primary);
+}
+
+footer a {
+  display: inline-block;
+  margin: 5px;
+}
+
+.notice {
+  background: #172b43;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
 }
 
 @media (min-width: 850px) {
@@ -250,36 +369,34 @@ footer h2 {
   }
 
   .header {
-    padding: 18px 8%;
+    padding: 18px 5%;
   }
 
   .navigation {
     display: flex;
     position: static;
     width: auto;
+    max-height: none;
+    overflow: visible;
     padding: 0;
     border: none;
     flex-direction: row;
-    gap: 18px;
+    gap: 5px;
   }
 
   .navigation a {
-    padding: 5px;
+    padding: 7px;
+    font-size: 13px;
   }
 
   .welcome {
     padding: 100px 10%;
   }
 
-  .balance,
-  .trade {
-    margin: 30px auto;
-  }
-
   .features {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .features h2,
@@ -289,5 +406,36 @@ footer h2 {
 
   .feature {
     margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: 13px 16px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .welcome {
+    padding: 55px 18px;
+  }
+
+  .balance,
+  .trade,
+  .feature,
+  .card,
+  .panel {
+    padding: 18px;
+  }
+
+  .primary {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .container {
+    padding: 0 12px;
   }
 }
