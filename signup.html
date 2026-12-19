@@ -68,8 +68,41 @@
       border: 1px solid #344861;
       border-radius: 9px;
       font-size: 16px;
+      box-sizing: border-box;
     }
-    .signup-card button {
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .password-wrapper input {
+      padding-right: 52px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 5px;
+      top: 8px;
+      width: 43px !important;
+      height: 45px;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+      color: #b9c6d8 !important;
+      border: none !important;
+      cursor: pointer;
+    }
+    .toggle-password svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .signup-card button.signup-submit {
       width: 100%;
       padding: 15px;
       margin-top: 24px;
@@ -153,15 +186,29 @@
         required>
 
       <label for="password">Password</label>
-      <input
-        type="password"
-        id="password"
-        placeholder="Create a password (at least 8 characters)"
-        minlength="8"
-        autocomplete="new-password"
-        required>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          placeholder="Create a password (at least 8 characters)"
+          minlength="8"
+          autocomplete="new-password"
+          required>
 
-      <button type="submit" id="signupButton">
+        <button
+          type="button"
+          class="toggle-password"
+          aria-label="Show password"
+          aria-pressed="false"
+          data-target="password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <button type="submit" class="signup-submit" id="signupButton">
         Create Account
       </button>
 
@@ -193,6 +240,23 @@
   <small>© 2026 Cardonior.</small>
 </footer>
 
+<script>
+  document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      const showing = input.type === "password";
+
+      input.type = showing ? "text" : "password";
+      button.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+      button.setAttribute("aria-pressed", String(showing));
+
+      button.innerHTML = showing
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.5 10.5 0 0112 5c6.5 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 005.8-1.8"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    });
+  });
+</script>
+
 <script type="module">
   import { initializeApp }
     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -206,7 +270,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKhf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
