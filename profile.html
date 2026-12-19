@@ -2,62 +2,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111f">
-  <title>My Profile | Cardonior</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .page-heading { padding: 30px 0 20px; }
-    .profile-card, .section-card {
-      background: #111e30;
-      border: 1px solid #26364c;
-      padding: 20px;
-      border-radius: 13px;
-      margin: 18px 0;
-    }
-    .avatar {
-      width: 75px;
-      height: 75px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #203d5e;
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-    .muted { color: #aab8ca; font-size: 14px; }
-    .profile-card input {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0 16px;
-      background: #08111f;
-      color: white;
-      border: 1px solid #26364c;
-      border-radius: 9px;
-    }
-    .profile-card label { display: block; }
-    .save-button {
-      padding: 13px 20px;
-      border: 0;
-      border-radius: 9px;
-      background: #2d8cff;
-      color: white;
-      font-weight: bold;
-    }
-    .notice {
-      background: #172b43;
-      padding: 15px;
-      border-radius: 12px;
-      margin: 20px 0;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>My Profile | Cardonior</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.page-heading{padding:32px 0 20px}
+.profile-hero{
+  background:linear-gradient(120deg,#123d49,#10233b 65%,#183c55);
+  border-radius:18px;
+  padding:25px;
+  margin:20px 0;
+}
+.profile-top{
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+.avatar{
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#203d5e;
+  border:2px solid #20d6b1;
+  font-size:32px;
+  flex-shrink:0;
+}
+.profile-hero p{margin-top:7px}
+.demo-label{
+  display:inline-block;
+  background:#153c32;
+  color:#55d6a0;
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:11px;
+  margin-top:14px;
+}
+.profile-card{
+  background:#101d30;
+  border:1px solid #263951;
+  padding:21px;
+  border-radius:15px;
+  margin:18px 0;
+}
+.profile-card h2{margin-bottom:7px}
+.muted{color:#94a3b8;font-size:13px}
+.profile-form label{
+  display:block;
+  color:#b9c6d8;
+  font-size:13px;
+  margin:15px 0 7px;
+}
+.profile-form input{
+  width:100%;
+  padding:14px;
+  border-radius:9px;
+  border:1px solid #35445a;
+  background:#08111f;
+  color:white;
+  font-size:15px;
+}
+.profile-button{
+  width:100%;
+  padding:14px;
+  margin-top:20px;
+  border:0;
+  border-radius:9px;
+  background:#20d6b1;
+  color:#071810;
+  font-weight:bold;
+  cursor:pointer;
+}
+.profile-message{
+  margin-top:13px;
+  color:#20d6b1;
+  font-size:13px;
+}
+.profile-links{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:17px;
+}
+.profile-link{
+  display:block;
+  background:#08111f;
+  border:1px solid #263951;
+  border-radius:11px;
+  padding:15px;
+  color:white;
+  text-decoration:none;
+}
+.profile-link strong{display:block;margin-bottom:5px}
+.profile-link small{color:#94a3b8}
+.profile-notice{
+  background:#302719;
+  border:1px solid #765d2c;
+  color:#f4d28b;
+  padding:16px;
+  border-radius:12px;
+  margin:20px 0;
+  font-size:13px;
+}
+@media(max-width:480px){
+  .profile-card{padding:16px}
+  .profile-links{grid-template-columns:1fr}
+  .profile-hero{padding:19px}
+}
+</style>
 </head>
+
 <body>
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
   <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+
   <nav id="navigation" class="navigation">
     <a href="index.html">Home</a>
     <a href="buy.html">Buy Gift Cards</a>
@@ -73,91 +137,145 @@
 
 <main class="container">
 
-  <section class="page-heading">
-    <p class="tag">ACCOUNT SETTINGS</p>
-    <h1>My Profile</h1>
-    <p>View your demonstration profile information.</p>
-  </section>
+<section class="page-heading">
+  <p class="tag">ACCOUNT SETTINGS</p>
+  <h1>My Profile</h1>
+  <p>Manage your Cardonior demonstration profile.</p>
+</section>
 
-  <section class="profile-card">
+<section class="profile-hero">
+  <div class="profile-top">
     <div class="avatar">👤</div>
-    <h2>Welcome to Cardonior</h2>
-    <p class="muted">Demo profile — no real account is connected.</p>
-  </section>
+    <div>
+      <h2 id="welcomeName">Welcome to Cardonior</h2>
+      <p class="muted">Your demonstration profile</p>
+    </div>
+  </div>
+  <span class="demo-label">DEMO PROFILE</span>
+</section>
 
-  <section class="profile-card">
-    <h2>Profile Information</h2>
-    <p class="muted">You can try editing these details in this browser.</p>
+<section class="profile-card">
+  <h2>Profile Information</h2>
+  <p class="muted">Edit these sample details in your current browser.</p>
 
-    <form id="profileForm">
-      <label for="fullName">Display Name</label>
-      <input type="text" id="fullName" placeholder="Enter a demo name">
+  <form class="profile-form" id="profileForm">
 
-      <label for="email">Email Address</label>
-      <input type="email" id="email" placeholder="example@email.com">
+    <label for="fullName">Display Name</label>
+    <input type="text" id="fullName"
+      placeholder="Enter a fictional demo name" maxlength="60">
 
-      <label for="country">Country</label>
-      <input type="text" id="country" placeholder="Enter country">
+    <label for="email">Email Address</label>
+    <input type="email" id="email"
+      placeholder="demo@example.com" maxlength="100">
 
-      <button class="save-button" type="submit">Save Demo Profile</button>
-    </form>
+    <label for="country">Country</label>
+    <input type="text" id="country"
+      placeholder="Example: Nigeria" maxlength="60">
 
-    <p id="message" class="muted" style="margin-top:12px;"></p>
-  </section>
+    <button class="profile-button" type="submit">
+      Save Demo Profile
+    </button>
 
-  <section class="section-card">
-    <h2>Account Links</h2>
-    <p><a href="dashboard.html">My Dashboard →</a></p>
-    <p><a href="wallet.html">My Wallet →</a></p>
-    <p><a href="transactions.html">Transaction History →</a></p>
-    <p><a href="help.html">Help Centre →</a></p>
-  </section>
+  </form>
 
-  <section class="notice">
-    <h3>Important Notice</h3>
-    <p>
-      This is a demonstration profile only. It does not create
-      a real account or provide secure login. Avoid entering
-      personal information.
-    </p>
-  </section>
+  <p id="message" class="profile-message" aria-live="polite"></p>
+</section>
 
-  <footer>
-    <h2>Cardonior.</h2>
-    <p>International Gift Card Platform</p>
-    <small>Development prototype</small>
-  </footer>
+<section class="profile-card">
+  <h2>Quick Account Links</h2>
+  <p class="muted">Explore the other areas of Cardonior.</p>
+
+  <div class="profile-links">
+    <a href="dashboard.html" class="profile-link">
+      <strong>📊 Dashboard</strong>
+      <small>View your demo overview</small>
+    </a>
+
+    <a href="wallet.html" class="profile-link">
+      <strong>💰 Wallet</strong>
+      <small>View demo wallet balance</small>
+    </a>
+
+    <a href="transactions.html" class="profile-link">
+      <strong>📋 Transactions</strong>
+      <small>View demo activity</small>
+    </a>
+
+    <a href="help.html" class="profile-link">
+      <strong>🎧 Help Centre</strong>
+      <small>Read helpful information</small>
+    </a>
+
+    <a href="rates.html" class="profile-link">
+      <strong>💱 Gift Card Rates</strong>
+      <small>Explore demonstration rates</small>
+    </a>
+
+    <a href="about.html" class="profile-link">
+      <strong>ℹ️ About Cardonior</strong>
+      <small>Learn about the platform</small>
+    </a>
+  </div>
+</section>
+
+<section class="profile-notice">
+  <strong>Important Notice</strong>
+  <p>
+    This is a front-end demonstration profile. Information is stored
+    locally in this browser only. It is not a real customer account,
+    and the website does not currently provide secure authentication.
+    Use fictional details only. Do not enter passwords or sensitive
+    personal information.
+  </p>
+</section>
 
 </main>
 
+<footer class="footer">
+  <h2>Cardonior.</h2>
+  <p>International Gift Card Platform</p>
+  <p>© 2026 Cardonior · Development Version</p>
+</footer>
+
 <script>
-  const menuButton = document.getElementById("menuButton");
-  const navigation = document.getElementById("navigation");
+const menuButton=document.getElementById("menuButton");
+const navigation=document.getElementById("navigation");
 
-  menuButton.addEventListener("click", () => {
-    navigation.classList.toggle("open");
+menuButton.addEventListener("click",()=>{
+  navigation.classList.toggle("open");
+});
+
+const fields=["fullName","email","country"];
+
+fields.forEach(id=>{
+  document.getElementById(id).value=
+    localStorage.getItem("cardonior_"+id)||"";
+});
+
+function updateWelcome(){
+  const name=document.getElementById("fullName").value.trim();
+
+  document.getElementById("welcomeName").textContent=
+    name ? "Welcome, "+name : "Welcome to Cardonior";
+}
+
+updateWelcome();
+
+document.getElementById("profileForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  fields.forEach(id=>{
+    localStorage.setItem(
+      "cardonior_"+id,
+      document.getElementById(id).value.trim()
+    );
   });
 
-  const fields = ["fullName", "email", "country"];
+  updateWelcome();
 
-  fields.forEach(id => {
-    document.getElementById(id).value =
-      localStorage.getItem("cardonior_" + id) || "";
-  });
-
-  document.getElementById("profileForm").addEventListener("submit", event => {
-    event.preventDefault();
-
-    fields.forEach(id => {
-      localStorage.setItem(
-        "cardonior_" + id,
-        document.getElementById(id).value
-      );
-    });
-
-    document.getElementById("message").textContent =
-      "Demo profile saved in this browser.";
-  });
+  document.getElementById("message").textContent=
+    "Your demonstration profile has been saved in this browser.";
+});
 </script>
 
 </body>
