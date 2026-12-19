@@ -2,57 +2,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111f">
-  <title>Transactions | Cardonior</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .page-heading { padding: 30px 0 20px; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 12px;
-      margin: 20px 0;
-    }
-    .stat {
-      background: #111e30;
-      border: 1px solid #26364c;
-      padding: 17px;
-      border-radius: 12px;
-    }
-    .stat p { color: #aab8ca; font-size: 13px; }
-    .stat h2 { margin-top: 8px; }
-    .filters {
-      background: #111e30;
-      padding: 17px;
-      border-radius: 12px;
-    }
-    .filters input, .filters select {
-      width: 100%;
-      padding: 13px;
-      margin-top: 12px;
-      background: #08111f;
-      color: white;
-      border: 1px solid #26364c;
-      border-radius: 9px;
-    }
-    .empty {
-      text-align: center;
-      background: #111e30;
-      padding: 35px 15px;
-      border-radius: 13px;
-      margin-top: 20px;
-    }
-    .empty p { color: #aab8ca; margin-top: 10px; }
-    .notice {
-      background: #172b43;
-      padding: 15px;
-      border-radius: 12px;
-      margin-top: 25px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>Transactions | Cardonior</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.page-heading{padding:32px 0 20px}
+.transaction-hero{
+  background:linear-gradient(120deg,#123d49,#10233b 65%,#183c55);
+  border-radius:18px;
+  padding:25px;
+  margin:20px 0;
+}
+.transaction-hero p{margin-top:8px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+  margin:22px 0;
+}
+.stat{
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:14px;
+  padding:18px;
+}
+.stat p{color:#94a3b8;font-size:13px}
+.stat h2{font-size:27px;margin-top:8px;color:#20d6b1}
+.transaction-panel{
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+}
+.transaction-panel h2{margin-bottom:8px}
+.transaction-panel>p{font-size:13px;color:#94a3b8}
+.filters{
+  display:grid;
+  gap:13px;
+  margin-top:17px;
+}
+.filters label{
+  display:block;
+  color:#b9c6d8;
+  font-size:13px;
+  margin-bottom:6px;
+}
+.filters input,.filters select{
+  width:100%;
+  padding:13px;
+  background:#08111f;
+  color:white;
+  border:1px solid #35445a;
+  border-radius:9px;
+  font-size:14px;
+}
+.empty{
+  text-align:center;
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:15px;
+  padding:38px 18px;
+  margin:20px 0;
+}
+.empty-icon{font-size:38px;margin-bottom:12px}
+.empty p{color:#94a3b8;margin:10px 0 18px;font-size:13px}
+.empty a{color:#20d6b1;font-weight:bold}
+.transaction-notice{
+  background:#302719;
+  border:1px solid #765d2c;
+  color:#f4d28b;
+  padding:16px;
+  border-radius:12px;
+  margin:22px 0;
+  font-size:13px;
+}
+.filter-status{
+  color:#20d6b1;
+  font-size:12px;
+  margin-top:12px;
+}
+@media(min-width:650px){
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .filters{grid-template-columns:2fr 1fr 1fr;align-items:end}
+}
+@media(max-width:480px){
+  .transaction-hero{padding:20px}
+  .stat{padding:14px}
+  .stat h2{font-size:23px}
+  .transaction-panel{padding:16px}
+}
+</style>
 </head>
+
 <body>
 
 <header class="header">
@@ -69,112 +114,153 @@
     <a href="dashboard.html">Dashboard</a>
     <a href="wallet.html">Wallet</a>
     <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
     <a href="help.html">Help</a>
   </nav>
 </header>
 
 <main class="container">
 
-  <section class="page-heading">
-    <p class="tag">MY ACCOUNT</p>
-    <h1>Transaction History</h1>
-    <p>Review your Cardonior demonstration activity.</p>
-  </section>
+<section class="page-heading">
+  <p class="tag">MY ACCOUNT</p>
+  <h1>Transaction History</h1>
+  <p>Review your Cardonior demonstration activity.</p>
+</section>
 
-  <section class="stats">
-    <div class="stat">
-      <p>Total Transactions</p>
-      <h2>0</h2>
+<section class="transaction-hero">
+  <p class="muted">TRANSACTION OVERVIEW</p>
+  <h2>Your Activity</h2>
+  <p>Keep track of your demonstration transaction history.</p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <p>Total Transactions</p>
+    <h2>0</h2>
+  </div>
+
+  <div class="stat">
+    <p>Completed</p>
+    <h2>0</h2>
+  </div>
+
+  <div class="stat">
+    <p>Pending</p>
+    <h2>0</h2>
+  </div>
+
+  <div class="stat">
+    <p>Cancelled</p>
+    <h2>0</h2>
+  </div>
+</section>
+
+<section class="transaction-panel">
+  <h2>Find Transactions</h2>
+  <p>Search and filter the demonstration transaction history.</p>
+
+  <div class="filters">
+    <div>
+      <label for="search">Search</label>
+      <input type="search" id="search"
+        placeholder="Search transactions...">
     </div>
 
-    <div class="stat">
-      <p>Completed</p>
-      <h2>0</h2>
+    <div>
+      <label for="type">Transaction Type</label>
+      <select id="type">
+        <option value="all">All types</option>
+        <option value="buy">Buy Gift Card</option>
+        <option value="sell">Sell Gift Card</option>
+      </select>
     </div>
 
-    <div class="stat">
-      <p>Pending</p>
-      <h2>0</h2>
+    <div>
+      <label for="status">Transaction Status</label>
+      <select id="status">
+        <option value="all">All statuses</option>
+        <option value="completed">Completed</option>
+        <option value="pending">Pending</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
     </div>
+  </div>
 
-    <div class="stat">
-      <p>Cancelled</p>
-      <h2>0</h2>
-    </div>
-  </section>
+  <p class="filter-status" id="filterMessage" aria-live="polite">
+    Showing all demonstration records.
+  </p>
+</section>
 
-  <section class="filters">
-    <h2>Find Transactions</h2>
+<section class="empty">
+  <div class="empty-icon">📭</div>
+  <h2 id="emptyTitle">No Transactions Yet</h2>
 
-    <input type="search" id="search"
-      placeholder="Search transaction...">
+  <p id="emptyText">
+    Your demonstration transaction history is currently empty.
+    Sample transaction records have not been added.
+  </p>
 
-    <select id="type">
-      <option value="all">All transaction types</option>
-      <option value="buy">Buy Gift Card</option>
-      <option value="sell">Sell Gift Card</option>
-    </select>
+  <a href="buy.html">Explore Gift Cards →</a>
+</section>
 
-    <select id="status">
-      <option value="all">All statuses</option>
-      <option value="completed">Completed</option>
-      <option value="pending">Pending</option>
-      <option value="cancelled">Cancelled</option>
-    </select>
-  </section>
-
-  <section class="empty">
-    <h2 id="emptyTitle">No Transactions Yet</h2>
-    <p id="emptyText">
-      Your demonstration transaction history will appear here
-      when sample activity is available.
-    </p>
-    <p><a href="buy.html">Explore Gift Cards →</a></p>
-  </section>
-
-  <section class="notice">
-    <h3>Transaction Information</h3>
-    <p>
-      This page currently displays an empty demonstration
-      history. No real purchases, sales, payments or payouts
-      are recorded.
-    </p>
-  </section>
-
-  <footer>
-    <h2>Cardonior.</h2>
-    <p><a href="dashboard.html">Dashboard</a> |
-       <a href="wallet.html">Wallet</a> |
-       <a href="index.html">Home</a></p>
-    <small>Development prototype</small>
-  </footer>
+<section class="transaction-notice">
+  <strong>Important Transaction Notice</strong>
+  <p>
+    This page currently displays an empty demonstration history.
+    It does not record real purchases, sales, payments, transfers
+    or payouts. The search and filters are interface demonstrations,
+    not connected transaction records.
+  </p>
+</section>
 
 </main>
 
+<footer class="footer">
+  <h2>Cardonior.</h2>
+  <p>
+    <a href="dashboard.html">Dashboard</a> ·
+    <a href="wallet.html">Wallet</a> ·
+    <a href="help.html">Help Centre</a>
+  </p>
+  <p>© 2026 Cardonior · Development Version</p>
+</footer>
+
 <script>
-  const menuButton = document.getElementById("menuButton");
-  const navigation = document.getElementById("navigation");
+const menuButton=document.getElementById("menuButton");
+const navigation=document.getElementById("navigation");
 
-  menuButton.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
+menuButton.addEventListener("click",()=>{
+  const isOpen=navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(isOpen));
+});
 
-  const search = document.getElementById("search");
-  const type = document.getElementById("type");
-  const status = document.getElementById("status");
+const search=document.getElementById("search");
+const type=document.getElementById("type");
+const status=document.getElementById("status");
 
-  function filterTransactions() {
-    document.getElementById("emptyTitle").textContent =
-      "No Matching Transactions";
+function filterTransactions(){
+  const hasFilters=
+    search.value.trim()!=="" ||
+    type.value!=="all" ||
+    status.value!=="all";
 
-    document.getElementById("emptyText").textContent =
-      "There are no demonstration transactions matching your filters.";
-  }
+  document.getElementById("emptyTitle").textContent=
+    hasFilters?"No Matching Transactions":"No Transactions Yet";
 
-  search.addEventListener("input", filterTransactions);
-  type.addEventListener("change", filterTransactions);
-  status.addEventListener("change", filterTransactions);
+  document.getElementById("emptyText").textContent=
+    hasFilters
+    ?"No demonstration transactions match your selected search and filters."
+    :"Your demonstration transaction history is currently empty. Sample transaction records have not been added.";
+
+  document.getElementById("filterMessage").textContent=
+    hasFilters
+    ?"No records match your current filters."
+    :"Showing all demonstration records.";
+}
+
+search.addEventListener("input",filterTransactions);
+type.addEventListener("change",filterTransactions);
+status.addEventListener("change",filterTransactions);
 </script>
 
 </body>
