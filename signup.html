@@ -270,7 +270,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKhf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -344,7 +344,9 @@
         "auth/too-many-requests":
           "Too many attempts. Please wait before trying again.",
         "auth/operation-not-allowed":
-          "Email and Password sign-in is not enabled in Firebase."
+          "Email and Password sign-in is not enabled in Firebase.",
+        "auth/invalid-api-key":
+          "Firebase configuration error. Please contact the site administrator."
       };
 
       if (accountCreated) {
