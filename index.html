@@ -5,17 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
-  <title>Cardonior | Global Gift Card Trading</title>
-  <meta name="description" content="Cardonior is a global gift card trading platform prototype with estimated values in Nigerian Naira.">
+  <title>Cardonior | Gift Card Platform</title>
+  <meta name="description" content="Explore gift cards and estimated rates on Cardonior.">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header class="header">
-  <a href="#home" class="logo">
-    Cardonior<span>.</span>
-  </a>
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
 
   <button class="menu" id="menuButton"
     aria-label="Open navigation" aria-expanded="false">
@@ -23,154 +20,168 @@
   </button>
 
   <nav id="navigation" class="navigation">
-    <a href="#home">Home</a>
-    <a href="#trade">Trade Gift Cards</a>
-    <a href="#countries">Countries</a>
-    <a href="#features">Features</a>
-    <a href="#about">About</a>
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Gift Card Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="help.html">Help</a>
+    <a href="login.html">Login</a>
   </nav>
 </header>
 
 <main class="container">
 
   <section class="welcome" id="home">
-    <p class="tag">YOUR GLOBAL GIFT CARD PLATFORM</p>
+    <p class="tag">WELCOME TO CARDONIOR</p>
 
     <h1>
-      Trade Gift Cards.<br>
-      <span>Get Paid in Naira.</span>
+      Your Gift Cards.<br>
+      <span>Your Global Marketplace.</span>
     </h1>
 
     <p>
-      Explore gift cards from countries around the world
+      Explore gift-card markets from around the world
       and view estimated values in Nigerian Naira.
     </p>
 
-    <button class="primary" onclick="showTrade()">
-      Start Trading
-    </button>
+    <div class="hero-actions">
+      <a href="sell.html" class="primary">Sell Gift Cards</a>
+      <a href="buy.html" class="secondary">Explore Gift Cards</a>
+    </div>
   </section>
 
   <section class="balance">
-    <p>DEMO WALLET BALANCE</p>
-    <h2 id="balance">₦0.00</h2>
-    <small>Private prototype · Simulated balance</small>
+    <p>YOUR DEMO WALLET</p>
+    <h2>₦0.00</h2>
+    <small>Demonstration balance · No real funds</small>
+    <p><a href="wallet.html">View Wallet →</a></p>
   </section>
 
-  <section class="trade" id="trade">
-    <h2>Trade a Gift Card</h2>
+  <section class="features">
+    <h2>What would you like to do?</h2>
 
+    <div class="feature">
+      <h3>🛍️ Buy Gift Cards</h3>
+      <p>Explore gift-card brands and available markets.</p>
+      <a href="buy.html">Explore gift cards →</a>
+    </div>
+
+    <div class="feature">
+      <h3>💳 Sell Gift Cards</h3>
+      <p>Explore the demo selling process and estimated values.</p>
+      <a href="sell.html">Start here →</a>
+    </div>
+
+    <div class="feature">
+      <h3>📊 Gift Card Rates</h3>
+      <p>View sample rates and learn how estimates work.</p>
+      <a href="rates.html">View rates →</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Popular Gift Card Brands</h2>
+
+    <div class="feature">
+      <h3>Amazon</h3>
+      <p>Explore Amazon gift-card information.</p>
+      <a href="buy.html?brand=Amazon">Explore →</a>
+    </div>
+
+    <div class="feature">
+      <h3>Apple</h3>
+      <p>Explore Apple gift-card information.</p>
+      <a href="buy.html?brand=Apple">Explore →</a>
+    </div>
+
+    <div class="feature">
+      <h3>Google Play</h3>
+      <p>Explore Google Play gift-card information.</p>
+      <a href="buy.html?brand=Google%20Play">Explore →</a>
+    </div>
+
+    <div class="feature">
+      <h3>Steam</h3>
+      <p>Explore Steam gift-card information.</p>
+      <a href="buy.html?brand=Steam">Explore →</a>
+    </div>
+
+    <div class="feature">
+      <h3>PlayStation</h3>
+      <p>Explore PlayStation gift-card information.</p>
+      <a href="buy.html?brand=PlayStation">Explore →</a>
+    </div>
+
+    <div class="feature">
+      <h3>Xbox</h3>
+      <p>Explore Xbox gift-card information.</p>
+      <a href="buy.html?brand=Xbox">Explore →</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Your Account</h2>
+
+    <div class="feature">
+      <h3>📱 Dashboard</h3>
+      <p>Your account overview and demo activity.</p>
+      <a href="dashboard.html">Open Dashboard →</a>
+    </div>
+
+    <div class="feature">
+      <h3>👛 Wallet</h3>
+      <p>View your simulated wallet balance.</p>
+      <a href="wallet.html">Open Wallet →</a>
+    </div>
+
+    <div class="feature">
+      <h3>📜 Transactions</h3>
+      <p>View demonstration transaction history.</p>
+      <a href="transactions.html">View History →</a>
+    </div>
+
+    <div class="feature">
+      <h3>👤 Profile</h3>
+      <p>Explore the demo account profile.</p>
+      <a href="profile.html">Open Profile →</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Global Gift Card Markets</h2>
     <p>
-      Select the country where your gift card was issued.
+      Cardonior is designed with international markets in mind.
+      Supported brands and countries will be verified before
+      being offered as actual services.
     </p>
-
-    <label for="country">Choose country</label>
-
-    <select id="country">
-      <option value="">Select country</option>
-    </select>
-
-    <label for="card">Choose gift card</label>
-
-    <select id="card" disabled>
-      <option value="">Select a country first</option>
-    </select>
-
-    <label for="amount">Gift card value (USD equivalent)</label>
-
-    <input
-      type="number"
-      id="amount"
-      min="1"
-      step="0.01"
-      placeholder="Enter card value"
-    >
-
-    <button class="primary" onclick="calculateTrade()">
-      Calculate Estimated Value
-    </button>
-
-    <div id="result" aria-live="polite"></div>
-
-    <small>
-      Demonstration only. Rates are illustrative, not live
-      market quotes. No real trades or payouts are processed.
-    </small>
+    <a href="countries.html">Explore Countries →</a>
   </section>
 
-  <section id="countries" class="features">
-    <h2>Global Country Coverage</h2>
-
-    <p>
-      Cardonior is designed to expand across countries where
-      gift cards are available.
-    </p>
-
-    <div class="feature">
-      <h3>🌍 Africa</h3>
-      <p>Nigeria, South Africa, Ghana, Kenya, Egypt and more.</p>
-    </div>
-
-    <div class="feature">
-      <h3>🌎 North and South America</h3>
-      <p>United States, Canada, Brazil, Mexico and more.</p>
-    </div>
-
-    <div class="feature">
-      <h3>🌏 Asia</h3>
-      <p>India, Japan, Singapore, Malaysia and more.</p>
-    </div>
-
-    <div class="feature">
-      <h3>🌍 Europe</h3>
-      <p>United Kingdom, Germany, France, Italy and more.</p>
-    </div>
-
-    <div class="feature">
-      <h3>🌏 Oceania</h3>
-      <p>Australia, New Zealand and more.</p>
-    </div>
-
-  </section>
-
-  <section class="features" id="features">
-    <h2>Why Cardonior?</h2>
-
-    <div class="feature">
-      <h3>🌍 Global Coverage</h3>
-      <p>Designed to support gift cards from countries worldwide.</p>
-    </div>
-
-    <div class="feature">
-      <h3>₦ Nigerian Naira</h3>
-      <p>View illustrative estimates in Nigerian Naira.</p>
-    </div>
-
-    <div class="feature">
-      <h3>🔐 Secure Development</h3>
-      <p>Built with security and responsible trading in mind.</p>
-    </div>
-  </section>
-
-  <section class="features" id="about">
-    <h2>About Cardonior</h2>
-
-    <p>
-      Cardonior is being developed as an international gift
-      card trading platform. Its goal is to make supported
-      gift card markets easier to explore.
-    </p>
+  <section class="features">
+    <h2>Need Help?</h2>
+    <p>Find answers and learn more about Cardonior.</p>
+    <a href="help.html">Visit Help Centre →</a>
   </section>
 
   <footer>
     <h2>Cardonior.</h2>
-    <p>Global Gift Card Trading</p>
-    <small>Private development prototype</small>
+    <p>Your Global Gift Card Platform</p>
+
+    <p>
+      <a href="about.html">About</a> |
+      <a href="rates.html">Rates</a> |
+      <a href="help.html">Support</a> |
+      <a href="profile.html">Account</a>
+    </p>
+
+    <small>
+      Development prototype. No real trades, payments or payouts.
+    </small>
   </footer>
 
 </main>
 
 <script src="app.js"></script>
-
 </body>
 </html>
