@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Buy Gift Cards | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 35px 0 20px; }
+    .search-box, .filter-select {
+      width: 100%; padding: 14px; margin: 12px 0;
+      border: 1px solid #26364c; border-radius: 10px;
+      background: #111e30; color: white;
+    }
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+      gap: 14px; margin-top: 20px;
+    }
+    .brand-card {
+      background: #111e30; border: 1px solid #26364c;
+      padding: 18px; border-radius: 14px;
+    }
+    .brand-card h3 { margin-bottom: 8px; }
+    .brand-card p { color: #aab8ca; font-size: 14px; }
+    .brand-card button {
+      margin-top: 14px; width: 100%; padding: 10px;
+      border: 0; border-radius: 8px; cursor: pointer;
+    }
+    .notice {
+      background: #172b43; padding: 15px;
+      border-radius: 12px; margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">CARDONIOR MARKETPLACE</p>
+    <h1>Explore Gift Cards</h1>
+    <p>Discover popular gift-card brands and explore their markets.</p>
+  </section>
+
+  <section class="trade">
+    <h2>Find a Gift Card</h2>
+
+    <input
+      type="search"
+      id="brandSearch"
+      class="search-box"
+      placeholder="Search gift card brands..."
+      aria-label="Search gift card brands"
+    >
+
+    <label for="countryFilter">Choose country</label>
+    <select id="countryFilter" class="filter-select">
+      <option value="all">All countries</option>
+      <option>United States</option>
+      <option>United Kingdom</option>
+      <option>Canada</option>
+      <option>Australia</option>
+      <option>Germany</option>
+      <option>France</option>
+      <option>Nigeria</option>
+      <option>South Africa</option>
+      <option>India</option>
+      <option>Japan</option>
+      <option>Ghana</option>
+      <option>Kenya</option>
+    </select>
+  </section>
+
+  <section class="features">
+    <h2>Popular Gift Cards</h2>
+    <p>These are sample brands for browsing only.</p>
+
+    <div class="brand-grid" id="brandGrid">
+
+      <article class="brand-card" data-brand="amazon" data-country="United States United Kingdom Canada Germany">
+        <h3>Amazon</h3>
+        <p>Shopping gift card</p>
+        <button class="primary" onclick="exploreBrand('Amazon')">Explore</button>
+      </article>
+
+      <article class="brand-card" data-brand="apple" data-country="United States United Kingdom Canada Australia">
+        <h3>Apple</h3>
+        <p>Digital gift card</p>
+        <button class="primary" onclick="exploreBrand('Apple')">Explore</button>
+      </article>
+
+      <article class="brand-card" data-brand="google play" data-country="United States United Kingdom Canada Australia">
+        <h3>Google Play</h3>
+        <p>Entertainment gift card</p>
+        <button class="primary" onclick="exploreBrand('Google Play')">Explore</button>
+      </article>
+
+      <article class="brand-card" data-brand="steam" data-country="United States United Kingdom Canada Australia">
+        <h3>Steam</h3>
+        <p>Gaming gift card</p>
+        <button class="primary" onclick="exploreBrand('Steam')">Explore</button>
+      </article>
+
+      <article class="brand-card" data-brand="playstation" data-country="United States United Kingdom Canada Australia">
+        <h3>PlayStation</h3>
+        <p>Gaming gift card</p>
+        <button class="primary" onclick="exploreBrand('PlayStation')">Explore</button>
+      </article>
+
+      <article class="brand-card" data-brand="xbox" data-country="United States United Kingdom Canada Australia">
+        <h3>Xbox</h3>
+        <p>Gaming gift card</p>
+        <button class="primary" onclick="exploreBrand('Xbox')">Explore</button>
+      </article>
+
+      <article class="brand-card" data-brand="sephora" data-country="United States United Kingdom Canada">
+        <h3>Sephora</h3>
+        <p>Beauty gift card</p>
+        <button class="primary" onclick="exploreBrand('Sephora')">Explore</button>
+      </article>
+
+      <article class="brand-card" data-brand="walmart" data-country="United States">
+        <h3>Walmart</h3>
+        <p>Shopping gift card</p>
+        <button class="primary" onclick="exploreBrand('Walmart')">Explore</button>
+      </article>
+
+    </div>
+
+    <p id="emptyMessage" hidden>No matching sample brands found.</p>
+  </section>
+
+  <section class="notice">
+    <h3>Important Information</h3>
+    <p>
+      This is a demonstration marketplace. No gift cards are
+      sold or delivered here. Brand availability, regional
+      restrictions and trading eligibility must be verified
+      before any real service is offered.
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p><a href="index.html">Home</a> |
+       <a href="sell.html">Sell Gift Cards</a> |
+       <a href="help.html">Help</a></p>
+    <small>Development prototype · No real purchases</small>
+  </footer>
+
+</main>
+
+<script>
+  const search = document.getElementById("brandSearch");
+  const country = document.getElementById("countryFilter");
+  const cards = document.querySelectorAll(".brand-card");
+  const empty = document.getElementById("emptyMessage");
+
+  function filterBrands() {
+    const term = search.value.toLowerCase().trim();
+    const selectedCountry = country.value;
+    let visible = 0;
+
+    cards.forEach(card => {
+      const name = card.dataset.brand;
+      const countries = card.dataset.country;
+      const matchesName = name.includes(term);
+      const matchesCountry =
+        selectedCountry === "all" ||
+        countries.includes(selectedCountry);
+
+      card.hidden = !(matchesName && matchesCountry);
+      if (!card.hidden) visible++;
+    });
+
+    empty.hidden = visible !== 0;
+  }
+
+  search.addEventListener("input", filterBrands);
+  country.addEventListener("change", filterBrands);
+
+  function exploreBrand(brand) {
+    alert(
+      brand + " selected. Brand information and availability " +
+      "will be added in a future Cardonior update."
+    );
+  }
+
+  const params = new URLSearchParams(location.search);
+  const requestedBrand = params.get("brand");
+  if (requestedBrand) {
+    search.value = requestedBrand;
+    filterBrands();
+  }
+
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
+
+</body>
+</html>
