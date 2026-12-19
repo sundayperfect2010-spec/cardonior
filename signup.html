@@ -66,8 +66,7 @@
       font-weight: bold;
     }
 
-    .signup-card input,
-    .signup-card select {
+    .signup-card input {
       width: 100%;
       padding: 14px;
       margin-top: 8px;
@@ -76,24 +75,6 @@
       border: 1px solid #344861;
       border-radius: 9px;
       font-size: 16px;
-    }
-
-    .phone-field {
-      display: flex;
-      gap: 9px;
-    }
-
-    .phone-code {
-      width: 85px !important;
-      flex-shrink: 0;
-      color: #20d6b1 !important;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .phone-number {
-      flex: 1;
-      min-width: 0;
     }
 
     .signup-card button {
@@ -107,6 +88,11 @@
       font-weight: bold;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    .signup-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
     }
 
     .notice {
@@ -157,78 +143,53 @@
     <h1>Create Your Account</h1>
 
     <p class="muted">
-      Enter your demonstration details to explore Cardonior.
+      Create your Cardonior account using your email address.
     </p>
 
     <form id="signupForm">
 
-      <label for="email">Demo Email Address</label>
+      <label for="email">Email Address</label>
       <input
         type="email"
         id="email"
-        placeholder="Enter your demo email"
-        autocomplete="off"
+        placeholder="Enter your email address"
+        autocomplete="email"
         required>
 
-      <label for="username">Demo Username</label>
+      <label for="username">Username</label>
       <input
         type="text"
         id="username"
-        placeholder="Choose a demo username"
+        placeholder="Choose a username"
         minlength="3"
         maxlength="20"
-        autocomplete="off"
+        autocomplete="username"
         required>
 
-      <label for="password">Demo Password</label>
+      <label for="password">Password</label>
       <input
         type="password"
         id="password"
-        placeholder="Enter a fictional demo password"
+        placeholder="Create a password (at least 8 characters)"
         minlength="8"
         autocomplete="new-password"
         required>
 
-      <label for="country">Select Country</label>
-      <select id="country" required>
-        <option value="Nigeria" selected>Nigeria</option>
-      </select>
-
-      <label for="phone">Demo Phone Number</label>
-
-      <div class="phone-field">
-        <input
-          type="text"
-          class="phone-code"
-          value="+234"
-          aria-label="Nigeria country calling code"
-          readonly>
-
-        <input
-          type="tel"
-          id="phone"
-          class="phone-number"
-          placeholder="Enter demo phone number"
-          inputmode="numeric"
-          pattern="[0-9]{10}"
-          maxlength="10"
-          autocomplete="off"
-          required>
-      </div>
-
-      <button type="submit">Create Demo Account</button>
+      <button type="submit" id="signupButton">
+        Create Account
+      </button>
 
     </form>
 
-    <p id="message" class="muted" style="margin-top:15px;"></p>
+    <p id="message" class="muted" role="status" aria-live="polite"
+       style="margin-top:15px;"></p>
 
     <div class="notice">
-      <strong>Demonstration account only</strong>
+      <strong>Account information</strong>
       <p>
-        This is not a real account system. Demo account information
-        is stored in this browser only. Do not enter real passwords
-        or private information. Real account registration requires
-        a secure backend.
+        Cardonior uses Firebase Authentication to register accounts.
+        Keep your password private. Do not use a password that you
+        use for another important account.
       </p>
     </div>
 
@@ -243,12 +204,35 @@
 <footer>
   <h2>Cardonior.</h2>
   <p>Your Global Gift Card Marketplace</p>
-  <small>Development prototype</small>
+  <small>© 2026 Cardonior.</small>
 </footer>
 
-<script>
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    authDomain: "cardonior-a7552.firebaseapp.com",
+    projectId: "cardonior-a7552",
+    storageBucket: "cardonior-a7552.firebasestorage.app",
+    messagingSenderId: "65699987413",
+    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+    measurementId: "G-PQ1GR8XCC9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
   const signupForm = document.getElementById("signupForm");
   const message = document.getElementById("message");
+  const signupButton = document.getElementById("signupButton");
 
   signupForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -258,47 +242,57 @@
       return;
     }
 
-    const email = document.getElementById("email").value.trim().toLowerCase();
-    const username = document.getElementById("username").value.trim().toLowerCase();
+    const email = document.getElementById("email").value.trim();
+    const username = document.getElementById("username").value.trim();
     const password = document.getElementById("password").value;
-    const country = document.getElementById("country").value;
-    const phone = document.getElementById("phone").value.trim();
 
-    if (!/^[0-9]{10}$/.test(phone)) {
-      message.textContent = "Enter a valid 10-digit Nigerian demo phone number.";
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+      message.textContent =
+        "Use 3–20 characters for your username: letters, numbers or underscores.";
       return;
     }
 
-    if (!window.crypto || !window.crypto.subtle) {
-      message.textContent = "Your browser cannot complete this demo registration. Please use the secure HTTPS website.";
-      return;
-    }
+    signupButton.disabled = true;
+    signupButton.textContent = "Creating Account...";
+    message.textContent = "Please wait while your account is created.";
 
     try {
-      const passwordBytes = new TextEncoder().encode(password);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", passwordBytes);
+      const userCredential =
+        await createUserWithEmailAndPassword(auth, email, password);
 
-      const passwordHash = Array.from(new Uint8Array(hashBuffer))
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
+      await updateProfile(userCredential.user, {
+        displayName: username
+      });
 
-      const account = {
-        email,
-        username,
-        passwordHash,
-        country,
-        phone,
-        createdAt: new Date().toISOString()
-      };
-
-      localStorage.setItem("cardoniorDemoAccount", JSON.stringify(account));
-
-      message.textContent = "Demo account created! Opening Login...";
+      message.textContent =
+        "Your account has been created successfully. Opening login...";
 
       window.location.href = "login.html";
 
     } catch (error) {
-      message.textContent = "Unable to create the demo account in this browser.";
+      console.error("Firebase registration error:", error);
+
+      const messages = {
+        "auth/email-already-in-use":
+          "An account with this email already exists. Try logging in.",
+        "auth/invalid-email":
+          "Please enter a valid email address.",
+        "auth/weak-password":
+          "Please choose a stronger password.",
+        "auth/network-request-failed":
+          "Network error. Check your internet connection and try again.",
+        "auth/too-many-requests":
+          "Too many attempts. Please wait before trying again.",
+        "auth/operation-not-allowed":
+          "Email and Password sign-in is not enabled in Firebase."
+      };
+
+      message.textContent =
+        messages[error.code] ||
+        "Registration could not be completed. Please try again.";
+
+      signupButton.disabled = false;
+      signupButton.textContent = "Create Account";
     }
   });
 </script>
