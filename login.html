@@ -85,6 +85,7 @@
       border-radius: 9px;
       font-weight: bold;
       font-size: 16px;
+      cursor: pointer;
     }
 
     .notice {
@@ -126,7 +127,6 @@
 </header>
 
 <main class="login-screen">
-
   <section class="login-card">
 
     <div class="brand-icon">C</div>
@@ -141,18 +141,11 @@
 
     <form id="loginForm">
 
-      <label for="email">Email Address</label>
+      <label for="email">Demo Email Address</label>
       <input
         type="email"
         id="email"
-        placeholder="Enter a demo email"
-        required>
-
-      <label for="demoPassword">Demo Password</label>
-      <input
-        type="password"
-        id="demoPassword"
-        placeholder="Demo only — do not use a real password"
+        placeholder="Enter a fictional demo email"
         autocomplete="off"
         required>
 
@@ -165,9 +158,10 @@
     <div class="notice">
       <strong>Demonstration only</strong>
       <p>
-        Do not enter your real password. This form does not
-        transmit or store credentials and cannot authenticate
-        users. Real login will require secure account services.
+        This is a website preview, not a real login.
+        Do not enter personal information or passwords.
+        It does not create or authenticate accounts.
+        The other website pages are also publicly accessible.
       </p>
     </div>
 
@@ -177,7 +171,6 @@
     </div>
 
   </section>
-
 </main>
 
 <footer>
@@ -190,8 +183,7 @@
   document.getElementById("loginForm").addEventListener("submit", event => {
     event.preventDefault();
 
-    document.getElementById("message").textContent =
-      "This is demonstration mode. Real account login is not active yet.";
+    window.location.href = "dashboard.html";
   });
 </script>
 
