@@ -66,7 +66,8 @@
       font-weight: bold;
     }
 
-    .signup-card input {
+    .signup-card input,
+    .signup-card select {
       width: 100%;
       padding: 14px;
       margin-top: 8px;
@@ -74,6 +75,32 @@
       color: white;
       border: 1px solid #344861;
       border-radius: 9px;
+      font-size: 16px;
+    }
+
+    .signup-card input:focus,
+    .signup-card select:focus {
+      outline: 2px solid #20d6b1;
+      border-color: #20d6b1;
+    }
+
+    .phone-field {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .phone-code {
+      width: 85px !important;
+      flex-shrink: 0;
+      text-align: center;
+      color: #20d6b1 !important;
+      font-weight: bold;
+    }
+
+    .phone-number {
+      flex: 1;
+      min-width: 0;
     }
 
     .signup-card button {
@@ -87,6 +114,10 @@
       font-weight: bold;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    .signup-card button:hover {
+      background: #16b997;
     }
 
     .notice {
@@ -137,36 +168,68 @@
     <h1>Create Your Account</h1>
 
     <p class="muted">
-      Join Cardonior and explore our global gift-card marketplace.
+      Enter your demonstration details to explore Cardonior.
     </p>
 
     <form id="signupForm">
-
-      <label for="fullName">Demo Name</label>
-      <input
-        type="text"
-        id="fullName"
-        placeholder="Enter a fictional name"
-        autocomplete="off"
-        required>
 
       <label for="email">Demo Email Address</label>
       <input
         type="email"
         id="email"
-        placeholder="Enter a fictional email"
+        placeholder="Enter your demo email"
         autocomplete="off"
         required>
 
-      <label for="country">Demo Country</label>
+      <label for="username">Demo Username</label>
       <input
         type="text"
-        id="country"
-        placeholder="Enter a fictional country"
+        id="username"
+        placeholder="Choose a demo username"
+        minlength="3"
+        maxlength="20"
         autocomplete="off"
         required>
 
-      <button type="submit">Continue to Login</button>
+      <label for="password">Demo Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter a fictional demo password"
+        minlength="8"
+        autocomplete="new-password"
+        required>
+
+      <label for="country">Select Country</label>
+      <select id="country" required>
+        <option value="Nigeria" selected>Nigeria</option>
+      </select>
+
+      <label for="phone">Demo Phone Number</label>
+
+      <div class="phone-field">
+        <input
+          type="text"
+          class="phone-code"
+          value="+234"
+          aria-label="Nigeria country calling code"
+          readonly>
+
+        <input
+          type="tel"
+          id="phone"
+          class="phone-number"
+          placeholder="Enter demo phone number"
+          inputmode="numeric"
+          autocomplete="off"
+          pattern="[0-9]{10}"
+          maxlength="10"
+          required>
+      </div>
+
+      <button type="submit">
+        Continue to Login
+      </button>
 
     </form>
 
@@ -175,9 +238,10 @@
     <div class="notice">
       <strong>Demonstration only</strong>
       <p>
-        This page does not create a real account or save
+        This form does not create a real account or save
         registration details. Use fictional demo information.
-        Real account registration requires a secure backend.
+        Do not enter real passwords or private information.
+        Real registration requires a secure backend.
       </p>
     </div>
 
@@ -196,8 +260,18 @@
 </footer>
 
 <script>
-  document.getElementById("signupForm").addEventListener("submit", event => {
+  document.getElementById("signupForm").addEventListener("submit", function(event) {
     event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    if (!this.checkValidity()) {
+      this.reportValidity();
+      return;
+    }
+
+    message.textContent =
+      "Demo form completed. Real account registration is not available yet.";
 
     window.location.href = "login.html";
   });
