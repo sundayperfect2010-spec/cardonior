@@ -2,58 +2,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111f">
-  <title>My Wallet | Cardonior</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .page-heading { padding: 30px 0 20px; }
-    .wallet-card {
-      background: linear-gradient(135deg,#173d68,#10243d);
-      border: 1px solid #34577b;
-      border-radius: 17px;
-      padding: 25px;
-      margin: 20px 0;
-    }
-    .wallet-card h1 { font-size: 32px; margin: 12px 0; }
-    .wallet-actions {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 12px;
-      margin-top: 20px;
-    }
-    .wallet-actions a {
-      display: block;
-      text-align: center;
-      background: #111e30;
-      border: 1px solid #26364c;
-      border-radius: 11px;
-      padding: 15px 8px;
-      color: white;
-      text-decoration: none;
-    }
-    .wallet-info {
-      background: #111e30;
-      border: 1px solid #26364c;
-      border-radius: 13px;
-      padding: 18px;
-      margin-top: 18px;
-    }
-    .wallet-info p {
-      color: #aab8ca;
-      padding: 12px 0;
-      border-bottom: 1px solid #26364c;
-    }
-    .notice {
-      background: #44351a;
-      color: #f6d28a;
-      padding: 15px;
-      border-radius: 12px;
-      margin-top: 25px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>My Wallet | Cardonior</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.page-heading{padding:32px 0 20px}
+
+.wallet-hero{
+  background:linear-gradient(120deg,#123d49,#10233b 65%,#183c55);
+  border:1px solid #28556a;
+  border-radius:19px;
+  padding:25px;
+  margin:20px 0;
+  position:relative;
+  overflow:hidden;
+}
+.wallet-label{
+  color:#b9d9d5;
+  font-size:13px;
+}
+.wallet-balance{
+  font-size:36px;
+  font-weight:bold;
+  margin:13px 0 7px;
+  color:white;
+}
+.wallet-currency{
+  color:#a9c5d1;
+  font-size:13px;
+}
+.wallet-status{
+  display:inline-block;
+  background:#153c32;
+  color:#55d6a0;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:11px;
+  margin-top:20px;
+}
+.wallet-section{margin:28px 0}
+.wallet-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:15px;
+}
+.wallet-action{
+  display:block;
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:13px;
+  padding:17px;
+  text-decoration:none;
+  color:white;
+}
+.wallet-action strong{
+  display:block;
+  margin-bottom:6px;
+}
+.wallet-action small{
+  color:#94a3b8;
+  font-size:12px;
+}
+.wallet-info{
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:15px;
+  padding:20px;
+  margin:18px 0;
+}
+.wallet-info h2{margin-bottom:12px}
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #263951;
+  font-size:13px;
+}
+.info-row:last-child{border-bottom:0}
+.info-row span:first-child{color:#94a3b8}
+.info-row strong{text-align:right}
+.wallet-empty{
+  text-align:center;
+  padding:25px 10px;
+  color:#94a3b8;
+  font-size:13px;
+}
+.wallet-notice{
+  background:#302719;
+  border:1px solid #765d2c;
+  color:#f4d28b;
+  padding:16px;
+  border-radius:12px;
+  margin:22px 0;
+  font-size:13px;
+}
+@media(max-width:480px){
+  .wallet-hero{padding:20px}
+  .wallet-balance{font-size:30px}
+  .wallet-grid{gap:9px}
+  .wallet-action{padding:13px}
+  .wallet-info{padding:16px}
+  .info-row{font-size:12px}
+}
+</style>
 </head>
+
 <body>
 
 <header class="header">
@@ -69,75 +127,120 @@
     <a href="rates.html">Rates</a>
     <a href="dashboard.html">Dashboard</a>
     <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
     <a href="help.html">Help</a>
   </nav>
 </header>
 
 <main class="container">
 
-  <section class="page-heading">
-    <p class="tag">MY ACCOUNT</p>
-    <h1>My Wallet</h1>
-    <p>View your Cardonior demonstration wallet.</p>
-  </section>
+<section class="page-heading">
+  <p class="tag">MY ACCOUNT</p>
+  <h1>My Wallet</h1>
+  <p>View your Cardonior demonstration wallet.</p>
+</section>
 
-  <section class="wallet-card">
-    <p>AVAILABLE DEMO BALANCE</p>
-    <h1>₦0.00</h1>
-    <small>NGN · Simulated wallet balance</small>
-  </section>
+<section class="wallet-hero">
+  <p class="wallet-label">AVAILABLE DEMONSTRATION BALANCE</p>
+  <div class="wallet-balance">₦0.00</div>
+  <p class="wallet-currency">Nigerian Naira · NGN</p>
+  <span class="wallet-status">DEMO WALLET</span>
+</section>
 
-  <section>
-    <h2>Wallet Actions</h2>
+<section class="wallet-section">
+  <h2>Quick Actions</h2>
+  <p class="muted">Explore your wallet information.</p>
 
-    <div class="wallet-actions">
-      <a href="help.html">＋ Deposit Information</a>
-      <a href="help.html">− Withdrawal Information</a>
-      <a href="transactions.html">📜 Transactions</a>
-      <a href="dashboard.html">⌂ Dashboard</a>
-    </div>
-  </section>
+  <div class="wallet-grid">
+    <a href="help.html" class="wallet-action">
+      <strong>＋ Deposit Information</strong>
+      <small>Learn about future deposits</small>
+    </a>
 
-  <section class="wallet-info">
-    <h2>Wallet Information</h2>
-    <p>Wallet currency: Nigerian Naira (NGN)</p>
-    <p>Wallet balance: ₦0.00</p>
-    <p>Wallet status: Demonstration</p>
-    <p>Real deposits: Not available</p>
-    <p>Real withdrawals: Not available</p>
-  </section>
+    <a href="help.html" class="wallet-action">
+      <strong>− Withdrawal Information</strong>
+      <small>Learn about future withdrawals</small>
+    </a>
 
-  <section class="wallet-info">
-    <h2>Recent Wallet Activity</h2>
+    <a href="transactions.html" class="wallet-action">
+      <strong>📋 Transactions</strong>
+      <small>View demonstration history</small>
+    </a>
+
+    <a href="dashboard.html" class="wallet-action">
+      <strong>📊 Dashboard</strong>
+      <small>Return to your overview</small>
+    </a>
+  </div>
+</section>
+
+<section class="wallet-info">
+  <h2>Wallet Information</h2>
+
+  <div class="info-row">
+    <span>Wallet currency</span>
+    <strong>Nigerian Naira (NGN)</strong>
+  </div>
+
+  <div class="info-row">
+    <span>Available balance</span>
+    <strong>₦0.00</strong>
+  </div>
+
+  <div class="info-row">
+    <span>Wallet status</span>
+    <strong>Demonstration</strong>
+  </div>
+
+  <div class="info-row">
+    <span>Real deposits</span>
+    <strong>Not available</strong>
+  </div>
+
+  <div class="info-row">
+    <span>Real withdrawals</span>
+    <strong>Not available</strong>
+  </div>
+</section>
+
+<section class="wallet-info">
+  <h2>Recent Wallet Activity</h2>
+
+  <div class="wallet-empty">
+    <p>📭</p>
     <p>No wallet activity yet.</p>
-    <a href="transactions.html">View transaction history →</a>
-  </section>
+  </div>
 
-  <section class="notice">
-    <h3>Demonstration Wallet</h3>
-    <p>
-      This is not a real financial wallet. Do not send money
-      or enter bank details. Deposit and withdrawal services
-      are not connected.
-    </p>
-  </section>
+  <a href="transactions.html">View transaction history →</a>
+</section>
 
-  <footer>
-    <h2>Cardonior.</h2>
-    <p><a href="index.html">Return Home</a></p>
-    <small>Development prototype</small>
-  </footer>
+<section class="wallet-notice">
+  <strong>Important Wallet Notice</strong>
+  <p>
+    This is a front-end demonstration wallet, not a real financial
+    account. No money is held or transferred through this page.
+    Deposits, withdrawals and payments are not connected.
+    Never send money or enter bank details here.
+  </p>
+</section>
 
 </main>
 
-<script>
-  const menuButton = document.getElementById("menuButton");
-  const navigation = document.getElementById("navigation");
+<footer class="footer">
+  <h2>Cardonior.</h2>
+  <p>International Gift Card Platform</p>
+  <p>© 2026 Cardonior · Development Version</p>
+</footer>
 
-  menuButton.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
+<script>
+const menuButton=document.getElementById("menuButton");
+const navigation=document.getElementById("navigation");
+
+menuButton.addEventListener("click",()=>{
+  const isOpen=navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(isOpen));
+});
 </script>
 
 </body>
