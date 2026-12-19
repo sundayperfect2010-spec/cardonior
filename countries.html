@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Supported Countries | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 30px 0 20px; }
+    .country-search {
+      width: 100%;
+      padding: 14px;
+      background: #111e30;
+      color: white;
+      border: 1px solid #26364c;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+      gap: 13px;
+      margin: 20px 0;
+    }
+    .country-card {
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 12px;
+      padding: 17px 12px;
+      text-align: center;
+    }
+    .country-card .flag { font-size: 30px; }
+    .country-card h3 { margin: 9px 0 5px; }
+    .country-card p { color: #aab8ca; font-size: 12px; }
+    .notice {
+      background: #172b43;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+    .country-card.hidden { display: none; }
+    #noResults { display: none; color: #aab8ca; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="countries.html">Countries</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">GLOBAL REACH</p>
+    <h1>Explore Countries</h1>
+    <p>Discover countries Cardonior aims to support in the future.</p>
+  </section>
+
+  <input
+    type="search"
+    id="countrySearch"
+    class="country-search"
+    placeholder="Search for a country..."
+    aria-label="Search countries">
+
+  <section class="country-grid" id="countryGrid">
+
+    <article class="country-card">
+      <div class="flag">🇳🇬</div>
+      <h3>Nigeria</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇺🇸</div>
+      <h3>United States</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇬🇧</div>
+      <h3>United Kingdom</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇨🇦</div>
+      <h3>Canada</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇦🇺</div>
+      <h3>Australia</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇦🇪</div>
+      <h3>United Arab Emirates</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇿🇦</div>
+      <h3>South Africa</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇬🇭</div>
+      <h3>Ghana</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇩🇪</div>
+      <h3>Germany</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇫🇷</div>
+      <h3>France</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇮🇳</div>
+      <h3>India</h3>
+      <p>Planned support</p>
+    </article>
+
+    <article class="country-card">
+      <div class="flag">🇸🇬</div>
+      <h3>Singapore</h3>
+      <p>Planned support</p>
+    </article>
+
+  </section>
+
+  <p id="noResults">No matching country found.</p>
+
+  <section class="notice">
+    <h2>Our Global Vision</h2>
+    <p>
+      Cardonior aims to support gift cards from multiple
+      countries around the world. These countries are
+      examples of our planned reach, not confirmed service areas.
+    </p>
+    <p style="margin-top:10px;">
+      Actual availability will depend on gift-card brands,
+      regional redemption rules, and verified trading partners.
+    </p>
+  </section>
+
+  <p><a href="buy.html">Explore Gift Cards →</a></p>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p>International Gift Card Platform</p>
+    <small>Development prototype</small>
+  </footer>
+
+</main>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+  });
+
+  const countrySearch = document.getElementById("countrySearch");
+  const countryCards = document.querySelectorAll(".country-card");
+  const noResults = document.getElementById("noResults");
+
+  countrySearch.addEventListener("input", () => {
+    const query = countrySearch.value.toLowerCase();
+    let visible = 0;
+
+    countryCards.forEach(card => {
+      const matches = card.textContent.toLowerCase().includes(query);
+      card.classList.toggle("hidden", !matches);
+      if (matches) visible++;
+    });
+
+    noResults.style.display = visible ? "none" : "block";
+  });
+</script>
+
+</body>
+</html>
