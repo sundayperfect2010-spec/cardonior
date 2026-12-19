@@ -78,24 +78,17 @@
       font-size: 16px;
     }
 
-    .signup-card input:focus,
-    .signup-card select:focus {
-      outline: 2px solid #20d6b1;
-      border-color: #20d6b1;
-    }
-
     .phone-field {
       display: flex;
       gap: 9px;
-      align-items: center;
     }
 
     .phone-code {
       width: 85px !important;
       flex-shrink: 0;
-      text-align: center;
       color: #20d6b1 !important;
       font-weight: bold;
+      text-align: center;
     }
 
     .phone-number {
@@ -114,10 +107,6 @@
       font-weight: bold;
       font-size: 16px;
       cursor: pointer;
-    }
-
-    .signup-card button:hover {
-      background: #16b997;
     }
 
     .notice {
@@ -221,27 +210,25 @@
           class="phone-number"
           placeholder="Enter demo phone number"
           inputmode="numeric"
-          autocomplete="off"
           pattern="[0-9]{10}"
           maxlength="10"
+          autocomplete="off"
           required>
       </div>
 
-      <button type="submit">
-        Continue to Login
-      </button>
+      <button type="submit">Create Demo Account</button>
 
     </form>
 
     <p id="message" class="muted" style="margin-top:15px;"></p>
 
     <div class="notice">
-      <strong>Demonstration only</strong>
+      <strong>Demonstration account only</strong>
       <p>
-        This form does not create a real account or save
-        registration details. Use fictional demo information.
-        Do not enter real passwords or private information.
-        Real registration requires a secure backend.
+        This is not a real account system. Demo account information
+        is stored in this browser only. Do not enter real passwords
+        or private information. Real account registration requires
+        a secure backend.
       </p>
     </div>
 
@@ -260,20 +247,59 @@
 </footer>
 
 <script>
-  document.getElementById("signupForm").addEventListener("submit", function(event) {
+  const signupForm = document.getElementById("signupForm");
+  const message = document.getElementById("message");
+
+  signupForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const message = document.getElementById("message");
-
-    if (!this.checkValidity()) {
-      this.reportValidity();
+    if (!signupForm.checkValidity()) {
+      signupForm.reportValidity();
       return;
     }
 
-    message.textContent =
-      "Demo form completed. Real account registration is not available yet.";
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const username = document.getElementById("username").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const country = document.getElementById("country").value;
+    const phone = document.getElementById("phone").value.trim();
 
-    window.location.href = "login.html";
+    if (!/^[0-9]{10}$/.test(phone)) {
+      message.textContent = "Enter a valid 10-digit Nigerian demo phone number.";
+      return;
+    }
+
+    if (!window.crypto || !window.crypto.subtle) {
+      message.textContent = "Your browser cannot complete this demo registration. Please use the secure HTTPS website.";
+      return;
+    }
+
+    try {
+      const passwordBytes = new TextEncoder().encode(password);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", passwordBytes);
+
+      const passwordHash = Array.from(new Uint8Array(hashBuffer))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+      const account = {
+        email,
+        username,
+        passwordHash,
+        country,
+        phone,
+        createdAt: new Date().toISOString()
+      };
+
+      localStorage.setItem("cardoniorDemoAccount", JSON.stringify(account));
+
+      message.textContent = "Demo account created! Opening Login...";
+
+      window.location.href = "login.html";
+
+    } catch (error) {
+      message.textContent = "Unable to create the demo account in this browser.";
+    }
   });
 </script>
 
