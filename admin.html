@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cardonior Admin</title>
+
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{background:#080e1a;color:white;font-family:Arial,sans-serif;padding:20px;max-width:750px;margin:auto}
+
+header{display:flex;justify-content:space-between;align-items:center;margin:15px 0 30px}
+
+.logo{font-size:26px;font-weight:bold;color:#55d6a0}
+
+small{color:#94a3b8}
+
+h1{font-size:27px;margin-bottom:8px}
+
+p{color:#94a3b8;line-height:1.5}
+
+.tag{background:#153c32;color:#55d6a0;padding:7px 12px;border-radius:20px;font-size:11px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:25px 0}
+
+.card{background:#141e2e;border:1px solid #29384c;border-radius:15px;padding:18px}
+
+.card h3{font-size:14px;color:#aebbd0;margin-bottom:13px}
+
+.number{font-size:27px;font-weight:bold}
+
+.section{margin:30px 0}
+
+.section h2{font-size:19px;margin-bottom:15px}
+
+.menu{display:grid;gap:11px}
+
+.item{background:#141e2e;border:1px solid #29384c;padding:17px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+
+.item strong{font-size:14px}
+
+.item span{color:#55d6a0;font-size:12px}
+
+input,select{width:100%;padding:13px;background:#0b1422;border:1px solid #35445a;border-radius:9px;color:white;margin:9px 0 15px}
+
+label{font-size:13px;color:#aebbd0}
+
+button{padding:13px 17px;background:#55d6a0;color:#071810;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+
+.panel{background:#141e2e;padding:19px;border-radius:15px;border:1px solid #29384c}
+
+.notice{font-size:12px;margin-top:12px}
+
+footer{text-align:center;color:#64748b;padding:35px 0;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">cardonior</div>
+
+<div class="tag">PRIVATE ADMIN</div>
+
+</header>
+
+<h1>Admin Dashboard</h1>
+
+<p>Manage your Cardonior gift card exchange platform.</p>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Total Users</h3>
+
+<div class="number" id="users">0</div>
+
+</div>
+
+<div class="card">
+
+<h3>Trade Requests</h3>
+
+<div class="number" id="trades">0</div>
+
+</div>
+
+<div class="card">
+
+<h3>Trading Volume</h3>
+
+<div class="number">₦0</div>
+
+</div>
+
+<div class="card">
+
+<h3>Withdrawals</h3>
+
+<div class="number">0</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Platform Management</h2>
+
+<div class="menu">
+
+<div class="item"><strong>💳 Gift Card Management</strong><span>Manage →</span></div>
+
+<div class="item"><strong>🌍 Country Management</strong><span>Manage →</span></div>
+
+<div class="item"><strong>💱 Exchange Rates</strong><span>Manage →</span></div>
+
+<div class="item"><strong>🔄 Trade Requests</strong><span>View →</span></div>
+
+<div class="item"><strong>💰 Transactions</strong><span>View →</span></div>
+
+<div class="item"><strong>🏦 Withdrawals</strong><span>View →</span></div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Demo Exchange Rate Settings</h2>
+
+<div class="panel">
+
+<label>Currency pair</label>
+
+<select id="currency">
+
+<option value="USD">USD / NGN</option>
+
+<option value="GBP">GBP / NGN</option>
+
+<option value="EUR">EUR / NGN</option>
+
+<option value="CAD">CAD / NGN</option>
+
+<option value="AUD">AUD / NGN</option>
+
+</select>
+
+<label>Demo rate (₦)</label>
+
+<input type="number" id="rate" value="1500" min="1">
+
+<button onclick="saveRate()">Save Demo Rate</button>
+
+<p class="notice" id="message">Rates are for demonstration only.</p>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Admin Activity</h2>
+
+<div class="panel">
+
+<p id="activity">No activity recorded yet.</p>
+
+</div>
+
+</div>
+
+<footer>
+
+CARDONIOR ADMIN · PRIVATE PREVIEW<br>
+
+Demo dashboard — no real financial transactions.
+
+</footer>
+
+<script>
+
+function saveRate(){
+
+const currency=document.getElementById('currency').value;
+
+const rate=Number(document.getElementById('rate').value);
+
+if(!rate||rate<=0){
+
+alert('Enter a valid rate.');
+
+return;
+
+}
+
+document.getElementById('message').textContent=
+
+'Demo rate saved for this page: '+currency+' = ₦'+rate.toLocaleString('en-NG');
+
+document.getElementById('activity').textContent=
+
+'Updated demonstration rate for '+currency;
+
+}
+
+</script>
+
+</body>
+
+</html>
