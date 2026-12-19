@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Help Centre | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 30px 0 20px; }
+    .help-card {
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 13px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+    .help-card p { color: #aab8ca; margin-top: 9px; }
+    .faq-item {
+      background: #111e30;
+      border: 1px solid #26364c;
+      padding: 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .faq-item p { color: #aab8ca; margin-top: 12px; }
+    .contact {
+      background: #172b43;
+      padding: 20px;
+      border-radius: 13px;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">SUPPORT</p>
+    <h1>How Can We Help?</h1>
+    <p>Find answers to common questions about Cardonior.</p>
+  </section>
+
+  <section class="help-card">
+    <h2>Buying Gift Cards</h2>
+    <p>
+      Visit the Buy Gift Cards page to explore the brands
+      and gift cards planned for Cardonior.
+    </p>
+    <a href="buy.html">Explore Gift Cards →</a>
+  </section>
+
+  <section class="help-card">
+    <h2>Selling Gift Cards</h2>
+    <p>
+      Visit the Sell Gift Cards page to explore the planned
+      selling process and demonstration calculator.
+    </p>
+    <a href="sell.html">Visit Sell Gift Cards →</a>
+  </section>
+
+  <section class="help-card">
+    <h2>Rates and Countries</h2>
+    <p>
+      Learn about the gift-card brands and countries
+      planned for future support.
+    </p>
+    <a href="rates.html">View Rates →</a>
+  </section>
+
+  <section style="margin-top:28px;">
+    <h2>Frequently Asked Questions</h2>
+
+    <details class="faq-item">
+      <summary>What is Cardonior?</summary>
+      <p>
+        Cardonior is a gift-card trading platform project
+        designed with international users in mind.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I buy gift cards right now?</summary>
+      <p>
+        Not yet. The current website is a demonstration.
+        Real gift-card purchases are not available.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I sell my gift cards?</summary>
+      <p>
+        Not yet. The selling page currently demonstrates
+        the planned interface only.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Are the displayed rates live?</summary>
+      <p>
+        No. Verified live gift-card trading rates have
+        not been connected.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does Cardonior have a real wallet?</summary>
+      <p>
+        No. The wallet is currently a demonstration and
+        cannot receive or send money.
+      </p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does Cardonior support every country?</summary>
+      <p>
+        Worldwide support is the project goal, but each
+        country and gift-card brand must be verified
+        before being supported.
+      </p>
+    </details>
+  </section>
+
+  <section class="contact">
+    <h2>Need More Help?</h2>
+    <p>
+      The support contact system is not available yet.
+      More support options will be added as the project develops.
+    </p>
+    <a href="index.html">Return to Homepage →</a>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p>International Gift Card Platform</p>
+    <small>Development prototype</small>
+  </footer>
+
+</main>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+  });
+</script>
+
+</body>
+</html>
