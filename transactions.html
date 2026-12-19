@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Transactions | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 30px 0 20px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .stat {
+      background: #111e30;
+      border: 1px solid #26364c;
+      padding: 17px;
+      border-radius: 12px;
+    }
+    .stat p { color: #aab8ca; font-size: 13px; }
+    .stat h2 { margin-top: 8px; }
+    .filters {
+      background: #111e30;
+      padding: 17px;
+      border-radius: 12px;
+    }
+    .filters input, .filters select {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      background: #08111f;
+      color: white;
+      border: 1px solid #26364c;
+      border-radius: 9px;
+    }
+    .empty {
+      text-align: center;
+      background: #111e30;
+      padding: 35px 15px;
+      border-radius: 13px;
+      margin-top: 20px;
+    }
+    .empty p { color: #aab8ca; margin-top: 10px; }
+    .notice {
+      background: #172b43;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">MY ACCOUNT</p>
+    <h1>Transaction History</h1>
+    <p>Review your Cardonior demonstration activity.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <p>Total Transactions</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Completed</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Pending</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="stat">
+      <p>Cancelled</p>
+      <h2>0</h2>
+    </div>
+  </section>
+
+  <section class="filters">
+    <h2>Find Transactions</h2>
+
+    <input type="search" id="search"
+      placeholder="Search transaction...">
+
+    <select id="type">
+      <option value="all">All transaction types</option>
+      <option value="buy">Buy Gift Card</option>
+      <option value="sell">Sell Gift Card</option>
+    </select>
+
+    <select id="status">
+      <option value="all">All statuses</option>
+      <option value="completed">Completed</option>
+      <option value="pending">Pending</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </section>
+
+  <section class="empty">
+    <h2 id="emptyTitle">No Transactions Yet</h2>
+    <p id="emptyText">
+      Your demonstration transaction history will appear here
+      when sample activity is available.
+    </p>
+    <p><a href="buy.html">Explore Gift Cards →</a></p>
+  </section>
+
+  <section class="notice">
+    <h3>Transaction Information</h3>
+    <p>
+      This page currently displays an empty demonstration
+      history. No real purchases, sales, payments or payouts
+      are recorded.
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p><a href="dashboard.html">Dashboard</a> |
+       <a href="wallet.html">Wallet</a> |
+       <a href="index.html">Home</a></p>
+    <small>Development prototype</small>
+  </footer>
+
+</main>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  const search = document.getElementById("search");
+  const type = document.getElementById("type");
+  const status = document.getElementById("status");
+
+  function filterTransactions() {
+    document.getElementById("emptyTitle").textContent =
+      "No Matching Transactions";
+
+    document.getElementById("emptyText").textContent =
+      "There are no demonstration transactions matching your filters.";
+  }
+
+  search.addEventListener("input", filterTransactions);
+  type.addEventListener("change", filterTransactions);
+  status.addEventListener("change", filterTransactions);
+</script>
+
+</body>
+</html>
