@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Verify Email | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 15%, #164879, transparent 35%),
+        linear-gradient(145deg, #08111f, #102744);
+    }
+
+    .verify-screen {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 18px;
+    }
+
+    .verify-card {
+      width: 100%;
+      max-width: 470px;
+      padding: 35px 27px;
+      background: #111e30;
+      border: 1px solid #345477;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 55px rgba(0,0,0,.3);
+    }
+
+    .brand-icon {
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      border-radius: 17px;
+      background: #20d6b1;
+      color: #08111f;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .status-icon {
+      font-size: 55px;
+      margin: 20px 0;
+    }
+
+    .verify-card h1 {
+      margin-bottom: 12px;
+    }
+
+    .verify-card p {
+      color: #b9c6d8;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .verify-card button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 22px;
+      background: #20d6b1;
+      color: #08111f;
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .verify-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .secondary-link {
+      display: block;
+      margin-top: 20px;
+      color: #55a5ff;
+      text-decoration: none;
+    }
+
+    #message {
+      margin-top: 18px;
+    }
+
+    footer {
+      background: transparent;
+      margin-top: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+</header>
+
+<main class="verify-screen">
+  <section class="verify-card">
+
+    <div class="brand-icon">C</div>
+
+    <p class="tag">CARDONIOR ACCOUNT SECURITY</p>
+
+    <div class="status-icon" id="statusIcon">✉️</div>
+
+    <h1 id="heading">Verify Your Email</h1>
+
+    <p id="description">
+      Your email verification link is ready.
+      Confirm below to complete verification.
+    </p>
+
+    <button id="confirmButton" type="button" hidden>
+      Confirm Email Verification
+    </button>
+
+    <p id="message" role="status" aria-live="polite">
+      Checking your verification link...
+    </p>
+
+    <button id="continueButton" type="button" hidden>
+      Continue to Cardonior Login
+    </button>
+
+    <a class="secondary-link" href="index.html">
+      Back to Welcome Page
+    </a>
+
+  </section>
+</main>
+
+<footer>
+  <h2>Cardonior.</h2>
+  <p>Your Global Gift Card Marketplace</p>
+  <small>© 2026 Cardonior.</small>
+</footer>
+
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    applyActionCode
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    authDomain: "cardonior-a7552.firebaseapp.com",
+    projectId: "cardonior-a7552",
+    storageBucket: "cardonior-a7552.firebasestorage.app",
+    messagingSenderId: "65699987413",
+    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+    measurementId: "G-PQ1GR8XCC9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const heading = document.getElementById("heading");
+  const description = document.getElementById("description");
+  const message = document.getElementById("message");
+  const statusIcon = document.getElementById("statusIcon");
+  const confirmButton = document.getElementById("confirmButton");
+  const continueButton = document.getElementById("continueButton");
+
+  const params = new URLSearchParams(window.location.search);
+
+  const mode = params.get("mode");
+  const actionCode = params.get("oobCode");
+
+  if (mode === "verifyEmail" && actionCode) {
+    message.textContent =
+      "Your verification link is ready. Tap the button below to confirm.";
+
+    confirmButton.hidden = false;
+  } else {
+    heading.textContent = "Invalid Verification Link";
+    statusIcon.textContent = "⚠️";
+
+    description.textContent =
+      "This verification link is missing or invalid. Please request a new verification email.";
+
+    message.textContent =
+      "No valid verification code was found.";
+  }
+
+  confirmButton.addEventListener("click", async function() {
+    confirmButton.disabled = true;
+    confirmButton.textContent = "Verifying...";
+    message.textContent = "Please wait while we verify your email.";
+
+    try {
+      await applyActionCode(auth, actionCode);
+
+      heading.textContent = "Email Verified Successfully!";
+      statusIcon.textContent = "✅";
+
+      description.textContent =
+        "Your email address has been confirmed. Your Cardonior account is now email-verified.";
+
+      message.textContent =
+        "Verification completed successfully.";
+
+      confirmButton.hidden = true;
+      continueButton.hidden = false;
+
+    } catch (error) {
+      console.error("Email verification error:", error);
+
+      heading.textContent = "Verification Unsuccessful";
+      statusIcon.textContent = "⚠️";
+
+      description.textContent =
+        "This link may have expired or already been used. Please request a new verification email.";
+
+      message.textContent =
+        "We couldn't verify this email address.";
+
+      confirmButton.hidden = true;
+    }
+  });
+
+  continueButton.addEventListener("click", function() {
+    window.location.href = "login.html";
+  });
+</script>
+
+</body>
+</html>
