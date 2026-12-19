@@ -141,9 +141,15 @@
       margin-top: 22px;
       line-height: 2.2;
     }
-    .login-links a {
+    .login-links a,
+    .forgot-link {
       color: #55a5ff;
       text-decoration: none;
+    }
+    .forgot-row {
+      text-align: right;
+      margin-top: 10px;
+      font-size: 14px;
     }
     #message { margin-top: 15px; }
     footer {
@@ -202,6 +208,12 @@
             <circle cx="12" cy="12" r="3"/>
           </svg>
         </button>
+      </div>
+
+      <div class="forgot-row">
+        <a href="#" id="forgotPassword" class="forgot-link">
+          Forgot Password?
+        </a>
       </div>
 
       <button type="submit" id="loginButton">
@@ -263,6 +275,7 @@
     getAuth,
     signInWithEmailAndPassword,
     sendEmailVerification,
+    sendPasswordResetEmail,
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -283,6 +296,63 @@
   const message = document.getElementById("message");
   const loginButton = document.getElementById("loginButton");
   const resendButton = document.getElementById("resendButton");
+  const forgotPassword = document.getElementById("forgotPassword");
+
+  forgotPassword.addEventListener("click", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+
+    if (!email) {
+      message.textContent =
+        "Enter your registered email address first.";
+      document.getElementById("email").focus();
+      return;
+    }
+
+    forgotPassword.style.pointerEvents = "none";
+    message.textContent = "Sending password reset email...";
+
+    try {
+      const actionCodeSettings = {
+        url: "https://sundayperfect2010-spec.github.io/cardonior/reset-password.html",
+        handleCodeInApp: true
+      };
+
+      await sendPasswordResetEmail(
+        auth,
+        email,
+        actionCodeSettings
+      );
+
+      message.textContent =
+        "If an account matches that email, a password reset link will be sent. Check your inbox and spam folder.";
+
+    } catch (error) {
+      console.error("Password reset error:", error);
+
+      const messages = {
+        "auth/invalid-email":
+          "Please enter a valid email address.",
+        "auth/user-not-found":
+          "We couldn't find an account with that email address.",
+        "auth/too-many-requests":
+          "Too many requests. Please wait and try again.",
+        "auth/network-request-failed":
+          "Network error. Check your internet connection.",
+        "auth/unauthorized-continue-uri":
+          "The reset page address is not authorized in Firebase.",
+        "auth/invalid-continue-uri":
+          "The reset page address is invalid."
+      };
+
+      message.textContent =
+        messages[error.code] ||
+        "Unable to send the reset email. Please try again.";
+    } finally {
+      forgotPassword.style.pointerEvents = "auto";
+    }
+  });
 
   loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
