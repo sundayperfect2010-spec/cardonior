@@ -1,223 +1,494 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Cardonior Admin</title>
+<meta name="theme-color" content="#080e1a">
+<title>Cardonior Admin Dashboard</title>
 
 <style>
-
 *{box-sizing:border-box;margin:0;padding:0}
 
-body{background:#080e1a;color:white;font-family:Arial,sans-serif;padding:20px;max-width:750px;margin:auto}
+body{
+  background:#080e1a;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+  max-width:850px;
+  margin:auto;
+  line-height:1.6
+}
 
-header{display:flex;justify-content:space-between;align-items:center;margin:15px 0 30px}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:15px 0 30px
+}
 
 .logo{font-size:26px;font-weight:bold;color:#55d6a0}
-
-small{color:#94a3b8}
-
-h1{font-size:27px;margin-bottom:8px}
-
-p{color:#94a3b8;line-height:1.5}
-
 .tag{background:#153c32;color:#55d6a0;padding:7px 12px;border-radius:20px;font-size:11px}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:25px 0}
+h1{font-size:27px;margin-bottom:8px}
+h2{font-size:19px;margin-bottom:15px}
+p{color:#94a3b8}
 
-.card{background:#141e2e;border:1px solid #29384c;border-radius:15px;padding:18px}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin:25px 0
+}
 
-.card h3{font-size:14px;color:#aebbd0;margin-bottom:13px}
+.card,.panel{
+  background:#141e2e;
+  border:1px solid #29384c;
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:15px
+}
 
-.number{font-size:27px;font-weight:bold}
+.card h3{font-size:13px;color:#aebbd0}
+.number{font-size:27px;font-weight:bold;margin-top:8px;color:#55d6a0}
 
-.section{margin:30px 0}
+.section{margin:32px 0}
+.section>p{margin-bottom:15px;font-size:13px}
 
-.section h2{font-size:19px;margin-bottom:15px}
+label{
+  display:block;
+  font-size:13px;
+  color:#aebbd0;
+  margin-top:12px
+}
 
-.menu{display:grid;gap:11px}
+input,select{
+  width:100%;
+  padding:13px;
+  background:#0b1422;
+  border:1px solid #35445a;
+  border-radius:9px;
+  color:white;
+  margin:7px 0 12px;
+  font-size:15px
+}
 
-.item{background:#141e2e;border:1px solid #29384c;padding:17px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+button{
+  padding:13px 17px;
+  background:#55d6a0;
+  color:#071810;
+  border:0;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer
+}
 
-.item strong{font-size:14px}
+.secondary{
+  background:#29384c;
+  color:white;
+  margin-top:10px
+}
 
-.item span{color:#55d6a0;font-size:12px}
+.list{
+  display:grid;
+  gap:9px;
+  margin-top:15px
+}
 
-input,select{width:100%;padding:13px;background:#0b1422;border:1px solid #35445a;border-radius:9px;color:white;margin:9px 0 15px}
+.list-item{
+  background:#0b1422;
+  border:1px solid #29384c;
+  padding:12px;
+  border-radius:9px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  overflow-wrap:anywhere
+}
 
-label{font-size:13px;color:#aebbd0}
+.list-item small{color:#55d6a0}
 
-button{padding:13px 17px;background:#55d6a0;color:#071810;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.notice{
+  font-size:12px;
+  margin-top:12px;
+  color:#f4c76b
+}
 
-.panel{background:#141e2e;padding:19px;border-radius:15px;border:1px solid #29384c}
+.activity{
+  padding:10px 0;
+  border-bottom:1px solid #29384c;
+  font-size:13px;
+  color:#b9c6d8
+}
 
-.notice{font-size:12px;margin-top:12px}
+footer{
+  text-align:center;
+  color:#64748b;
+  padding:35px 0;
+  font-size:12px
+}
 
-footer{text-align:center;color:#64748b;padding:35px 0;font-size:12px}
-
+@media(max-width:450px){
+  body{padding:14px}
+  .grid{gap:9px}
+  .card{padding:13px}
+  .number{font-size:22px}
+}
 </style>
-
 </head>
 
 <body>
 
 <header>
-
-<div class="logo">cardonior</div>
-
-<div class="tag">PRIVATE ADMIN</div>
-
+  <div class="logo">Cardonior.</div>
+  <div class="tag">DEMO ADMIN</div>
 </header>
 
 <h1>Admin Dashboard</h1>
-
-<p>Manage your Cardonior gift card exchange platform.</p>
+<p>Manage your Cardonior development settings.</p>
 
 <div class="grid">
+  <div class="card">
+    <h3>Configured Countries</h3>
+    <div class="number" id="countryCount">0</div>
+  </div>
 
-<div class="card">
+  <div class="card">
+    <h3>Gift Card Brands</h3>
+    <div class="number" id="brandCount">0</div>
+  </div>
 
-<h3>Total Users</h3>
+  <div class="card">
+    <h3>Demo Rates</h3>
+    <div class="number" id="rateCount">0</div>
+  </div>
 
-<div class="number" id="users">0</div>
-
+  <div class="card">
+    <h3>Demo Trade Requests</h3>
+    <div class="number">0</div>
+  </div>
 </div>
 
-<div class="card">
+<!-- COUNTRY MANAGEMENT -->
+<section class="section">
+  <h2>🌍 Country Management</h2>
+  <div class="panel">
 
-<h3>Trade Requests</h3>
+    <label>Country name</label>
+    <input id="countryInput" placeholder="Enter country name">
 
-<div class="number" id="trades">0</div>
+    <button onclick="addCountry()">Add Country</button>
 
-</div>
+    <div class="list" id="countryList"></div>
 
-<div class="card">
+  </div>
+</section>
 
-<h3>Trading Volume</h3>
+<!-- GIFT CARD MANAGEMENT -->
+<section class="section">
+  <h2>💳 Gift Card Management</h2>
+  <div class="panel">
 
-<div class="number">₦0</div>
+    <label>Gift card brand</label>
+    <input id="brandInput" placeholder="Example: Amazon">
 
-</div>
+    <label>Country</label>
+    <select id="brandCountry">
+      <option value="">Select country</option>
+    </select>
 
-<div class="card">
+    <button onclick="addBrand()">Add Gift Card</button>
 
-<h3>Withdrawals</h3>
+    <div class="list" id="brandList"></div>
 
-<div class="number">0</div>
+  </div>
+</section>
 
-</div>
+<!-- RATE MANAGEMENT -->
+<section class="section">
+  <h2>💱 Demo Exchange Rates</h2>
+  <div class="panel">
 
-</div>
+    <label>Currency pair</label>
+    <select id="currency">
+      <option value="USD">USD / NGN</option>
+      <option value="GBP">GBP / NGN</option>
+      <option value="EUR">EUR / NGN</option>
+      <option value="CAD">CAD / NGN</option>
+      <option value="AUD">AUD / NGN</option>
+      <option value="INR">INR / NGN</option>
+      <option value="JPY">JPY / NGN</option>
+      <option value="GHS">GHS / NGN</option>
+      <option value="ZAR">ZAR / NGN</option>
+    </select>
 
-<div class="section">
+    <label>Illustrative rate (₦)</label>
+    <input type="number" id="rate" min="0.01" step="any" placeholder="Enter demo rate">
 
-<h2>Platform Management</h2>
+    <button onclick="saveRate()">Save Demo Rate</button>
 
-<div class="menu">
+    <div class="list" id="rateList"></div>
 
-<div class="item"><strong>💳 Gift Card Management</strong><span>Manage →</span></div>
+    <p class="notice">
+      These are demonstration rates only. They are not live exchange
+      rates or actual gift-card purchase offers.
+    </p>
 
-<div class="item"><strong>🌍 Country Management</strong><span>Manage →</span></div>
+  </div>
+</section>
 
-<div class="item"><strong>💱 Exchange Rates</strong><span>Manage →</span></div>
-
-<div class="item"><strong>🔄 Trade Requests</strong><span>View →</span></div>
-
-<div class="item"><strong>💰 Transactions</strong><span>View →</span></div>
-
-<div class="item"><strong>🏦 Withdrawals</strong><span>View →</span></div>
-
-</div>
-
-</div>
-
-<div class="section">
-
-<h2>Demo Exchange Rate Settings</h2>
-
-<div class="panel">
-
-<label>Currency pair</label>
-
-<select id="currency">
-
-<option value="USD">USD / NGN</option>
-
-<option value="GBP">GBP / NGN</option>
-
-<option value="EUR">EUR / NGN</option>
-
-<option value="CAD">CAD / NGN</option>
-
-<option value="AUD">AUD / NGN</option>
-
-</select>
-
-<label>Demo rate (₦)</label>
-
-<input type="number" id="rate" value="1500" min="1">
-
-<button onclick="saveRate()">Save Demo Rate</button>
-
-<p class="notice" id="message">Rates are for demonstration only.</p>
-
-</div>
-
-</div>
-
-<div class="section">
-
-<h2>Admin Activity</h2>
-
-<div class="panel">
-
-<p id="activity">No activity recorded yet.</p>
-
-</div>
-
-</div>
+<!-- ACTIVITY -->
+<section class="section">
+  <h2>📋 Admin Activity</h2>
+  <div class="panel">
+    <div id="activity">
+      <p>No activity recorded yet.</p>
+    </div>
+    <button class="secondary" onclick="clearActivity()">Clear Activity Log</button>
+  </div>
+</section>
 
 <footer>
-
-CARDONIOR ADMIN · PRIVATE PREVIEW<br>
-
-Demo dashboard — no real financial transactions.
-
+  CARDONIOR ADMIN · DEVELOPMENT VERSION<br>
+  No real trades, customer funds or withdrawals are processed.
 </footer>
 
 <script>
+const getData = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+};
 
-function saveRate(){
+let countries = getData("cardonior_countries");
+let brands = getData("cardonior_brands");
+let rates = getData("cardonior_rates");
+let activities = getData("cardonior_activity");
 
-const currency=document.getElementById('currency').value;
-
-const rate=Number(document.getElementById('rate').value);
-
-if(!rate||rate<=0){
-
-alert('Enter a valid rate.');
-
-return;
-
+function store(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
 }
 
-document.getElementById('message').textContent=
+function logActivity(message) {
+  activities.unshift({
+    message,
+    date: new Date().toLocaleString()
+  });
 
-'Demo rate saved for this page: '+currency+' = ₦'+rate.toLocaleString('en-NG');
-
-document.getElementById('activity').textContent=
-
-'Updated demonstration rate for '+currency;
-
+  activities = activities.slice(0, 30);
+  store("cardonior_activity", activities);
+  renderActivity();
 }
 
+function addCountry() {
+  const input = document.getElementById("countryInput");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Enter a country name.");
+    return;
+  }
+
+  if (countries.some(c => c.toLowerCase() === name.toLowerCase())) {
+    alert("This country already exists.");
+    return;
+  }
+
+  countries.push(name);
+  store("cardonior_countries", countries);
+
+  input.value = "";
+  logActivity("Added country: " + name);
+  render();
+}
+
+function addBrand() {
+  const input = document.getElementById("brandInput");
+  const name = input.value.trim();
+  const country = document.getElementById("brandCountry").value;
+
+  if (!name || !country) {
+    alert("Enter a brand and select a country.");
+    return;
+  }
+
+  const exists = brands.some(b =>
+    b.name.toLowerCase() === name.toLowerCase() &&
+    b.country === country
+  );
+
+  if (exists) {
+    alert("This brand is already listed for this country.");
+    return;
+  }
+
+  brands.push({name, country});
+  store("cardonior_brands", brands);
+
+  input.value = "";
+  logActivity("Added " + name + " for " + country);
+  render();
+}
+
+function saveRate() {
+  const currency = document.getElementById("currency").value;
+  const rate = Number(document.getElementById("rate").value);
+
+  if (!Number.isFinite(rate) || rate <= 0) {
+    alert("Enter a valid positive demo rate.");
+    return;
+  }
+
+  rates = rates.filter(r => r.currency !== currency);
+  rates.push({currency, rate});
+
+  store("cardonior_rates", rates);
+  document.getElementById("rate").value = "";
+
+  logActivity("Updated demonstration rate for " + currency);
+  render();
+}
+
+function removeCountry(index) {
+  const name = countries[index];
+
+  if (!confirm("Remove " + name + " from this local demo list?")) return;
+
+  countries.splice(index, 1);
+  store("cardonior_countries", countries);
+
+  brands = brands.filter(b => b.country !== name);
+  store("cardonior_brands", brands);
+
+  logActivity("Removed country: " + name);
+  render();
+}
+
+function removeBrand(index) {
+  const brand = brands[index];
+
+  if (!confirm("Remove this demonstration brand?")) return;
+
+  brands.splice(index, 1);
+  store("cardonior_brands", brands);
+  logActivity("Removed brand: " + brand.name);
+  render();
+}
+
+function clearActivity() {
+  if (!confirm("Clear the activity log?")) return;
+
+  activities = [];
+  store("cardonior_activity", activities);
+  renderActivity();
+}
+
+function render() {
+  document.getElementById("countryCount").textContent = countries.length;
+  document.getElementById("brandCount").textContent = brands.length;
+  document.getElementById("rateCount").textContent = rates.length;
+
+  const countryList = document.getElementById("countryList");
+  countryList.innerHTML = "";
+
+  countries.forEach((country, index) => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const name = document.createElement("strong");
+    name.textContent = country;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.className = "secondary";
+    remove.onclick = () => removeCountry(index);
+
+    item.append(name, remove);
+    countryList.appendChild(item);
+  });
+
+  const countrySelect = document.getElementById("brandCountry");
+  const previous = countrySelect.value;
+
+  countrySelect.innerHTML = "";
+  countrySelect.add(new Option("Select country", ""));
+
+  countries.forEach(country => {
+    countrySelect.add(new Option(country, country));
+  });
+
+  if (countries.includes(previous)) {
+    countrySelect.value = previous;
+  }
+
+  const brandList = document.getElementById("brandList");
+  brandList.innerHTML = "";
+
+  brands.forEach((brand, index) => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const details = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = brand.name;
+
+    const country = document.createElement("small");
+    country.textContent = brand.country;
+
+    details.append(name, document.createElement("br"), country);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.className = "secondary";
+    remove.onclick = () => removeBrand(index);
+
+    item.append(details, remove);
+    brandList.appendChild(item);
+  });
+
+  const rateList = document.getElementById("rateList");
+  rateList.innerHTML = "";
+
+  rates.forEach(rate => {
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const label = document.createElement("strong");
+    label.textContent = rate.currency + " / NGN";
+
+    const value = document.createElement("small");
+    value.textContent = "₦" + rate.rate.toLocaleString("en-NG");
+
+    item.append(label, value);
+    rateList.appendChild(item);
+  });
+
+  renderActivity();
+}
+
+function renderActivity() {
+  const area = document.getElementById("activity");
+  area.innerHTML = "";
+
+  if (activities.length === 0) {
+    const empty = document.createElement("p");
+    empty.textContent = "No activity recorded yet.";
+    area.appendChild(empty);
+    return;
+  }
+
+  activities.forEach(entry => {
+    const item = document.createElement("div");
+    item.className = "activity";
+    item.textContent = entry.date + " — " + entry.message;
+    area.appendChild(item);
+  });
+}
+
+render();
 </script>
 
 </body>
-
 </html>
