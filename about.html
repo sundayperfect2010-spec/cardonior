@@ -5,40 +5,211 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
-  <title>About Cardonior</title>
+  <title>About Cardonior | Our Vision</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .page-heading { padding: 35px 0 25px; }
+    .about-hero {
+      background: linear-gradient(120deg, #123b4c, #142b50, #18203e);
+      border: 1px solid #294b64;
+      border-radius: 20px;
+      padding: 42px 25px;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero::after {
+      content: "C";
+      position: absolute;
+      right: 25px;
+      top: -25px;
+      font-size: 190px;
+      font-weight: 900;
+      color: rgba(255,255,255,.05);
+    }
+
+    .about-hero .tag {
+      color: #20d6b1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(30px, 5vw, 45px);
+      margin: 15px 0;
+      max-width: 600px;
+    }
+
+    .about-hero p {
+      color: #c0d1e2;
+      line-height: 1.8;
+      max-width: 570px;
+    }
+
+    .about-section {
+      margin: 35px 0;
+    }
+
+    .section-intro {
+      color: #aab8ca;
+      line-height: 1.7;
+      margin-top: 8px;
+      max-width: 650px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
     .about-card {
       background: #111e30;
-      border: 1px solid #26364c;
-      padding: 22px;
-      border-radius: 13px;
-      margin: 18px 0;
-    }
-    .about-card p { color: #aab8ca; line-height: 1.7; margin-top: 10px; }
-    .vision {
-      background: #172b43;
+      border: 1px solid #263951;
+      border-radius: 15px;
       padding: 23px;
-      border-radius: 13px;
-      margin: 20px 0;
     }
-    .vision p { color: #d0dbea; line-height: 1.7; margin-top: 10px; }
-    .links { display: grid; gap: 12px; }
-    .links a {
-      display: block;
+
+    .about-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #193b48;
+      border-radius: 12px;
+      font-size: 23px;
+      margin-bottom: 17px;
+    }
+
+    .about-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      color: #aab8ca;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .mission-panel {
+      background: linear-gradient(120deg, #153c49, #172d49);
+      border: 1px solid #285264;
+      border-radius: 17px;
+      padding: 27px;
+      margin: 25px 0;
+    }
+
+    .mission-panel h2 {
+      margin-bottom: 12px;
+    }
+
+    .mission-panel p {
+      color: #d0dbea;
+      line-height: 1.8;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .feature-item {
       background: #111e30;
-      padding: 15px;
-      border-radius: 10px;
-      border: 1px solid #26364c;
+      border: 1px solid #263951;
+      border-radius: 12px;
+      padding: 17px;
+      color: #d0dbea;
+      font-size: 14px;
+    }
+
+    .feature-item span {
+      color: #20d6b1;
+      margin-right: 8px;
+    }
+
+    .status-panel {
+      background: #2b2416;
+      border: 1px solid #66502b;
+      border-radius: 15px;
+      padding: 23px;
+      margin: 30px 0;
+    }
+
+    .status-panel h2 {
+      color: #f0c875;
+      margin-bottom: 12px;
+    }
+
+    .status-panel p {
+      color: #e1d4b7;
+      line-height: 1.8;
+    }
+
+    .about-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .about-links a {
+      display: block;
+      padding: 17px;
+      background: #111e30;
+      border: 1px solid #263951;
+      border-radius: 12px;
+      transition: .2s ease;
+    }
+
+    .about-links a:hover {
+      border-color: #20d6b1;
+      transform: translateY(-2px);
+    }
+
+    .about-cta {
+      text-align: center;
+      background: #101d30;
+      border: 1px solid #263951;
+      border-radius: 17px;
+      padding: 28px 20px;
+      margin: 35px 0;
+    }
+
+    .about-cta p {
+      color: #aab8ca;
+      margin: 10px 0 20px;
+    }
+
+    @media(max-width: 500px) {
+      .about-hero {
+        padding: 32px 18px;
+      }
+
+      .about-hero::after {
+        font-size: 125px;
+        right: 5px;
+        top: 0;
+      }
+
+      .about-card {
+        padding: 19px;
+      }
     }
   </style>
 </head>
+
 <body>
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
   <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+
   <nav id="navigation" class="navigation">
     <a href="index.html">Home</a>
     <a href="buy.html">Buy Gift Cards</a>
@@ -46,84 +217,176 @@
     <a href="rates.html">Rates</a>
     <a href="countries.html">Countries</a>
     <a href="dashboard.html">Dashboard</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
     <a href="help.html">Help</a>
   </nav>
 </header>
 
 <main class="container">
 
-  <section class="page-heading">
-    <p class="tag">GET TO KNOW US</p>
-    <h1>About Cardonior</h1>
-    <p>Building a simpler way to explore gift-card trading worldwide.</p>
+  <section class="about-hero">
+    <p class="tag">GET TO KNOW CARDONIOR</p>
+
+    <h1>A New Vision for Global Gift Cards.</h1>
+
+    <p>
+      We are building the foundation for an international
+      gift-card platform designed around simplicity,
+      transparency and accessibility.
+    </p>
   </section>
 
-  <section class="about-card">
+  <section class="about-section">
     <h2>Who We Are</h2>
+
+    <p class="section-intro">
+      Cardonior is an international gift-card platform project.
+      Our goal is to bring gift-card information and future
+      trading services together in one easy-to-understand place.
+    </p>
+
+    <div class="about-grid">
+
+      <article class="about-card">
+        <div class="about-icon">🌍</div>
+        <h3>Global Ambition</h3>
+        <p>
+          We aim to build a platform that can serve gift-card
+          users across multiple countries and regions.
+        </p>
+      </article>
+
+      <article class="about-card">
+        <div class="about-icon">✨</div>
+        <h3>Simple Experience</h3>
+        <p>
+          We want visitors to find information, explore brands
+          and navigate the platform without unnecessary complexity.
+        </p>
+      </article>
+
+      <article class="about-card">
+        <div class="about-icon">🤝</div>
+        <h3>Transparency</h3>
+        <p>
+          We aim to communicate clearly about availability,
+          rates, requirements and the services we actually provide.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="mission-panel">
+    <h2>Our Mission</h2>
     <p>
-      Cardonior is an international gift-card trading
-      platform project. It is being designed to help people
-      explore gift cards from different brands and countries
-      through one easy-to-use website.
+      To develop an accessible international gift-card platform
+      where people can explore gift-card brands and, when services
+      become operational, understand their available options clearly.
     </p>
   </section>
 
-  <section class="vision">
+  <section class="about-section">
     <h2>Our Vision</h2>
-    <p>
-      Our vision is to build a platform that can connect
-      gift-card users across different countries, with
-      clear information, simple navigation and a reliable
-      experience.
+
+    <p class="section-intro">
+      We envision a future where gift-card information and
+      services are easier to discover across borders, supported
+      by clear information and properly verified partners.
     </p>
   </section>
 
-  <section class="about-card">
+  <section class="about-section">
     <h2>What We Plan to Offer</h2>
-    <p>• Gift-card brand discovery.</p>
-    <p>• Country-based gift-card information.</p>
-    <p>• Clear and verified rate information.</p>
-    <p>• A simple buying and selling experience.</p>
-    <p>• Helpful customer support.</p>
-  </section>
 
-  <section class="about-card">
-    <h2>Our Commitment</h2>
-    <p>
-      We aim to make the platform easy to understand,
-      transparent about availability and careful about
-      the different rules that apply to gift cards in
-      different countries.
+    <p class="section-intro">
+      These are planned features for future development,
+      not currently active services.
     </p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <span>✓</span> Gift-card brand discovery
+      </div>
+
+      <div class="feature-item">
+        <span>✓</span> Country-based gift-card information
+      </div>
+
+      <div class="feature-item">
+        <span>✓</span> Verified gift-card rate information
+      </div>
+
+      <div class="feature-item">
+        <span>✓</span> A guided buying experience
+      </div>
+
+      <div class="feature-item">
+        <span>✓</span> A guided selling experience
+      </div>
+
+      <div class="feature-item">
+        <span>✓</span> Customer support and assistance
+      </div>
+    </div>
   </section>
 
-  <section class="about-card">
-    <h2>Where We Are Today</h2>
+  <section class="status-panel">
+    <h2>Current Development Status</h2>
+
     <p>
       Cardonior is currently a front-end demonstration.
-      Real accounts, gift-card purchases, sales, payments,
-      rates and withdrawals are not yet available.
+      Real user accounts, gift-card purchases, sales,
+      payments, wallet deposits, withdrawals and live rates
+      are not yet available.
     </p>
-    <p>
-      We will only describe services as available when
-      they have been properly built, tested and verified.
+
+    <p style="margin-top:10px;">
+      The countries and features shown on this website describe
+      our plans. They should not be interpreted as confirmed
+      availability or active financial services.
     </p>
   </section>
 
-  <section class="about-card">
+  <section class="about-section">
     <h2>Explore Cardonior</h2>
-    <div class="links">
-      <a href="buy.html">Explore Gift Cards →</a>
-      <a href="sell.html">Sell Gift Cards →</a>
-      <a href="countries.html">Explore Countries →</a>
-      <a href="help.html">Visit Help Centre →</a>
+
+    <p class="section-intro">
+      Learn more about the different sections of our platform.
+    </p>
+
+    <div class="about-links">
+      <a href="buy.html">🎁 Explore Gift Cards →</a>
+      <a href="sell.html">💳 Explore Selling →</a>
+      <a href="rates.html">📊 View Rate Centre →</a>
+      <a href="countries.html">🌍 Explore Countries →</a>
+      <a href="help.html">💬 Visit Help Centre →</a>
+      <a href="index.html">🏠 Welcome Page →</a>
     </div>
+  </section>
+
+  <section class="about-cta">
+    <h2>Welcome to Cardonior</h2>
+
+    <p>
+      Discover our vision for a simpler international
+      gift-card experience.
+    </p>
+
+    <a href="countries.html" class="btn">Explore Our Global Vision</a>
   </section>
 
   <footer>
     <h2>Cardonior.</h2>
     <p>International Gift Card Platform</p>
-    <small>Development prototype</small>
+    <small>Development prototype — services are not active.</small>
+
+    <p style="margin-top:12px;">
+      <a href="about.html">About</a> ·
+      <a href="help.html">Help Centre</a>
+    </p>
   </footer>
 
 </main>
