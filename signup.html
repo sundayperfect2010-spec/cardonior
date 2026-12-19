@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Create Account | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .signup-wrapper {
+      max-width: 480px;
+      margin: 45px auto;
+      padding: 25px;
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 15px;
+    }
+    .signup-wrapper h1 { margin: 12px 0; }
+    .muted { color: #aab8ca; font-size: 14px; line-height: 1.6; }
+    .signup-wrapper label { display: block; margin-top: 17px; }
+    .signup-wrapper input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      background: #08111f;
+      color: white;
+      border: 1px solid #26364c;
+      border-radius: 9px;
+    }
+    .signup-wrapper button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: #2678df;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+    }
+    .notice {
+      background: #172b43;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
+  <button class="menu" id="menuButton" aria-label="Open navigation">
+    ☰
+  </button>
+
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="signup.html">Create Account</a>
+    <a href="login.html">Login</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="countries.html">Countries</a>
+    <a href="help.html">Help Centre</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="signup-wrapper">
+    <p class="tag">JOIN CARDONIOR</p>
+
+    <h1>Create Your Account</h1>
+
+    <p class="muted">
+      Welcome! Explore the Cardonior demonstration
+      registration experience.
+    </p>
+
+    <form id="signupForm">
+
+      <label for="fullName">Full Name</label>
+      <input
+        type="text"
+        id="fullName"
+        placeholder="Enter your name"
+        required>
+
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required>
+
+      <label for="country">Country</label>
+      <input
+        type="text"
+        id="country"
+        placeholder="Enter your country"
+        required>
+
+      <button type="submit">Create Demo Account</button>
+
+    </form>
+
+    <p id="message" class="muted" style="margin-top:15px;"></p>
+
+    <div class="notice">
+      <strong>Demonstration only</strong>
+      <p class="muted">
+        This page does not create a real account or store
+        registration details. Do not enter personal information.
+        Secure registration will be added with a proper backend.
+      </p>
+    </div>
+
+    <p style="margin-top:20px;">
+      Already have an account?
+      <a href="login.html">Login here</a>
+    </p>
+
+    <p style="margin-top:15px;">
+      <a href="index.html">← Back to Homepage</a>
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p>International Gift Card Marketplace</p>
+    <small>Development prototype</small>
+  </footer>
+
+</main>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    navigation.classList.toggle("open");
+  });
+
+  document.getElementById("signupForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    document.getElementById("message").textContent =
+      "This is a demonstration. Real account registration is not available yet.";
+  });
+</script>
+
+</body>
+</html>
