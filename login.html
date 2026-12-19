@@ -113,6 +113,11 @@
       text-decoration: none;
     }
 
+    #message {
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
     footer {
       background: transparent;
       margin-top: 0;
@@ -136,32 +141,40 @@
     <h1>Login to Cardonior</h1>
 
     <p class="muted">
-      Welcome back! Continue exploring Cardonior.
+      Enter your demo email or username and password.
     </p>
 
     <form id="loginForm">
 
-      <label for="email">Demo Email Address</label>
+      <label for="identifier">Email Address or Username</label>
       <input
-        type="email"
-        id="email"
-        placeholder="Enter a fictional demo email"
+        type="text"
+        id="identifier"
+        placeholder="Enter your demo email or username"
         autocomplete="off"
         required>
 
-      <button type="submit">Continue to Demo</button>
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your demo password"
+        autocomplete="off"
+        required>
+
+      <button type="submit">Login</button>
 
     </form>
 
-    <p id="message" class="muted" style="margin-top:15px;"></p>
+    <p id="message" class="muted" role="status" aria-live="polite"></p>
 
     <div class="notice">
       <strong>Demonstration only</strong>
       <p>
-        This is a website preview, not a real login.
-        Do not enter personal information or passwords.
-        It does not create or authenticate accounts.
-        The other website pages are also publicly accessible.
+        This is a browser-only demonstration. Use fictional details only.
+        Demo account information is stored in this browser and is not secure.
+        This does not provide real authentication or protect the other public
+        website pages.
       </p>
     </div>
 
@@ -180,10 +193,74 @@
 </footer>
 
 <script>
-  document.getElementById("loginForm").addEventListener("submit", event => {
+  const loginForm = document.getElementById("loginForm");
+  const message = document.getElementById("message");
+
+  loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    window.location.href = "dashboard.html";
+    const identifier = document
+      .getElementById("identifier")
+      .value.trim()
+      .toLowerCase();
+
+    const password = document
+      .getElementById("password")
+      .value;
+
+    message.textContent = "";
+
+    try {
+      const savedAccount = localStorage.getItem("cardoniorDemoAccount");
+
+      if (!savedAccount) {
+        message.textContent =
+          "No demo account found in this browser. Please create one first.";
+        return;
+      }
+
+      const account = JSON.parse(savedAccount);
+
+      if (!account.email || !account.username || !account.passwordHash) {
+        message.textContent =
+          "Demo account information is incomplete. Please create the demo account again.";
+        return;
+      }
+
+      const emailMatches =
+        identifier === account.email.toLowerCase();
+
+      const usernameMatches =
+        identifier === account.username.toLowerCase();
+
+      const passwordBytes = new TextEncoder().encode(password);
+
+      const hashBuffer = await crypto.subtle.digest(
+        "SHA-256",
+        passwordBytes
+      );
+
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+
+      const passwordHash = hashArray
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+      if (
+        (emailMatches || usernameMatches) &&
+        passwordHash === account.passwordHash
+      ) {
+        message.textContent = "Demo login successful. Opening dashboard...";
+
+        window.location.href = "dashboard.html";
+      } else {
+        message.textContent = "Incorrect username or password.";
+      }
+
+    } catch (error) {
+      message.textContent =
+        "Unable to check the demo account. Please try again or create a new demo account.";
+    }
   });
 </script>
 
