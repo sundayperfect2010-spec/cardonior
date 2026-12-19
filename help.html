@@ -7,46 +7,199 @@
   <meta name="theme-color" content="#08111f">
   <title>Help Centre | Cardonior</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .page-heading { padding: 30px 0 20px; }
+    .help-hero {
+      background: linear-gradient(120deg, #123b4c, #142b50, #18203e);
+      border: 1px solid #294b64;
+      border-radius: 20px;
+      padding: 38px 24px;
+      margin: 30px 0;
+    }
+
+    .help-hero .tag {
+      color: #20d6b1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .help-hero h1 {
+      font-size: clamp(29px, 5vw, 42px);
+      margin: 13px 0;
+    }
+
+    .help-hero p {
+      color: #c0d1e2;
+      line-height: 1.7;
+      max-width: 550px;
+    }
+
+    .help-search {
+      width: 100%;
+      padding: 16px;
+      margin-top: 22px;
+      background: #0d1a2b;
+      border: 1px solid #36536c;
+      border-radius: 11px;
+      color: white;
+      font-size: 15px;
+    }
+
+    .help-section {
+      margin: 35px 0;
+    }
+
+    .section-description {
+      color: #aab8ca;
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
     .help-card {
       background: #111e30;
-      border: 1px solid #26364c;
-      border-radius: 13px;
-      padding: 20px;
-      margin: 16px 0;
+      border: 1px solid #263951;
+      border-radius: 15px;
+      padding: 21px;
+      transition: .2s ease;
     }
-    .help-card p { color: #aab8ca; margin-top: 9px; }
-    .faq-item {
-      background: #111e30;
-      border: 1px solid #26364c;
-      padding: 16px;
-      border-radius: 10px;
-      margin: 12px 0;
+
+    .help-card:hover {
+      border-color: #20d6b1;
+      transform: translateY(-3px);
     }
-    .faq-item summary {
-      cursor: pointer;
+
+    .help-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      background: #193b48;
+      border-radius: 12px;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .help-card p {
+      color: #aab8ca;
+      line-height: 1.7;
+      font-size: 14px;
+      margin: 10px 0 15px;
+    }
+
+    .help-card a {
+      color: #20d6b1;
+      font-size: 14px;
       font-weight: bold;
     }
-    .faq-item p { color: #aab8ca; margin-top: 12px; }
-    .contact {
-      background: #172b43;
-      padding: 20px;
-      border-radius: 13px;
-      margin-top: 22px;
+
+    .faq-list {
+      margin-top: 20px;
+    }
+
+    .faq-item {
+      background: #111e30;
+      border: 1px solid #263951;
+      border-radius: 12px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      padding: 18px;
+      font-weight: bold;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: #20d6b1;
+      font-size: 20px;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      color: #aab8ca;
+      padding: 0 18px 18px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .faq-item.hidden {
+      display: none;
+    }
+
+    #noFaqResults {
+      display: none;
+      color: #aab8ca;
+      padding: 20px 0;
+    }
+
+    .support-notice {
+      background: #2b2416;
+      border: 1px solid #66502b;
+      border-radius: 15px;
+      padding: 23px;
+      margin: 30px 0;
+    }
+
+    .support-notice h2 {
+      color: #f0c875;
+      margin-bottom: 10px;
+    }
+
+    .support-notice p {
+      color: #e1d4b7;
+      line-height: 1.8;
+    }
+
+    .help-bottom {
+      text-align: center;
+      background: #101d30;
+      border: 1px solid #263951;
+      border-radius: 16px;
+      padding: 28px 20px;
+      margin: 30px 0;
+    }
+
+    .help-bottom p {
+      color: #aab8ca;
+      margin: 10px 0 18px;
     }
   </style>
 </head>
+
 <body>
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
   <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+
   <nav id="navigation" class="navigation">
     <a href="index.html">Home</a>
     <a href="buy.html">Buy Gift Cards</a>
     <a href="sell.html">Sell Gift Cards</a>
     <a href="rates.html">Rates</a>
+    <a href="countries.html">Countries</a>
     <a href="dashboard.html">Dashboard</a>
     <a href="wallet.html">Wallet</a>
     <a href="transactions.html">Transactions</a>
@@ -57,105 +210,214 @@
 
 <main class="container">
 
-  <section class="page-heading">
-    <p class="tag">SUPPORT</p>
-    <h1>How Can We Help?</h1>
-    <p>Find answers to common questions about Cardonior.</p>
-  </section>
+  <section class="help-hero">
+    <p class="tag">CARDONIOR SUPPORT</p>
 
-  <section class="help-card">
-    <h2>Buying Gift Cards</h2>
+    <h1>How Can We Help You?</h1>
+
     <p>
-      Visit the Buy Gift Cards page to explore the brands
-      and gift cards planned for Cardonior.
+      Find information about Cardonior, explore the platform
+      and get answers to common questions.
     </p>
-    <a href="buy.html">Explore Gift Cards →</a>
+
+    <input
+      type="search"
+      id="faqSearch"
+      class="help-search"
+      placeholder="Search questions and answers..."
+      aria-label="Search frequently asked questions">
   </section>
 
-  <section class="help-card">
-    <h2>Selling Gift Cards</h2>
-    <p>
-      Visit the Sell Gift Cards page to explore the planned
-      selling process and demonstration calculator.
+  <section class="help-section">
+    <h2>Explore Our Platform</h2>
+
+    <p class="section-description">
+      Learn about the different sections of Cardonior.
     </p>
-    <a href="sell.html">Visit Sell Gift Cards →</a>
+
+    <div class="help-grid">
+
+      <article class="help-card">
+        <div class="help-icon">🎁</div>
+        <h3>Buying Gift Cards</h3>
+        <p>
+          Explore gift-card brands planned for the future
+          Cardonior marketplace.
+        </p>
+        <a href="buy.html">Explore Gift Cards →</a>
+      </article>
+
+      <article class="help-card">
+        <div class="help-icon">💳</div>
+        <h3>Selling Gift Cards</h3>
+        <p>
+          Learn about the proposed gift-card selling
+          experience.
+        </p>
+        <a href="sell.html">Explore Selling →</a>
+      </article>
+
+      <article class="help-card">
+        <div class="help-icon">📊</div>
+        <h3>Gift Card Rates</h3>
+        <p>
+          Visit the rate centre to see the current
+          demonstration rate information.
+        </p>
+        <a href="rates.html">Visit Rate Centre →</a>
+      </article>
+
+      <article class="help-card">
+        <div class="help-icon">🌍</div>
+        <h3>Countries</h3>
+        <p>
+          Discover some of the countries Cardonior hopes
+          to support.
+        </p>
+        <a href="countries.html">Explore Countries →</a>
+      </article>
+
+    </div>
   </section>
 
-  <section class="help-card">
-    <h2>Rates and Countries</h2>
-    <p>
-      Learn about the gift-card brands and countries
-      planned for future support.
-    </p>
-    <a href="rates.html">View Rates →</a>
-  </section>
-
-  <section style="margin-top:28px;">
+  <section class="help-section">
     <h2>Frequently Asked Questions</h2>
 
-    <details class="faq-item">
-      <summary>What is Cardonior?</summary>
-      <p>
-        Cardonior is a gift-card trading platform project
-        designed with international users in mind.
-      </p>
-    </details>
+    <p class="section-description">
+      Search for a question or select one to read its answer.
+    </p>
 
-    <details class="faq-item">
-      <summary>Can I buy gift cards right now?</summary>
-      <p>
-        Not yet. The current website is a demonstration.
-        Real gift-card purchases are not available.
-      </p>
-    </details>
+    <div class="faq-list" id="faqList">
 
-    <details class="faq-item">
-      <summary>Can I sell my gift cards?</summary>
-      <p>
-        Not yet. The selling page currently demonstrates
-        the planned interface only.
-      </p>
-    </details>
+      <details class="faq-item">
+        <summary>What is Cardonior?</summary>
+        <p>
+          Cardonior is an international gift-card platform
+          project designed to help people explore gift-card
+          brands and information from different countries.
+        </p>
+      </details>
 
-    <details class="faq-item">
-      <summary>Are the displayed rates live?</summary>
-      <p>
-        No. Verified live gift-card trading rates have
-        not been connected.
-      </p>
-    </details>
+      <details class="faq-item">
+        <summary>Can I create a real account?</summary>
+        <p>
+          Not yet. The current registration and login pages
+          are demonstrations. They do not create or authenticate
+          real user accounts.
+        </p>
+      </details>
 
-    <details class="faq-item">
-      <summary>Does Cardonior have a real wallet?</summary>
-      <p>
-        No. The wallet is currently a demonstration and
-        cannot receive or send money.
-      </p>
-    </details>
+      <details class="faq-item">
+        <summary>Can I buy gift cards right now?</summary>
+        <p>
+          No. The Buy Gift Cards page currently demonstrates
+          the planned marketplace interface. Real purchases
+          and gift-card delivery are not available.
+        </p>
+      </details>
 
-    <details class="faq-item">
-      <summary>Does Cardonior support every country?</summary>
-      <p>
-        Worldwide support is the project goal, but each
-        country and gift-card brand must be verified
-        before being supported.
-      </p>
-    </details>
+      <details class="faq-item">
+        <summary>Can I sell my gift cards?</summary>
+        <p>
+          Not yet. The selling page is a demonstration of
+          the proposed process. It does not accept real
+          gift-card submissions or make payments.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Are the displayed rates live?</summary>
+        <p>
+          No. Live, verified gift-card trading rates have
+          not yet been connected to Cardonior.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does Cardonior have a real wallet?</summary>
+        <p>
+          No. The wallet is currently a visual demonstration.
+          It cannot receive, store or send real money.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does Cardonior support every country?</summary>
+        <p>
+          No confirmed international coverage is available yet.
+          The countries page shows planned reach only.
+          Each country and gift-card brand must be verified
+          before support can be offered.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I make a withdrawal?</summary>
+        <p>
+          No. Deposits, withdrawals and other financial
+          transactions are not active on this prototype.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>How can I contact Cardonior support?</summary>
+        <p>
+          A working support contact system has not yet been
+          launched. Contact options will be provided when
+          the platform is ready.
+        </p>
+      </details>
+
+      <details class="faq-item">
+        <summary>When will Cardonior launch?</summary>
+        <p>
+          A confirmed launch date has not been announced.
+          The website is still being developed and tested.
+        </p>
+      </details>
+
+    </div>
+
+    <p id="noFaqResults">
+      No matching questions found. Try a different search.
+    </p>
   </section>
 
-  <section class="contact">
-    <h2>Need More Help?</h2>
+  <section class="support-notice">
+    <h2>Important Development Notice</h2>
+
     <p>
-      The support contact system is not available yet.
-      More support options will be added as the project develops.
+      Cardonior is currently a front-end demonstration.
+      Real accounts, purchases, sales, payments, live rates,
+      deposits and withdrawals are not available.
     </p>
-    <a href="index.html">Return to Homepage →</a>
+
+    <p style="margin-top:10px;">
+      Please do not enter real passwords, payment details
+      or gift-card redemption codes on this prototype.
+    </p>
+  </section>
+
+  <section class="help-bottom">
+    <h2>Want to Know More?</h2>
+
+    <p>
+      Learn about the people, purpose and vision behind
+      the Cardonior project.
+    </p>
+
+    <a href="about.html" class="btn">About Cardonior</a>
   </section>
 
   <footer>
     <h2>Cardonior.</h2>
     <p>International Gift Card Platform</p>
-    <small>Development prototype</small>
+    <small>Development prototype — services are not active.</small>
+
+    <p style="margin-top:12px;">
+      <a href="about.html">About</a> ·
+      <a href="index.html">Home</a>
+    </p>
   </footer>
 
 </main>
@@ -166,6 +428,28 @@
 
   menuButton.addEventListener("click", () => {
     navigation.classList.toggle("open");
+  });
+
+  const faqSearch = document.getElementById("faqSearch");
+  const faqItems = document.querySelectorAll(".faq-item");
+  const noFaqResults = document.getElementById("noFaqResults");
+
+  faqSearch.addEventListener("input", () => {
+    const query = faqSearch.value.trim().toLowerCase();
+    let visible = 0;
+
+    faqItems.forEach(item => {
+      const matches = item.textContent.toLowerCase().includes(query);
+
+      item.classList.toggle("hidden", !matches);
+
+      if (matches) {
+        visible++;
+      }
+    });
+
+    noFaqResults.style.display =
+      visible === 0 ? "block" : "none";
   });
 </script>
 
