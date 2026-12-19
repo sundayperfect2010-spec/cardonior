@@ -15,7 +15,6 @@
         radial-gradient(circle at 85% 15%, #164879, transparent 35%),
         linear-gradient(145deg, #08111f, #102744);
     }
-
     .signup-screen {
       min-height: 78vh;
       display: flex;
@@ -23,7 +22,6 @@
       justify-content: center;
       padding: 35px 18px;
     }
-
     .signup-card {
       width: 100%;
       max-width: 490px;
@@ -33,7 +31,6 @@
       padding: 35px 27px;
       box-shadow: 0 20px 55px rgba(0,0,0,.3);
     }
-
     .brand-icon {
       width: 65px;
       height: 65px;
@@ -47,25 +44,21 @@
       font-size: 32px;
       font-weight: bold;
     }
-
     .signup-card h1 {
       text-align: center;
       margin-bottom: 10px;
     }
-
     .muted {
       color: #b9c6d8;
       font-size: 14px;
       text-align: center;
       line-height: 1.7;
     }
-
     .signup-card label {
       display: block;
       margin-top: 18px;
       font-weight: bold;
     }
-
     .signup-card input {
       width: 100%;
       padding: 14px;
@@ -76,7 +69,6 @@
       border-radius: 9px;
       font-size: 16px;
     }
-
     .signup-card button {
       width: 100%;
       padding: 15px;
@@ -89,12 +81,10 @@
       font-size: 16px;
       cursor: pointer;
     }
-
     .signup-card button:disabled {
       opacity: .6;
       cursor: not-allowed;
     }
-
     .notice {
       background: #172b43;
       padding: 15px;
@@ -102,24 +92,20 @@
       margin-top: 20px;
       border: 1px solid #263951;
     }
-
     .notice p {
       color: #b9c6d8;
       font-size: 13px;
       margin-top: 5px;
     }
-
     .signup-links {
       text-align: center;
       margin-top: 22px;
       line-height: 2.2;
     }
-
     .signup-links a {
       color: #55a5ff;
       text-decoration: none;
     }
-
     footer {
       background: transparent;
       margin-top: 0;
@@ -181,15 +167,15 @@
 
     </form>
 
-    <p id="message" class="muted" role="status" aria-live="polite"
-       style="margin-top:15px;"></p>
+    <p id="message" class="muted" role="status"
+       aria-live="polite" style="margin-top:15px;"></p>
 
     <div class="notice">
-      <strong>Account information</strong>
+      <strong>Email verification</strong>
       <p>
-        Cardonior uses Firebase Authentication to register accounts.
-        Keep your password private. Do not use a password that you
-        use for another important account.
+        After registration, Cardonior will send a verification
+        link to your email address. Open that email and follow
+        the link before logging in.
       </p>
     </div>
 
@@ -214,7 +200,9 @@
   import {
     getAuth,
     createUserWithEmailAndPassword,
-    updateProfile
+    updateProfile,
+    sendEmailVerification,
+    signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
@@ -256,18 +244,26 @@
     signupButton.textContent = "Creating Account...";
     message.textContent = "Please wait while your account is created.";
 
+    let accountCreated = false;
+
     try {
       const userCredential =
         await createUserWithEmailAndPassword(auth, email, password);
+
+      accountCreated = true;
 
       await updateProfile(userCredential.user, {
         displayName: username
       });
 
-      message.textContent =
-        "Your account has been created successfully. Opening login...";
+      await sendEmailVerification(userCredential.user);
 
-      window.location.href = "login.html";
+      await signOut(auth);
+
+      message.textContent =
+        "Account created! A verification link has been sent to your email. Check your inbox and spam folder, verify your email, then log in.";
+
+      signupForm.reset();
 
     } catch (error) {
       console.error("Firebase registration error:", error);
@@ -287,10 +283,16 @@
           "Email and Password sign-in is not enabled in Firebase."
       };
 
-      message.textContent =
-        messages[error.code] ||
-        "Registration could not be completed. Please try again.";
+      if (accountCreated) {
+        message.textContent =
+          "Your account was created, but we couldn't complete the verification email process. Please try logging in and requesting verification again.";
+      } else {
+        message.textContent =
+          messages[error.code] ||
+          "Registration could not be completed. Please try again.";
+      }
 
+    } finally {
       signupButton.disabled = false;
       signupButton.textContent = "Create Account";
     }
