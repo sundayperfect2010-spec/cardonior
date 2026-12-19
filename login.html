@@ -57,6 +57,7 @@
       color: #b9c6d8;
       font-size: 14px;
       text-align: center;
+      line-height: 1.6;
     }
 
     .login-card label {
@@ -94,6 +95,13 @@
       cursor: not-allowed;
     }
 
+    .login-card button.secondary {
+      background: #243d5a;
+      color: white;
+      border: 1px solid #456486;
+      margin-top: 12px;
+    }
+
     .notice {
       background: #172b43;
       padding: 15px;
@@ -121,7 +129,6 @@
 
     #message {
       margin-top: 15px;
-      line-height: 1.5;
     }
 
     footer {
@@ -174,14 +181,17 @@
 
     </form>
 
+    <button type="button" id="resendButton" class="secondary" hidden>
+      Resend Verification Email
+    </button>
+
     <p id="message" class="muted" role="status" aria-live="polite"></p>
 
     <div class="notice">
-      <strong>Cardonior account</strong>
+      <strong>Email verification</strong>
       <p>
-        Your login is handled by Firebase Authentication.
-        Keep your password private. Successful login does not
-        yet mean every website page is protected.
+        You must verify your email address before accessing
+        your Cardonior dashboard. Check your inbox and spam folder.
       </p>
     </div>
 
@@ -205,7 +215,9 @@
 
   import {
     getAuth,
-    signInWithEmailAndPassword
+    signInWithEmailAndPassword,
+    sendEmailVerification,
+    signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
@@ -224,6 +236,9 @@
   const loginForm = document.getElementById("loginForm");
   const message = document.getElementById("message");
   const loginButton = document.getElementById("loginButton");
+  const resendButton = document.getElementById("resendButton");
+
+  let unverifiedUser = null;
 
   loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -237,14 +252,30 @@
     const password = document.getElementById("password").value;
 
     loginButton.disabled = true;
-    loginButton.textContent = "Logging in...";
+    resendButton.hidden = true;
+    loginButton.textContent = "Checking...";
     message.textContent = "Checking your account...";
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const userCredential =
+        await signInWithEmailAndPassword(auth, email, password);
+
+      await userCredential.user.reload();
+
+      if (!userCredential.user.emailVerified) {
+        unverifiedUser = userCredential.user;
+        resendButton.hidden = false;
+
+        message.textContent =
+          "Your email is not verified yet. Check your inbox or tap Resend Verification Email.";
+
+        await signOut(auth);
+        unverifiedUser = null;
+        return;
+      }
 
       message.textContent =
-        "Login successful. Opening your dashboard...";
+        "Email verified. Opening your dashboard...";
 
       window.location.href = "dashboard.html";
 
@@ -274,8 +305,48 @@
         messages[error.code] ||
         "Unable to log in. Please try again.";
 
+    } finally {
       loginButton.disabled = false;
       loginButton.textContent = "Login";
+    }
+  });
+
+  resendButton.addEventListener("click", async function() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    resendButton.disabled = true;
+    resendButton.textContent = "Sending...";
+    message.textContent = "Checking your account...";
+
+    try {
+      const userCredential =
+        await signInWithEmailAndPassword(auth, email, password);
+
+      await userCredential.user.reload();
+
+      if (userCredential.user.emailVerified) {
+        message.textContent =
+          "Your email is already verified. You can log in now.";
+        resendButton.hidden = true;
+      } else {
+        await sendEmailVerification(userCredential.user);
+
+        message.textContent =
+          "A new verification link has been sent. Check your inbox and spam folder.";
+      }
+
+      await signOut(auth);
+
+    } catch (error) {
+      console.error("Verification resend error:", error);
+
+      message.textContent =
+        "We couldn't send the verification email. Check your email and password, then try again.";
+
+    } finally {
+      resendButton.disabled = false;
+      resendButton.textContent = "Resend Verification Email";
     }
   });
 </script>
