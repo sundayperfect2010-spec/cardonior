@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Dashboard | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 30px 0 20px; }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+      gap: 13px;
+      margin-top: 20px;
+    }
+    .dash-card {
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 13px;
+      padding: 18px;
+    }
+    .dash-card p { color: #aab8ca; font-size: 14px; }
+    .dash-card h2 { margin-top: 10px; }
+    .quick-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .quick-links a {
+      display: block;
+      padding: 16px;
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 11px;
+      text-decoration: none;
+      color: white;
+    }
+    .activity {
+      background: #111e30;
+      border-radius: 13px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+    .activity p {
+      color: #aab8ca;
+      padding: 12px 0;
+      border-bottom: 1px solid #26364c;
+    }
+    .notice {
+      background: #172b43;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profile</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">MY ACCOUNT</p>
+    <h1>Welcome to Cardonior</h1>
+    <p>Your personal demonstration dashboard.</p>
+  </section>
+
+  <section class="balance">
+    <p>DEMO WALLET BALANCE</p>
+    <h2>₦0.00</h2>
+    <small>Simulated balance · No real funds</small>
+    <p><a href="wallet.html">View Wallet →</a></p>
+  </section>
+
+  <section>
+    <h2>Account Overview</h2>
+
+    <div class="dashboard-grid">
+      <div class="dash-card">
+        <p>Total Demo Trades</p>
+        <h2>0</h2>
+      </div>
+
+      <div class="dash-card">
+        <p>Pending Demo Trades</p>
+        <h2>0</h2>
+      </div>
+
+      <div class="dash-card">
+        <p>Completed Demo Trades</p>
+        <h2>0</h2>
+      </div>
+
+      <div class="dash-card">
+        <p>Account Status</p>
+        <h2>Demo</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Quick Actions</h2>
+
+    <div class="quick-links">
+      <a href="buy.html">🛍️ Buy Gift Cards →</a>
+      <a href="sell.html">💳 Sell Gift Cards →</a>
+      <a href="rates.html">📊 Check Gift Card Rates →</a>
+      <a href="wallet.html">👛 Open Wallet →</a>
+      <a href="transactions.html">📜 Transaction History →</a>
+      <a href="profile.html">👤 My Profile →</a>
+      <a href="help.html">💬 Help & Support →</a>
+    </div>
+  </section>
+
+  <section class="activity">
+    <h2>Recent Activity</h2>
+    <p>No demonstration activity yet.</p>
+    <a href="transactions.html">View all transactions →</a>
+  </section>
+
+  <section class="notice">
+    <h3>Account Notice</h3>
+    <p>
+      This dashboard is a visual prototype. It does not
+      create user accounts, store real balances or process
+      actual gift-card transactions.
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p><a href="index.html">Return Home</a></p>
+    <small>Development prototype</small>
+  </footer>
+
+</main>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
+
+</body>
+</html>
