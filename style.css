@@ -5,125 +5,289 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #08111f;
   color: #ffffff;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   padding: 18px 6%;
   background: #101d30;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #263951;
 }
 
-.header h1 {
+.logo {
   color: #20d6b1;
   font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-.header button {
+.logo span {
+  color: white;
+}
+
+.menu {
   background: #20d6b1;
+  color: #08111f;
   border: none;
-  padding: 10px 16px;
+  padding: 10px 15px;
   border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.navigation {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #101d30;
+  padding: 15px 6%;
+  border-top: 1px solid #263951;
+}
+
+.navigation.open {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.navigation a {
+  color: white;
+  text-decoration: none;
+  padding: 8px;
+}
+
+.navigation a:hover {
+  color: #20d6b1;
+}
+
+.container {
+  width: 100%;
+  overflow: hidden;
 }
 
 .welcome {
-  padding: 55px 6%;
+  padding: 75px 6%;
   text-align: center;
+  background: linear-gradient(145deg, #101d30, #08111f);
 }
 
-.welcome h2 {
-  font-size: 32px;
-  margin-bottom: 12px;
+.tag {
+  color: #20d6b1;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 18px;
 }
 
-.welcome p {
+.welcome h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.welcome h1 span {
+  color: #20d6b1;
+}
+
+.welcome > p:not(.tag) {
   color: #b9c6d8;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.primary {
+  background: #20d6b1;
+  color: #08111f;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #16b997;
 }
 
 .balance,
 .trade,
 .feature {
   background: #13233a;
-  margin: 20px auto;
+  margin: 22px auto;
   padding: 25px;
   border-radius: 14px;
-  max-width: 650px;
+  max-width: 700px;
+  border: 1px solid #263951;
 }
 
-.balance h2,
-.trade h2 {
+.balance {
+  text-align: center;
+}
+
+.balance > p {
+  color: #a9bad0;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.balance h2 {
   color: #20d6b1;
-  margin-bottom: 15px;
+  font-size: 32px;
+  margin: 8px 0;
 }
 
-.balance h3 {
-  font-size: 30px;
+.balance small,
+.trade small {
+  color: #9aabc1;
+}
+
+.trade h2,
+.features h2 {
+  color: #20d6b1;
+  margin-bottom: 12px;
+}
+
+.trade > p {
+  color: #b9c6d8;
+  margin-bottom: 15px;
 }
 
 .trade label {
   display: block;
-  margin-top: 15px;
+  margin-top: 17px;
+  font-weight: bold;
 }
 
 .trade select,
 .trade input {
+  display: block;
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   margin-top: 7px;
   border-radius: 8px;
   border: 1px solid #344861;
   background: #08111f;
   color: white;
+  font-size: 15px;
+}
+
+.trade select:disabled {
+  opacity: 0.6;
 }
 
 .trade button {
   width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  background: #20d6b1;
-  color: #08111f;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
+  margin-top: 22px;
 }
 
 #result {
   margin-top: 18px;
   color: #20d6b1;
   font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.trade > small {
+  display: block;
+  margin-top: 15px;
 }
 
 .features {
-  padding: 20px 6%;
+  padding: 35px 6%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.features > p {
+  color: #b9c6d8;
+  margin-bottom: 15px;
 }
 
 .feature {
   max-width: 100%;
+  margin: 15px 0;
 }
 
 .feature h3 {
   color: #20d6b1;
+  margin-bottom: 7px;
+}
+
+.feature p {
+  color: #b9c6d8;
 }
 
 footer {
   text-align: center;
-  padding: 25px;
+  padding: 35px 15px;
+  background: #101d30;
   color: #9aabc1;
 }
 
-@media (max-width: 600px) {
-  .welcome h2 {
-    font-size: 26px;
+footer h2 {
+  color: #20d6b1;
+}
+
+@media (min-width: 850px) {
+  .menu {
+    display: none;
+  }
+
+  .header {
+    padding: 18px 8%;
+  }
+
+  .navigation {
+    display: flex;
+    position: static;
+    width: auto;
+    padding: 0;
+    border: none;
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .navigation a {
+    padding: 5px;
+  }
+
+  .welcome {
+    padding: 100px 10%;
   }
 
   .balance,
   .trade {
-    margin: 15px;
+    margin: 30px auto;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .features h2,
+  .features > p {
+    grid-column: 1 / -1;
+  }
+
+  .feature {
+    margin: 0;
   }
 }
