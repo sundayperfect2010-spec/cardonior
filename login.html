@@ -73,6 +73,7 @@
       color: white;
       border: 1px solid #344861;
       border-radius: 9px;
+      font-size: 16px;
     }
 
     .login-card button {
@@ -86,6 +87,11 @@
       font-weight: bold;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    .login-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
     }
 
     .notice {
@@ -141,40 +147,41 @@
     <h1>Login to Cardonior</h1>
 
     <p class="muted">
-      Enter your demo email or username and password.
+      Enter the email address and password you registered with.
     </p>
 
     <form id="loginForm">
 
-      <label for="identifier">Email Address or Username</label>
+      <label for="email">Email Address</label>
       <input
-        type="text"
-        id="identifier"
-        placeholder="Enter your demo email or username"
-        autocomplete="off"
+        type="email"
+        id="email"
+        placeholder="Enter your registered email"
+        autocomplete="email"
         required>
 
       <label for="password">Password</label>
       <input
         type="password"
         id="password"
-        placeholder="Enter your demo password"
-        autocomplete="off"
+        placeholder="Enter your password"
+        autocomplete="current-password"
         required>
 
-      <button type="submit">Login</button>
+      <button type="submit" id="loginButton">
+        Login
+      </button>
 
     </form>
 
     <p id="message" class="muted" role="status" aria-live="polite"></p>
 
     <div class="notice">
-      <strong>Demonstration only</strong>
+      <strong>Cardonior account</strong>
       <p>
-        This is a browser-only demonstration. Use fictional details only.
-        Demo account information is stored in this browser and is not secure.
-        This does not provide real authentication or protect the other public
-        website pages.
+        Your login is handled by Firebase Authentication.
+        Keep your password private. Successful login does not
+        yet mean every website page is protected.
       </p>
     </div>
 
@@ -189,77 +196,86 @@
 <footer>
   <h2>Cardonior.</h2>
   <p>Your Global Gift Card Marketplace</p>
-  <small>Development prototype</small>
+  <small>© 2026 Cardonior.</small>
 </footer>
 
-<script>
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    signInWithEmailAndPassword
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    authDomain: "cardonior-a7552.firebaseapp.com",
+    projectId: "cardonior-a7552",
+    storageBucket: "cardonior-a7552.firebasestorage.app",
+    messagingSenderId: "65699987413",
+    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+    measurementId: "G-PQ1GR8XCC9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
   const loginForm = document.getElementById("loginForm");
   const message = document.getElementById("message");
+  const loginButton = document.getElementById("loginButton");
 
   loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const identifier = document
-      .getElementById("identifier")
-      .value.trim()
-      .toLowerCase();
+    if (!loginForm.checkValidity()) {
+      loginForm.reportValidity();
+      return;
+    }
 
-    const password = document
-      .getElementById("password")
-      .value;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-    message.textContent = "";
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
+    message.textContent = "Checking your account...";
 
     try {
-      const savedAccount = localStorage.getItem("cardoniorDemoAccount");
+      await signInWithEmailAndPassword(auth, email, password);
 
-      if (!savedAccount) {
-        message.textContent =
-          "No demo account found in this browser. Please create one first.";
-        return;
-      }
+      message.textContent =
+        "Login successful. Opening your dashboard...";
 
-      const account = JSON.parse(savedAccount);
-
-      if (!account.email || !account.username || !account.passwordHash) {
-        message.textContent =
-          "Demo account information is incomplete. Please create the demo account again.";
-        return;
-      }
-
-      const emailMatches =
-        identifier === account.email.toLowerCase();
-
-      const usernameMatches =
-        identifier === account.username.toLowerCase();
-
-      const passwordBytes = new TextEncoder().encode(password);
-
-      const hashBuffer = await crypto.subtle.digest(
-        "SHA-256",
-        passwordBytes
-      );
-
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-
-      const passwordHash = hashArray
-        .map(byte => byte.toString(16).padStart(2, "0"))
-        .join("");
-
-      if (
-        (emailMatches || usernameMatches) &&
-        passwordHash === account.passwordHash
-      ) {
-        message.textContent = "Demo login successful. Opening dashboard...";
-
-        window.location.href = "dashboard.html";
-      } else {
-        message.textContent = "Incorrect username or password.";
-      }
+      window.location.href = "dashboard.html";
 
     } catch (error) {
+      console.error("Firebase login error:", error);
+
+      const messages = {
+        "auth/invalid-email":
+          "Please enter a valid email address.",
+        "auth/invalid-credential":
+          "Incorrect email address or password.",
+        "auth/user-not-found":
+          "Incorrect email address or password.",
+        "auth/wrong-password":
+          "Incorrect email address or password.",
+        "auth/too-many-requests":
+          "Too many attempts. Please wait and try again.",
+        "auth/network-request-failed":
+          "Network error. Check your internet connection.",
+        "auth/operation-not-allowed":
+          "Email and Password login is not enabled in Firebase.",
+        "auth/unauthorized-domain":
+          "This website domain is not yet authorized in Firebase."
+      };
+
       message.textContent =
-        "Unable to check the demo account. Please try again or create a new demo account.";
+        messages[error.code] ||
+        "Unable to log in. Please try again.";
+
+      loginButton.disabled = false;
+      loginButton.textContent = "Login";
     }
   });
 </script>
