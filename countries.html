@@ -225,9 +225,9 @@
   </section>
 
   <section>
-    <h2>Explore Countries</h2>
+    <h2>Explore Our 14 Selected Countries</h2>
     <p style="color:#aab8ca;margin-top:7px;">
-      Discover some of the countries we hope to support.
+      These are the countries selected for our first development phase.
     </p>
 
     <div class="country-tools">
@@ -239,106 +239,80 @@
         aria-label="Search countries">
 
       <span class="country-count" id="countryCount">
-        12 planned countries
+        14 countries
       </span>
     </div>
 
     <div class="country-grid" id="countryGrid">
 
       <article class="country-card">
-        <div class="flag">🇳🇬</div>
-        <div>
-          <h3>Nigeria</h3>
-          <p>Planned support</p>
-        </div>
-      </article>
-
-      <article class="country-card">
         <div class="flag">🇺🇸</div>
-        <div>
-          <h3>United States</h3>
-          <p>Planned support</p>
-        </div>
+        <div><h3>United States</h3><p>Initial selection</p></div>
       </article>
 
       <article class="country-card">
         <div class="flag">🇬🇧</div>
-        <div>
-          <h3>United Kingdom</h3>
-          <p>Planned support</p>
-        </div>
+        <div><h3>United Kingdom</h3><p>Initial selection</p></div>
       </article>
 
       <article class="country-card">
         <div class="flag">🇨🇦</div>
-        <div>
-          <h3>Canada</h3>
-          <p>Planned support</p>
-        </div>
+        <div><h3>Canada</h3><p>Initial selection</p></div>
       </article>
 
       <article class="country-card">
         <div class="flag">🇦🇺</div>
-        <div>
-          <h3>Australia</h3>
-          <p>Planned support</p>
-        </div>
-      </article>
-
-      <article class="country-card">
-        <div class="flag">🇦🇪</div>
-        <div>
-          <h3>United Arab Emirates</h3>
-          <p>Planned support</p>
-        </div>
-      </article>
-
-      <article class="country-card">
-        <div class="flag">🇿🇦</div>
-        <div>
-          <h3>South Africa</h3>
-          <p>Planned support</p>
-        </div>
-      </article>
-
-      <article class="country-card">
-        <div class="flag">🇬🇭</div>
-        <div>
-          <h3>Ghana</h3>
-          <p>Planned support</p>
-        </div>
+        <div><h3>Australia</h3><p>Initial selection</p></div>
       </article>
 
       <article class="country-card">
         <div class="flag">🇩🇪</div>
-        <div>
-          <h3>Germany</h3>
-          <p>Planned support</p>
-        </div>
+        <div><h3>Germany</h3><p>Initial selection</p></div>
       </article>
 
       <article class="country-card">
         <div class="flag">🇫🇷</div>
-        <div>
-          <h3>France</h3>
-          <p>Planned support</p>
-        </div>
-      </article>
-
-      <article class="country-card">
-        <div class="flag">🇮🇳</div>
-        <div>
-          <h3>India</h3>
-          <p>Planned support</p>
-        </div>
+        <div><h3>France</h3><p>Initial selection</p></div>
       </article>
 
       <article class="country-card">
         <div class="flag">🇸🇬</div>
-        <div>
-          <h3>Singapore</h3>
-          <p>Planned support</p>
-        </div>
+        <div><h3>Singapore</h3><p>Initial selection</p></div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇯🇵</div>
+        <div><h3>Japan</h3><p>Initial selection</p></div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇮🇹</div>
+        <div><h3>Italy</h3><p>Initial selection</p></div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇪🇸</div>
+        <div><h3>Spain</h3><p>Initial selection</p></div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇹🇼</div>
+        <div><h3>Taiwan</h3><p>Initial selection</p></div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇧🇷</div>
+        <div><h3>Brazil</h3><p>Initial selection</p></div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇲🇽</div>
+        <div><h3>Mexico</h3><p>Initial selection</p></div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇵🇭</div>
+        <div><h3>Philippines</h3><p>Initial selection</p></div>
       </article>
 
     </div>
@@ -349,13 +323,13 @@
   <section class="global-notice">
     <h2>Building a Global Marketplace</h2>
     <p>
-      Our vision is to make Cardonior accessible to gift-card
-      users in different parts of the world.
+      These 14 countries are our initial selection.
+      We plan to expand Cardonior to more countries later.
     </p>
     <p style="margin-top:10px;">
-      The countries listed above represent planned reach only.
-      Gift-card availability, rates, trading partners and services
-      have not yet been verified or activated.
+      Country selection does not mean gift-card trading is active.
+      Availability, rates, trading partners and services still need
+      to be verified and activated.
     </p>
   </section>
 
@@ -383,9 +357,14 @@
   const menuButton = document.getElementById("menuButton");
   const navigation = document.getElementById("navigation");
 
-  menuButton.addEventListener("click", () => {
-    navigation.classList.toggle("open");
-  });
+  if (menuButton && navigation) {
+    menuButton.setAttribute("aria-expanded", "false");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
 
   const countrySearch = document.getElementById("countrySearch");
   const countryCards = document.querySelectorAll(".country-card");
@@ -398,7 +377,6 @@
 
     countryCards.forEach(card => {
       const matches = card.textContent.toLowerCase().includes(query);
-
       card.classList.toggle("hidden", !matches);
 
       if (matches) visible++;
