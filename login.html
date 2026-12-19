@@ -15,7 +15,6 @@
         radial-gradient(circle at 85% 15%, #164879, transparent 35%),
         linear-gradient(145deg, #08111f, #102744);
     }
-
     .login-screen {
       min-height: 78vh;
       display: flex;
@@ -23,7 +22,6 @@
       justify-content: center;
       padding: 35px 18px;
     }
-
     .login-card {
       width: 100%;
       max-width: 470px;
@@ -33,7 +31,6 @@
       padding: 35px 27px;
       box-shadow: 0 20px 55px rgba(0,0,0,.3);
     }
-
     .brand-icon {
       width: 65px;
       height: 65px;
@@ -47,25 +44,21 @@
       font-size: 32px;
       font-weight: bold;
     }
-
     .login-card h1 {
       text-align: center;
       margin-bottom: 10px;
     }
-
     .muted {
       color: #b9c6d8;
       font-size: 14px;
       text-align: center;
       line-height: 1.6;
     }
-
     .login-card label {
       display: block;
       margin-top: 20px;
       font-weight: bold;
     }
-
     .login-card input {
       width: 100%;
       padding: 14px;
@@ -75,8 +68,40 @@
       border: 1px solid #344861;
       border-radius: 9px;
       font-size: 16px;
+      box-sizing: border-box;
     }
-
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .password-wrapper input {
+      padding-right: 52px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 5px;
+      top: 8px;
+      width: 43px !important;
+      height: 45px;
+      margin: 0 !important;
+      padding: 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent !important;
+      color: #b9c6d8 !important;
+      border: none !important;
+      cursor: pointer;
+    }
+    .toggle-password svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .login-card button {
       width: 100%;
       padding: 15px;
@@ -89,19 +114,16 @@
       font-size: 16px;
       cursor: pointer;
     }
-
     .login-card button:disabled {
       opacity: .6;
       cursor: not-allowed;
     }
-
     .login-card button.secondary {
       background: #243d5a;
       color: white;
       border: 1px solid #456486;
       margin-top: 12px;
     }
-
     .notice {
       background: #172b43;
       padding: 15px;
@@ -109,28 +131,21 @@
       margin-top: 20px;
       border: 1px solid #263951;
     }
-
     .notice p {
       color: #b9c6d8;
       font-size: 13px;
       margin-top: 5px;
     }
-
     .login-links {
       text-align: center;
       margin-top: 22px;
       line-height: 2.2;
     }
-
     .login-links a {
       color: #55a5ff;
       text-decoration: none;
     }
-
-    #message {
-      margin-top: 15px;
-    }
-
+    #message { margin-top: 15px; }
     footer {
       background: transparent;
       margin-top: 0;
@@ -168,12 +183,26 @@
         required>
 
       <label for="password">Password</label>
-      <input
-        type="password"
-        id="password"
-        placeholder="Enter your password"
-        autocomplete="current-password"
-        required>
+      <div class="password-wrapper">
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required>
+
+        <button
+          type="button"
+          class="toggle-password"
+          aria-label="Show password"
+          aria-pressed="false"
+          data-target="password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
 
       <button type="submit" id="loginButton">
         Login
@@ -209,6 +238,23 @@
   <small>© 2026 Cardonior.</small>
 </footer>
 
+<script>
+  document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.target);
+      const showing = input.type === "password";
+
+      input.type = showing ? "text" : "password";
+      button.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+      button.setAttribute("aria-pressed", String(showing));
+
+      button.innerHTML = showing
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.5 10.5 0 0112 5c6.5 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 005.8-1.8"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    });
+  });
+</script>
+
 <script type="module">
   import { initializeApp }
     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -238,8 +284,6 @@
   const loginButton = document.getElementById("loginButton");
   const resendButton = document.getElementById("resendButton");
 
-  let unverifiedUser = null;
-
   loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
@@ -263,14 +307,12 @@
       await userCredential.user.reload();
 
       if (!userCredential.user.emailVerified) {
-        unverifiedUser = userCredential.user;
         resendButton.hidden = false;
 
         message.textContent =
           "Your email is not verified yet. Check your inbox or tap Resend Verification Email.";
 
         await signOut(auth);
-        unverifiedUser = null;
         return;
       }
 
