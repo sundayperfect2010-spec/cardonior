@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>My Wallet | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 30px 0 20px; }
+    .wallet-card {
+      background: linear-gradient(135deg,#173d68,#10243d);
+      border: 1px solid #34577b;
+      border-radius: 17px;
+      padding: 25px;
+      margin: 20px 0;
+    }
+    .wallet-card h1 { font-size: 32px; margin: 12px 0; }
+    .wallet-actions {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .wallet-actions a {
+      display: block;
+      text-align: center;
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 11px;
+      padding: 15px 8px;
+      color: white;
+      text-decoration: none;
+    }
+    .wallet-info {
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 13px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .wallet-info p {
+      color: #aab8ca;
+      padding: 12px 0;
+      border-bottom: 1px solid #26364c;
+    }
+    .notice {
+      background: #44351a;
+      color: #f6d28a;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">MY ACCOUNT</p>
+    <h1>My Wallet</h1>
+    <p>View your Cardonior demonstration wallet.</p>
+  </section>
+
+  <section class="wallet-card">
+    <p>AVAILABLE DEMO BALANCE</p>
+    <h1>₦0.00</h1>
+    <small>NGN · Simulated wallet balance</small>
+  </section>
+
+  <section>
+    <h2>Wallet Actions</h2>
+
+    <div class="wallet-actions">
+      <a href="help.html">＋ Deposit Information</a>
+      <a href="help.html">− Withdrawal Information</a>
+      <a href="transactions.html">📜 Transactions</a>
+      <a href="dashboard.html">⌂ Dashboard</a>
+    </div>
+  </section>
+
+  <section class="wallet-info">
+    <h2>Wallet Information</h2>
+    <p>Wallet currency: Nigerian Naira (NGN)</p>
+    <p>Wallet balance: ₦0.00</p>
+    <p>Wallet status: Demonstration</p>
+    <p>Real deposits: Not available</p>
+    <p>Real withdrawals: Not available</p>
+  </section>
+
+  <section class="wallet-info">
+    <h2>Recent Wallet Activity</h2>
+    <p>No wallet activity yet.</p>
+    <a href="transactions.html">View transaction history →</a>
+  </section>
+
+  <section class="notice">
+    <h3>Demonstration Wallet</h3>
+    <p>
+      This is not a real financial wallet. Do not send money
+      or enter bank details. Deposit and withdrawal services
+      are not connected.
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p><a href="index.html">Return Home</a></p>
+    <small>Development prototype</small>
+  </footer>
+
+</main>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
+
+</body>
+</html>
