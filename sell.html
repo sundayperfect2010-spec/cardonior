@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Sell Gift Cards | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-heading { padding: 35px 0 20px; }
+    .sell-form {
+      background: #111e30;
+      border: 1px solid #26364c;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .sell-form label {
+      display: block;
+      margin: 17px 0 8px;
+    }
+    .sell-form input,
+    .sell-form select {
+      width: 100%;
+      padding: 14px;
+      background: #08111f;
+      color: white;
+      border: 1px solid #26364c;
+      border-radius: 9px;
+    }
+    .sell-form button { width: 100%; margin-top: 20px; }
+    .estimate {
+      background: #172b43;
+      padding: 18px;
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+    .notice {
+      background: #172b43;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="page-heading">
+    <p class="tag">CARDONIOR MARKETPLACE</p>
+    <h1>Sell Your Gift Cards</h1>
+    <p>Explore how gift-card value estimates will work.</p>
+  </section>
+
+  <section class="sell-form">
+    <h2>Gift Card Information</h2>
+
+    <label for="country">Gift Card Country</label>
+    <select id="country">
+      <option value="">Select country</option>
+      <option>United States</option>
+      <option>United Kingdom</option>
+      <option>Canada</option>
+      <option>Australia</option>
+      <option>Germany</option>
+      <option>France</option>
+      <option>Nigeria</option>
+      <option>South Africa</option>
+      <option>India</option>
+      <option>Japan</option>
+      <option>Ghana</option>
+      <option>Kenya</option>
+    </select>
+
+    <label for="brand">Gift Card Brand</label>
+    <select id="brand">
+      <option value="">Select brand</option>
+      <option>Amazon</option>
+      <option>Apple</option>
+      <option>Google Play</option>
+      <option>Steam</option>
+      <option>PlayStation</option>
+      <option>Xbox</option>
+      <option>Sephora</option>
+      <option>Walmart</option>
+    </select>
+
+    <label for="currency">Card Currency</label>
+    <select id="currency">
+      <option value="">Select currency</option>
+      <option value="USD">USD</option>
+      <option value="GBP">GBP</option>
+      <option value="CAD">CAD</option>
+      <option value="AUD">AUD</option>
+      <option value="EUR">EUR</option>
+    </select>
+
+    <label for="amount">Card Face Value</label>
+    <input type="number" id="amount" min="1"
+      step="0.01" placeholder="Enter card value">
+
+    <button class="primary" onclick="calculateEstimate()">
+      Calculate Demo Estimate
+    </button>
+
+    <div class="estimate" id="estimate" aria-live="polite">
+      <h3>Estimated Value</h3>
+      <p id="result">Your estimate will appear here.</p>
+    </div>
+  </section>
+
+  <section class="notice">
+    <h3>Demo Only</h3>
+    <p>
+      This page does not accept gift-card codes, PINs,
+      card images or financial information. No actual
+      gift-card submission, verification, trading or payout
+      takes place.
+    </p>
+  </section>
+
+  <footer>
+    <h2>Cardonior.</h2>
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="buy.html">Buy Cards</a> |
+      <a href="rates.html">Rates</a>
+    </p>
+    <small>Development prototype</small>
+  </footer>
+
+</main>
+
+<script>
+  function calculateEstimate() {
+    const country = document.getElementById("country").value;
+    const brand = document.getElementById("brand").value;
+    const currency = document.getElementById("currency").value;
+    const amount = Number(document.getElementById("amount").value);
+    const result = document.getElementById("result");
+
+    if (!country || !brand || !currency || !amount || amount <= 0) {
+      result.textContent = "Please complete all fields with valid information.";
+      return;
+    }
+
+    result.textContent =
+      "Your " + brand + " card from " + country +
+      " has a face value of " + amount.toFixed(2) + " " +
+      currency + ". A verified trading estimate is not available yet.";
+  }
+
+  const menuButton = document.getElementById("menuButton");
+  const navigation = document.getElementById("navigation");
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+</script>
+
+</body>
+</html>
