@@ -5,286 +5,176 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
-  <title>Cardonior | Global Gift Card Marketplace</title>
-  <meta name="description" content="Discover international gift cards with Cardonior.">
+  <title>Welcome to Cardonior</title>
+  <meta name="description" content="Welcome to Cardonior, your global gift card marketplace.">
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .top-actions {
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 15%, #164879 0, transparent 35%),
+        linear-gradient(145deg, #08111f, #102744);
+    }
+
+    .header {
+      position: relative;
+      background: transparent;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .welcome-screen {
+      min-height: 78vh;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      padding: 45px 20px;
     }
-    .top-actions a {
-      padding: 10px 15px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
+
+    .welcome-card {
+      width: 100%;
+      max-width: 570px;
+      text-align: center;
+      padding: 45px 30px;
+      background: rgba(17, 35, 58, .94);
+      border: 1px solid #345477;
+      border-radius: 22px;
+      box-shadow: 0 20px 65px rgba(0,0,0,.3);
     }
-    .signup-link {
-      background: #2678df;
-      color: white;
-    }
-    .login-link {
-      border: 1px solid #52647d;
-      color: white;
-    }
-    .welcome {
-      padding: 65px 25px;
-      background: linear-gradient(135deg,#102b4b,#08111f);
-      border: 1px solid #263c57;
-      border-radius: 18px;
-      margin: 25px 0;
-    }
-    .welcome h1 {
-      font-size: clamp(34px,7vw,55px);
-      line-height: 1.15;
-      margin: 18px 0;
-    }
-    .welcome h1 span { color: #55a5ff; }
-    .welcome > p:not(.tag) {
-      color: #c3d1e2;
-      max-width: 580px;
-      line-height: 1.7;
-    }
-    .hero-actions {
+
+    .brand-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 22px;
+      border-radius: 20px;
+      background: #20d6b1;
+      color: #08111f;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-    .hero-actions a {
-      padding: 14px 21px;
-      border-radius: 9px;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
       font-weight: bold;
     }
-    .primary { background: #2678df; color: white; }
-    .secondary { border: 1px solid #71839b; color: white; }
-    .section-heading { margin: 35px 0 18px; }
-    .card-grid {
+
+    .welcome-card h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    .welcome-card h1 span {
+      color: #20d6b1;
+    }
+
+    .welcome-card > p {
+      color: #bdcce0;
+      margin: 15px auto 28px;
+      max-width: 430px;
+    }
+
+    .welcome-actions {
       display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-      gap: 15px;
+      gap: 14px;
     }
-    .feature {
-      background: #111e30;
-      border: 1px solid #26364c;
-      border-radius: 13px;
-      padding: 20px;
+
+    .welcome-actions a {
+      display: block;
+      padding: 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
     }
-    .feature p { color: #aab8ca; margin: 10px 0; line-height: 1.6; }
-    .feature a { color: #66adff; font-weight: bold; }
-    .account-banner {
-      background: #132944;
-      border-radius: 14px;
-      padding: 24px;
-      margin: 25px 0;
+
+    .create-account {
+      background: #20d6b1;
+      color: #08111f;
     }
-    .account-banner p { color: #c3d1e2; margin: 10px 0; }
-    .balance {
-      background: #111e30;
-      border: 1px solid #26364c;
-      padding: 20px;
-      border-radius: 13px;
-      margin: 20px 0;
+
+    .login-account {
+      background: #1c3554;
+      color: white;
+      border: 1px solid #55708f;
     }
-    .balance h2 { font-size: 30px; margin: 8px 0; }
-    footer { margin-top: 45px; padding: 25px 0; }
-    footer p { margin: 12px 0; }
-    @media(max-width:600px) {
-      .top-actions { display: none; }
-      .welcome { padding: 40px 20px; }
+
+    .welcome-actions a:hover {
+      opacity: .88;
+    }
+
+    .welcome-note {
+      font-size: 12px;
+      color: #91a8c2;
+      margin-top: 24px;
+    }
+
+    footer {
+      background: transparent;
+      margin-top: 0;
+    }
+
+    @media(max-width:480px) {
+      .welcome-card {
+        padding: 35px 20px;
+      }
+
+      .welcome-screen {
+        min-height: 75vh;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<header class="header">
-  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <header class="header">
+    <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  </header>
 
-  <div class="top-actions">
-    <a href="login.html" class="login-link">Login</a>
-    <a href="signup.html" class="signup-link">Sign Up</a>
-  </div>
+  <main class="welcome-screen">
 
-  <button class="menu" id="menuButton"
-    aria-label="Open navigation" aria-expanded="false">☰</button>
+    <section class="welcome-card">
 
-  <nav id="navigation" class="navigation">
-    <a href="index.html">Home</a>
-    <a href="signup.html">Create Account</a>
-    <a href="login.html">Login</a>
-    <a href="buy.html">Buy Gift Cards</a>
-    <a href="sell.html">Sell Gift Cards</a>
-    <a href="rates.html">Gift Card Rates</a>
-    <a href="countries.html">Countries</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="wallet.html">Wallet</a>
-    <a href="transactions.html">Transactions</a>
-    <a href="profile.html">Profile</a>
-    <a href="help.html">Help Centre</a>
-    <a href="about.html">About Cardonior</a>
-  </nav>
-</header>
+      <div class="brand-icon">C</div>
 
-<main class="container">
+      <p class="tag">WELCOME TO CARDONIOR</p>
 
-  <section class="welcome">
-    <p class="tag">WELCOME TO CARDONIOR</p>
+      <h1>
+        Your Global<br>
+        <span>Gift Card Marketplace.</span>
+      </h1>
 
-    <h1>
-      Your Global<br>
-      <span>Gift Card Marketplace.</span>
-    </h1>
+      <p>
+        Discover a world of gift cards.
+        Explore international brands and experience
+        a simpler way to navigate the gift-card market.
+      </p>
 
-    <p>
-      Discover gift cards from different countries.
-      Explore brands, learn about gift-card values and
-      experience a simpler way to navigate the gift-card market.
-    </p>
+      <div class="welcome-actions">
 
-    <div class="hero-actions">
-      <a href="signup.html" class="primary">Create Free Account</a>
-      <a href="login.html" class="secondary">Login to Account</a>
-    </div>
-  </section>
+        <a href="signup.html" class="create-account">
+          Create Your Account
+        </a>
 
-  <section class="account-banner">
-    <h2>New to Cardonior?</h2>
-    <p>Create a demonstration account to explore the
-      account experience we are building.</p>
-    <a href="signup.html" class="primary">Get Started →</a>
-  </section>
+        <a href="login.html" class="login-account">
+          Login to Your Account
+        </a>
 
-  <h2 class="section-heading">Explore Our Services</h2>
+      </div>
 
-  <section class="card-grid">
-    <div class="feature">
-      <h3>🛍️ Buy Gift Cards</h3>
-      <p>Explore gift-card brands and markets.</p>
-      <a href="buy.html">Explore →</a>
-    </div>
+      <p class="welcome-note">
+        Cardonior is currently a development prototype.
+        Account access and trading are not yet active.
+      </p>
 
-    <div class="feature">
-      <h3>💳 Sell Gift Cards</h3>
-      <p>Explore our planned selling experience.</p>
-      <a href="sell.html">Start Here →</a>
-    </div>
+    </section>
 
-    <div class="feature">
-      <h3>📊 Gift Card Rates</h3>
-      <p>Explore sample gift-card rate information.</p>
-      <a href="rates.html">View Rates →</a>
-    </div>
-
-    <div class="feature">
-      <h3>🌍 Supported Countries</h3>
-      <p>Discover the countries we aim to support.</p>
-      <a href="countries.html">Explore Countries →</a>
-    </div>
-  </section>
-
-  <h2 class="section-heading">Popular Gift Card Brands</h2>
-
-  <section class="card-grid">
-    <div class="feature">
-      <h3>Amazon</h3>
-      <p>Explore Amazon gift cards.</p>
-      <a href="buy.html?brand=Amazon">Explore →</a>
-    </div>
-    <div class="feature">
-      <h3>Apple</h3>
-      <p>Explore Apple gift cards.</p>
-      <a href="buy.html?brand=Apple">Explore →</a>
-    </div>
-    <div class="feature">
-      <h3>Google Play</h3>
-      <p>Explore Google Play gift cards.</p>
-      <a href="buy.html?brand=Google%20Play">Explore →</a>
-    </div>
-    <div class="feature">
-      <h3>Steam</h3>
-      <p>Explore Steam gift cards.</p>
-      <a href="buy.html?brand=Steam">Explore →</a>
-    </div>
-    <div class="feature">
-      <h3>PlayStation</h3>
-      <p>Explore PlayStation gift cards.</p>
-      <a href="buy.html?brand=PlayStation">Explore →</a>
-    </div>
-    <div class="feature">
-      <h3>Xbox</h3>
-      <p>Explore Xbox gift cards.</p>
-      <a href="buy.html?brand=Xbox">Explore →</a>
-    </div>
-  </section>
-
-  <h2 class="section-heading">Your Cardonior Account</h2>
-
-  <section class="card-grid">
-    <div class="feature">
-      <h3>📱 Dashboard</h3>
-      <p>Explore your account overview.</p>
-      <a href="dashboard.html">Open Dashboard →</a>
-    </div>
-    <div class="feature">
-      <h3>👛 Wallet</h3>
-      <p>View your demonstration wallet.</p>
-      <a href="wallet.html">Open Wallet →</a>
-    </div>
-    <div class="feature">
-      <h3>📜 Transactions</h3>
-      <p>Explore transaction history.</p>
-      <a href="transactions.html">View History →</a>
-    </div>
-    <div class="feature">
-      <h3>👤 Profile</h3>
-      <p>Explore your profile page.</p>
-      <a href="profile.html">Open Profile →</a>
-    </div>
-  </section>
-
-  <section class="balance">
-    <p>DEMONSTRATION WALLET BALANCE</p>
-    <h2>₦0.00</h2>
-    <small>No real money or transactions.</small>
-    <p><a href="wallet.html">View Wallet →</a></p>
-  </section>
-
-  <section class="account-banner">
-    <h2>Need Help?</h2>
-    <p>Visit our Help Centre to learn more about Cardonior.</p>
-    <a href="help.html">Visit Help Centre →</a>
-  </section>
+  </main>
 
   <footer>
     <h2>Cardonior.</h2>
     <p>Your Global Gift Card Marketplace</p>
-
-    <p>
-      <a href="about.html">About</a> |
-      <a href="countries.html">Countries</a> |
-      <a href="rates.html">Rates</a> |
-      <a href="help.html">Support</a> |
-      <a href="login.html">Login</a> |
-      <a href="signup.html">Sign Up</a>
-    </p>
-
-    <small>
-      Development prototype. No real trades, payments or payouts.
-    </small>
+    <small>© 2026 Cardonior. Development prototype.</small>
   </footer>
-
-</main>
-
-<script>
-  const menuButton = document.getElementById("menuButton");
-  const navigation = document.getElementById("navigation");
-
-  menuButton.addEventListener("click", () => {
-    const opened = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(opened));
-  });
-</script>
 
 </body>
 </html>
