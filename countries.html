@@ -5,50 +5,200 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
-  <title>Supported Countries | Cardonior</title>
+  <title>Countries | Cardonior</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
-    .page-heading { padding: 30px 0 20px; }
+    .countries-hero {
+      background: linear-gradient(120deg, #123b4c, #142b50, #18203e);
+      border: 1px solid #294b64;
+      border-radius: 20px;
+      padding: 35px 25px;
+      margin: 30px 0 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countries-hero::after {
+      content: "🌍";
+      position: absolute;
+      right: 25px;
+      top: 15px;
+      font-size: 90px;
+      opacity: .16;
+    }
+
+    .countries-hero .tag {
+      color: #20d6b1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .countries-hero h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      margin: 12px 0;
+      max-width: 550px;
+    }
+
+    .countries-hero p {
+      color: #c0d1e2;
+      max-width: 550px;
+      line-height: 1.7;
+    }
+
+    .country-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 25px 0 15px;
+    }
+
     .country-search {
-      width: 100%;
-      padding: 14px;
+      flex: 1;
+      min-width: 220px;
+      padding: 15px;
       background: #111e30;
       color: white;
-      border: 1px solid #26364c;
+      border: 1px solid #263951;
       border-radius: 10px;
-      margin: 15px 0;
+      font-size: 15px;
     }
+
+    .country-count {
+      color: #20d6b1;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
     .country-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-      gap: 13px;
-      margin: 20px 0;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 15px;
+      margin: 20px 0 30px;
     }
+
     .country-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
       background: #111e30;
-      border: 1px solid #26364c;
+      border: 1px solid #263951;
+      border-radius: 14px;
+      padding: 18px;
+      transition: .2s ease;
+    }
+
+    .country-card:hover {
+      border-color: #20d6b1;
+      transform: translateY(-3px);
+    }
+
+    .country-card .flag {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #1b3047;
       border-radius: 12px;
-      padding: 17px 12px;
+      font-size: 27px;
+      flex-shrink: 0;
+    }
+
+    .country-card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .country-card p {
+      color: #aab8ca;
+      font-size: 11px;
+    }
+
+    .country-card.hidden {
+      display: none;
+    }
+
+    #noResults {
+      display: none;
+      text-align: center;
+      color: #aab8ca;
+      padding: 35px 10px;
+    }
+
+    .global-notice {
+      background: #132b3c;
+      border: 1px solid #24516a;
+      border-radius: 15px;
+      padding: 22px;
+      margin: 30px 0;
+    }
+
+    .global-notice h2 {
+      margin-bottom: 10px;
+    }
+
+    .global-notice p {
+      color: #c0d1e2;
+      line-height: 1.7;
+    }
+
+    .country-bottom {
+      background: #101d30;
+      border: 1px solid #263951;
+      border-radius: 15px;
+      padding: 23px;
+      margin: 25px 0;
       text-align: center;
     }
-    .country-card .flag { font-size: 30px; }
-    .country-card h3 { margin: 9px 0 5px; }
-    .country-card p { color: #aab8ca; font-size: 12px; }
-    .notice {
-      background: #172b43;
-      border-radius: 12px;
-      padding: 18px;
-      margin: 20px 0;
+
+    .country-bottom p {
+      color: #aab8ca;
+      margin: 10px 0 18px;
     }
-    .country-card.hidden { display: none; }
-    #noResults { display: none; color: #aab8ca; }
+
+    @media(max-width: 500px) {
+      .countries-hero {
+        padding: 28px 18px;
+      }
+
+      .countries-hero::after {
+        font-size: 65px;
+        right: 10px;
+      }
+
+      .country-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .country-card {
+        padding: 13px 10px;
+        gap: 9px;
+      }
+
+      .country-card .flag {
+        width: 38px;
+        height: 38px;
+        font-size: 23px;
+      }
+
+      .country-card h3 {
+        font-size: 13px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
   <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+
   <nav id="navigation" class="navigation">
     <a href="index.html">Home</a>
     <a href="buy.html">Buy Gift Cards</a>
@@ -56,122 +206,175 @@
     <a href="rates.html">Rates</a>
     <a href="countries.html">Countries</a>
     <a href="dashboard.html">Dashboard</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
     <a href="help.html">Help</a>
   </nav>
 </header>
 
 <main class="container">
 
-  <section class="page-heading">
-    <p class="tag">GLOBAL REACH</p>
-    <h1>Explore Countries</h1>
-    <p>Discover countries Cardonior aims to support in the future.</p>
-  </section>
-
-  <input
-    type="search"
-    id="countrySearch"
-    class="country-search"
-    placeholder="Search for a country..."
-    aria-label="Search countries">
-
-  <section class="country-grid" id="countryGrid">
-
-    <article class="country-card">
-      <div class="flag">🇳🇬</div>
-      <h3>Nigeria</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇺🇸</div>
-      <h3>United States</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇬🇧</div>
-      <h3>United Kingdom</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇨🇦</div>
-      <h3>Canada</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇦🇺</div>
-      <h3>Australia</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇦🇪</div>
-      <h3>United Arab Emirates</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇿🇦</div>
-      <h3>South Africa</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇬🇭</div>
-      <h3>Ghana</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇩🇪</div>
-      <h3>Germany</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇫🇷</div>
-      <h3>France</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇮🇳</div>
-      <h3>India</h3>
-      <p>Planned support</p>
-    </article>
-
-    <article class="country-card">
-      <div class="flag">🇸🇬</div>
-      <h3>Singapore</h3>
-      <p>Planned support</p>
-    </article>
-
-  </section>
-
-  <p id="noResults">No matching country found.</p>
-
-  <section class="notice">
-    <h2>Our Global Vision</h2>
+  <section class="countries-hero">
+    <p class="tag">OUR GLOBAL VISION</p>
+    <h1>Gift Cards Without Borders.</h1>
     <p>
-      Cardonior aims to support gift cards from multiple
-      countries around the world. These countries are
-      examples of our planned reach, not confirmed service areas.
+      Cardonior aims to connect gift-card users across
+      different countries through one international platform.
+    </p>
+  </section>
+
+  <section>
+    <h2>Explore Countries</h2>
+    <p style="color:#aab8ca;margin-top:7px;">
+      Discover some of the countries we hope to support.
+    </p>
+
+    <div class="country-tools">
+      <input
+        type="search"
+        id="countrySearch"
+        class="country-search"
+        placeholder="Search for a country..."
+        aria-label="Search countries">
+
+      <span class="country-count" id="countryCount">
+        12 planned countries
+      </span>
+    </div>
+
+    <div class="country-grid" id="countryGrid">
+
+      <article class="country-card">
+        <div class="flag">🇳🇬</div>
+        <div>
+          <h3>Nigeria</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇺🇸</div>
+        <div>
+          <h3>United States</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇬🇧</div>
+        <div>
+          <h3>United Kingdom</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇨🇦</div>
+        <div>
+          <h3>Canada</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇦🇺</div>
+        <div>
+          <h3>Australia</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇦🇪</div>
+        <div>
+          <h3>United Arab Emirates</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇿🇦</div>
+        <div>
+          <h3>South Africa</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇬🇭</div>
+        <div>
+          <h3>Ghana</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇩🇪</div>
+        <div>
+          <h3>Germany</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇫🇷</div>
+        <div>
+          <h3>France</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇮🇳</div>
+        <div>
+          <h3>India</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+      <article class="country-card">
+        <div class="flag">🇸🇬</div>
+        <div>
+          <h3>Singapore</h3>
+          <p>Planned support</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p id="noResults">No matching country found. Try another search.</p>
+  </section>
+
+  <section class="global-notice">
+    <h2>Building a Global Marketplace</h2>
+    <p>
+      Our vision is to make Cardonior accessible to gift-card
+      users in different parts of the world.
     </p>
     <p style="margin-top:10px;">
-      Actual availability will depend on gift-card brands,
-      regional redemption rules, and verified trading partners.
+      The countries listed above represent planned reach only.
+      Gift-card availability, rates, trading partners and services
+      have not yet been verified or activated.
     </p>
   </section>
 
-  <p><a href="buy.html">Explore Gift Cards →</a></p>
+  <section class="country-bottom">
+    <h2>Explore the Cardonior Marketplace</h2>
+    <p>
+      Visit our gift-card pages to explore the platform prototype.
+    </p>
+    <a href="buy.html" class="btn">Explore Gift Cards</a>
+  </section>
 
   <footer>
     <h2>Cardonior.</h2>
     <p>International Gift Card Platform</p>
-    <small>Development prototype</small>
+    <small>Development prototype — services are not active.</small>
+    <p style="margin-top:12px;">
+      <a href="about.html">About</a> ·
+      <a href="help.html">Help Centre</a>
+    </p>
   </footer>
 
 </main>
@@ -187,18 +390,24 @@
   const countrySearch = document.getElementById("countrySearch");
   const countryCards = document.querySelectorAll(".country-card");
   const noResults = document.getElementById("noResults");
+  const countryCount = document.getElementById("countryCount");
 
   countrySearch.addEventListener("input", () => {
-    const query = countrySearch.value.toLowerCase();
+    const query = countrySearch.value.trim().toLowerCase();
     let visible = 0;
 
     countryCards.forEach(card => {
       const matches = card.textContent.toLowerCase().includes(query);
+
       card.classList.toggle("hidden", !matches);
+
       if (matches) visible++;
     });
 
-    noResults.style.display = visible ? "none" : "block";
+    noResults.style.display = visible === 0 ? "block" : "none";
+
+    countryCount.textContent =
+      visible + (visible === 1 ? " country shown" : " countries shown");
   });
 </script>
 
