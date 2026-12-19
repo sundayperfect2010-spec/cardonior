@@ -1,149 +1,171 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Cardonior | Gift Card Trading</title>
-
+  <meta name="theme-color" content="#08111f">
+  <title>Cardonior | Global Gift Card Trading</title>
+  <meta name="description" content="Cardonior is a global gift card trading platform prototype with estimated values in Nigerian Naira.">
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
 <header class="header">
+  <a href="#home" class="logo">
+    Cardonior<span>.</span>
+  </a>
 
-  <h2>Cardonior<span>.</span></h2>
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">
+    ☰
+  </button>
 
-  <button class="menu">☰</button>
-
+  <nav id="navigation" class="navigation">
+    <a href="#home">Home</a>
+    <a href="#trade">Trade Gift Cards</a>
+    <a href="#countries">Countries</a>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+  </nav>
 </header>
 
 <main class="container">
 
-  <section class="welcome">
-
+  <section class="welcome" id="home">
     <p class="tag">YOUR GLOBAL GIFT CARD PLATFORM</p>
 
-    <h1>Trade Gift Cards.<br><span>Get Paid in Naira.</span></h1>
+    <h1>
+      Trade Gift Cards.<br>
+      <span>Get Paid in Naira.</span>
+    </h1>
 
-    <p>Exchange gift cards from supported countries and view their estimated value in Nigerian Naira.</p>
+    <p>
+      Explore gift cards from countries around the world
+      and view estimated values in Nigerian Naira.
+    </p>
 
-    <button class="primary" onclick="showTrade()">Start Trading</button>
-
+    <button class="primary" onclick="showTrade()">
+      Start Trading
+    </button>
   </section>
 
   <section class="balance">
-
     <p>DEMO WALLET BALANCE</p>
-
     <h2 id="balance">₦0.00</h2>
-
     <small>Private prototype · Simulated balance</small>
-
   </section>
 
   <section class="trade" id="trade">
-
     <h2>Trade a Gift Card</h2>
 
-    <label>Choose country</label>
+    <p>
+      Select the country where your gift card was issued.
+    </p>
+
+    <label for="country">Choose country</label>
 
     <select id="country">
-
       <option value="">Select country</option>
-
-      <option>United States</option>
-
-      <option>United Kingdom</option>
-
-      <option>Canada</option>
-
-      <option>Australia</option>
-
-      <option>Germany</option>
-
-      <option>France</option>
-
     </select>
 
-    <label>Choose gift card</label>
+    <label for="card">Choose gift card</label>
 
-    <select id="card">
-
-      <option value="">Select gift card</option>
-
-      <option>Amazon</option>
-
-      <option>Apple</option>
-
-      <option>Steam</option>
-
-      <option>Google Play</option>
-
-      <option>iTunes</option>
-
-      <option>Walmart</option>
-
-      <option>Razer Gold</option>
-
-      <option>eBay</option>
-
+    <select id="card" disabled>
+      <option value="">Select a country first</option>
     </select>
 
-    <label>Gift card value</label>
+    <label for="amount">Gift card value (USD equivalent)</label>
 
-    <input type="number" id="amount" placeholder="Enter card value">
+    <input
+      type="number"
+      id="amount"
+      min="1"
+      step="0.01"
+      placeholder="Enter card value"
+    >
 
-    <button class="primary" onclick="calculateTrade()">Calculate Estimated Value</button>
+    <button class="primary" onclick="calculateTrade()">
+      Calculate Estimated Value
+    </button>
 
-    <div id="result"></div>
+    <div id="result" aria-live="polite"></div>
+
+    <small>
+      Demonstration only. Rates are illustrative, not live
+      market quotes. No real trades or payouts are processed.
+    </small>
+  </section>
+
+  <section id="countries" class="features">
+    <h2>Global Country Coverage</h2>
+
+    <p>
+      Cardonior is designed to expand across countries where
+      gift cards are available.
+    </p>
+
+    <div class="feature">
+      <h3>🌍 Africa</h3>
+      <p>Nigeria, South Africa, Ghana, Kenya, Egypt and more.</p>
+    </div>
+
+    <div class="feature">
+      <h3>🌎 North and South America</h3>
+      <p>United States, Canada, Brazil, Mexico and more.</p>
+    </div>
+
+    <div class="feature">
+      <h3>🌏 Asia</h3>
+      <p>India, Japan, Singapore, Malaysia and more.</p>
+    </div>
+
+    <div class="feature">
+      <h3>🌍 Europe</h3>
+      <p>United Kingdom, Germany, France, Italy and more.</p>
+    </div>
+
+    <div class="feature">
+      <h3>🌏 Oceania</h3>
+      <p>Australia, New Zealand and more.</p>
+    </div>
 
   </section>
 
-  <section class="features">
-
+  <section class="features" id="features">
     <h2>Why Cardonior?</h2>
 
     <div class="feature">
-
       <h3>🌍 Global Coverage</h3>
-
-      <p>Designed for gift cards from supported countries worldwide.</p>
-
+      <p>Designed to support gift cards from countries worldwide.</p>
     </div>
 
     <div class="feature">
-
       <h3>₦ Nigerian Naira</h3>
-
-      <p>All displayed estimates are converted into Naira.</p>
-
+      <p>View illustrative estimates in Nigerian Naira.</p>
     </div>
 
     <div class="feature">
-
-      <h3>🔐 Private Platform</h3>
-
-      <p>Your private development dashboard.</p>
-
+      <h3>🔐 Secure Development</h3>
+      <p>Built with security and responsible trading in mind.</p>
     </div>
+  </section>
 
+  <section class="features" id="about">
+    <h2>About Cardonior</h2>
+
+    <p>
+      Cardonior is being developed as an international gift
+      card trading platform. Its goal is to make supported
+      gift card markets easier to explore.
+    </p>
   </section>
 
   <footer>
-
     <h2>Cardonior.</h2>
-
     <p>Global Gift Card Trading</p>
-
     <small>Private development prototype</small>
-
   </footer>
 
 </main>
@@ -151,5 +173,4 @@
 <script src="app.js"></script>
 
 </body>
-
 </html>
