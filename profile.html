@@ -150,17 +150,10 @@ body {
   color: #19d6c3;
 }
 
-#authLoading, #authError {
-  text-align: center;
-  padding: 70px 20px;
-}
-
-#authLoading {
-  color: #19d6c3;
-}
-
 #authError {
   display: none;
+  text-align: center;
+  padding: 70px 20px;
   color: #ff7777;
 }
 
@@ -187,9 +180,7 @@ body {
 
 <body>
 
-<div id="authLoading">Checking your account...</div>
-
-<div id="authError">
+<div id="authError" hidden>
   <p id="authErrorMessage">Unable to verify your account.</p>
   <a href="login.html">Go to Login</a>
 </div>
@@ -208,12 +199,12 @@ body {
   </section>
 
   <section class="profile-identity">
-    <h1 id="profileName">Loading...</h1>
+    <h1 id="profileName"></h1>
   </section>
 
   <section class="email-row">
     <span class="email-label">Mail</span>
-    <span class="email-value" id="profileEmail">Loading...</span>
+    <span class="email-value" id="profileEmail"></span>
   </section>
 
   <section class="profile-options">
@@ -253,14 +244,12 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const loading = document.getElementById("authLoading");
 const errorBox = document.getElementById("authError");
 const content = document.getElementById("profileContent");
 
 function showError(message) {
-  loading.hidden = true;
   content.hidden = true;
-  errorBox.style.display = "block";
+  errorBox.hidden = false;
   document.getElementById("authErrorMessage").textContent = message;
 }
 
@@ -287,7 +276,7 @@ onAuthStateChanged(auth, async user => {
   try {
     await user.reload();
 
-    if (!auth.currentUser.emailVerified) {
+    if (!auth.currentUser?.emailVerified) {
       await signOut(auth);
       window.location.replace("login.html");
       return;
@@ -303,8 +292,7 @@ onAuthStateChanged(auth, async user => {
 
     showPicture(picture || currentUser.photoURL, name);
 
-    loading.hidden = true;
-    errorBox.style.display = "none";
+    errorBox.hidden = true;
     content.hidden = false;
 
   } catch (error) {
