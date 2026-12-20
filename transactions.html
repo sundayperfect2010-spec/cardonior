@@ -10,6 +10,7 @@
 
 <style>
 .page-heading{padding:32px 0 20px}
+
 .transaction-hero{
   background:linear-gradient(120deg,#123d49,#10233b 65%,#183c55);
   border-radius:18px;
@@ -17,6 +18,7 @@
   margin:20px 0;
 }
 .transaction-hero p{margin-top:8px}
+
 .stats{
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -31,6 +33,7 @@
 }
 .stat p{color:#94a3b8;font-size:13px}
 .stat h2{font-size:27px;margin-top:8px;color:#20d6b1}
+
 .transaction-panel{
   background:#101d30;
   border:1px solid #263951;
@@ -40,6 +43,7 @@
 }
 .transaction-panel h2{margin-bottom:8px}
 .transaction-panel>p{font-size:13px;color:#94a3b8}
+
 .filters{
   display:grid;
   gap:13px;
@@ -60,6 +64,7 @@
   border-radius:9px;
   font-size:14px;
 }
+
 .empty{
   text-align:center;
   background:#101d30;
@@ -71,6 +76,7 @@
 .empty-icon{font-size:38px;margin-bottom:12px}
 .empty p{color:#94a3b8;margin:10px 0 18px;font-size:13px}
 .empty a{color:#20d6b1;font-weight:bold}
+
 .transaction-notice{
   background:#302719;
   border:1px solid #765d2c;
@@ -80,11 +86,14 @@
   margin:22px 0;
   font-size:13px;
 }
+.transaction-notice p{margin-top:7px;line-height:1.6}
+
 .filter-status{
   color:#20d6b1;
   font-size:12px;
   margin-top:12px;
 }
+
 @media(min-width:650px){
   .stats{grid-template-columns:repeat(4,1fr)}
   .filters{grid-template-columns:2fr 1fr 1fr;align-items:end}
@@ -124,13 +133,13 @@
 <section class="page-heading">
   <p class="tag">MY ACCOUNT</p>
   <h1>Transaction History</h1>
-  <p>Review your Cardonior demonstration activity.</p>
+  <p>View and keep track of your transaction activity.</p>
 </section>
 
 <section class="transaction-hero">
   <p class="muted">TRANSACTION OVERVIEW</p>
   <h2>Your Activity</h2>
-  <p>Keep track of your demonstration transaction history.</p>
+  <p>All your transaction records will be displayed here.</p>
 </section>
 
 <section class="stats">
@@ -157,7 +166,7 @@
 
 <section class="transaction-panel">
   <h2>Find Transactions</h2>
-  <p>Search and filter the demonstration transaction history.</p>
+  <p>Search and filter your transaction history.</p>
 
   <div class="filters">
     <div>
@@ -187,7 +196,7 @@
   </div>
 
   <p class="filter-status" id="filterMessage" aria-live="polite">
-    Showing all demonstration records.
+    Showing all available records.
   </p>
 </section>
 
@@ -196,20 +205,19 @@
   <h2 id="emptyTitle">No Transactions Yet</h2>
 
   <p id="emptyText">
-    Your demonstration transaction history is currently empty.
-    Sample transaction records have not been added.
+    Your transaction history is currently empty.
+    There are no transaction records to display.
   </p>
 
   <a href="buy.html">Explore Gift Cards →</a>
 </section>
 
 <section class="transaction-notice">
-  <strong>Important Transaction Notice</strong>
+  <strong>Transaction Information</strong>
   <p>
-    This page currently displays an empty demonstration history.
-    It does not record real purchases, sales, payments, transfers
-    or payouts. The search and filters are interface demonstrations,
-    not connected transaction records.
+    Transaction history is not connected to a transaction service yet.
+    No purchases, sales, payments, transfers or payouts are processed
+    through this page.
   </p>
 </section>
 
@@ -222,7 +230,7 @@
     <a href="wallet.html">Wallet</a> ·
     <a href="help.html">Help Centre</a>
   </p>
-  <p>© 2026 Cardonior · Development Version</p>
+  <p>© 2026 Cardonior</p>
 </footer>
 
 <script>
@@ -249,13 +257,13 @@ function filterTransactions(){
 
   document.getElementById("emptyText").textContent=
     hasFilters
-    ?"No demonstration transactions match your selected search and filters."
-    :"Your demonstration transaction history is currently empty. Sample transaction records have not been added.";
+    ?"No transaction records match your selected search and filters."
+    :"Your transaction history is currently empty. There are no transaction records to display.";
 
   document.getElementById("filterMessage").textContent=
     hasFilters
     ?"No records match your current filters."
-    :"Showing all demonstration records.";
+    :"Showing all available records.";
 }
 
 search.addEventListener("input",filterTransactions);
