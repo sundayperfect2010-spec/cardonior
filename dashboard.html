@@ -9,9 +9,7 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -20,13 +18,9 @@
       font-family: Arial, sans-serif;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
 
     /* MENU */
 
@@ -54,9 +48,7 @@
       box-shadow: 12px 0 35px rgba(0,0,0,.3);
     }
 
-    .sidebar.open {
-      transform: translateX(0);
-    }
+    .sidebar.open { transform: translateX(0); }
 
     .brand {
       display: block;
@@ -70,9 +62,7 @@
     }
 
     .brand span,
-    .footer-brand span {
-      color: #20d6d1;
-    }
+    .footer-brand span { color: #20d6d1; }
 
     .side-nav {
       display: flex;
@@ -159,9 +149,7 @@
       cursor: pointer;
     }
 
-    .menu-button:hover {
-      border-color: #20d6d1;
-    }
+    .menu-button:hover { border-color: #20d6d1; }
 
     .menu-button span {
       display: block;
@@ -180,9 +168,7 @@
       min-width: 0;
     }
 
-    .top-profile-name {
-      overflow-wrap: anywhere;
-    }
+    .top-profile-name { overflow-wrap: anywhere; }
 
     .top-avatar {
       width: 45px;
@@ -357,12 +343,29 @@
     }
 
     .balance-toggle {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: transparent;
       color: #b9cde1;
       border: none;
-      padding: 8px;
+      border-radius: 50%;
+      padding: 7px;
       cursor: pointer;
-      font-size: 20px;
+      transition: color .2s, background .2s;
+    }
+
+    .balance-toggle:hover {
+      color: #20d6d1;
+      background: rgba(32,214,209,.1);
+    }
+
+    .balance-toggle svg {
+      width: 23px;
+      height: 23px;
+      display: block;
     }
 
     .wallet-label {
@@ -407,9 +410,7 @@
 
     /* TRANSACTIONS */
 
-    .activity-panel {
-      overflow: hidden;
-    }
+    .activity-panel { overflow: hidden; }
 
     .activity-icon {
       color: #20d6d1;
@@ -447,9 +448,7 @@
       min-width: 220px;
     }
 
-    .marketplace-content h2 {
-      margin: 0 0 9px;
-    }
+    .marketplace-content h2 { margin: 0 0 9px; }
 
     .marketplace-content p {
       color: #b9cde1;
@@ -491,18 +490,14 @@
       display: block;
     }
 
-    .gift-card.google {
-      transform: rotate(-9deg);
+    .gift-card.google { transform: rotate(-9deg); }
+
+    .gift-card.apple {
+      transform: rotate(1deg) scale(1.06);
+      z-index: 2;
     }
 
-    .gift-card.amazon {
-      transform: rotate(1deg);
-      z-index: 1;
-    }
-
-    .gift-card.playstation {
-      transform: rotate(9deg);
-    }
+    .gift-card.steam { transform: rotate(9deg); }
 
     /* FOOTER */
 
@@ -534,9 +529,7 @@
       font-size: 14px;
     }
 
-    .footer-powered strong {
-      color: #20d6d1;
-    }
+    .footer-powered strong { color: #20d6d1; }
 
     /* AUTHENTICATION */
 
@@ -553,16 +546,12 @@
       color: #ffb1b1;
     }
 
-    #authError a {
-      color: #20d6d1;
-    }
+    #authError a { color: #20d6d1; }
 
     /* MOBILE */
 
     @media(max-width:850px) {
-      .dashboard-main {
-        padding: 20px 17px 30px;
-      }
+      .dashboard-main { padding: 20px 17px 30px; }
 
       .globe-art {
         width: 30%;
@@ -592,9 +581,7 @@
         font-size: 14px;
       }
 
-      .dashboard-main {
-        padding: 16px 13px 25px;
-      }
+      .dashboard-main { padding: 16px 13px 25px; }
 
       .welcome-banner {
         padding: 22px 16px;
@@ -602,17 +589,10 @@
         min-height: 170px;
       }
 
-      .welcome-text h1 {
-        font-size: 19px;
-      }
+      .welcome-text h1 { font-size: 19px; }
+      .welcome-text h2 { font-size: 23px; }
 
-      .welcome-text h2 {
-        font-size: 23px;
-      }
-
-      .welcome-text p {
-        font-size: 12px;
-      }
+      .welcome-text p { font-size: 12px; }
 
       .globe-art {
         width: 32%;
@@ -635,13 +615,9 @@
         height: 51px;
       }
 
-      .wallet-information {
-        gap: 13px;
-      }
+      .wallet-information { gap: 13px; }
 
-      .wallet-panel .primary-button {
-        width: 100%;
-      }
+      .wallet-panel .primary-button { width: 100%; }
 
       .gift-card-art {
         min-width: 100%;
@@ -653,35 +629,20 @@
         height: 120px;
       }
 
-      .marketplace-buttons {
-        flex-direction: column;
-      }
+      .marketplace-buttons { flex-direction: column; }
 
-      .marketplace-buttons a {
-        width: 100%;
-      }
+      .marketplace-buttons a { width: 100%; }
 
-      .dashboard-footer {
-        padding: 22px 16px;
-      }
+      .dashboard-footer { padding: 22px 16px; }
     }
 
     @media(max-width:380px) {
-      .welcome-text h1 {
-        font-size: 17px;
-      }
+      .welcome-text h1 { font-size: 17px; }
+      .welcome-text h2 { font-size: 19px; }
 
-      .welcome-text h2 {
-        font-size: 19px;
-      }
+      .globe-art { min-width: 85px; }
 
-      .globe-art {
-        min-width: 85px;
-      }
-
-      .top-profile {
-        gap: 6px;
-      }
+      .top-profile { gap: 6px; }
 
       .gift-card {
         width: 78px;
@@ -773,8 +734,6 @@
         <span></span>
       </button>
 
-      <!-- PROFILE LINK -->
-
       <a href="profile.html" class="top-profile">
 
         <div class="top-avatar" id="topAvatar">C</div>
@@ -800,8 +759,6 @@
             Here's what's happening with your Cardonior account.
           </p>
         </div>
-
-        <!-- GLOBE ILLUSTRATION -->
 
         <div class="globe-art" aria-hidden="true">
           <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
@@ -889,7 +846,20 @@
                 aria-label="Hide balance"
                 aria-pressed="false"
                 title="Hide balance">
-                ◉
+
+                <!-- EYE ICON -->
+                <svg id="balanceEyeIcon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+
               </button>
 
             </div>
@@ -953,9 +923,11 @@
 
         </div>
 
-        <!-- GOOGLE PLAY, AMAZON AND PLAYSTATION CARD ARTWORK -->
+        <!-- GOOGLE PLAY, APPLE AND STEAM CARD ARTWORK -->
 
         <div class="gift-card-art" aria-label="Gift card illustrations">
+
+          <!-- GOOGLE PLAY -->
 
           <div class="gift-card google">
             <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
@@ -977,45 +949,73 @@
             </svg>
           </div>
 
-          <div class="gift-card amazon">
+          <!-- APPLE - CENTRE AND FRONT -->
+
+          <div class="gift-card apple">
             <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="amazonBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#202a38"/>
-                  <stop offset="1" stop-color="#02060c"/>
+                <linearGradient id="appleBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#343a45"/>
+                  <stop offset="1" stop-color="#080b12"/>
                 </linearGradient>
               </defs>
-              <rect width="120" height="160" rx="12" fill="url(#amazonBg)"/>
-              <text x="60" y="77" text-anchor="middle"
-                font-size="23" font-weight="bold" fill="white">amazon</text>
-              <path d="M28 86Q60 109 92 86"
-                fill="none" stroke="#ffae36" stroke-width="4"
-                stroke-linecap="round"/>
-              <path d="M84 82L94 86L86 93"
-                fill="none" stroke="#ffae36" stroke-width="3"
-                stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="60" y="126" text-anchor="middle"
-                font-size="10" letter-spacing="2" fill="#dce7f3">GIFT CARD</text>
+
+              <rect width="120" height="160" rx="12" fill="url(#appleBg)"/>
+
+              <path d="M64 48
+                C59 48 56 52 51 52
+                C46 52 43 48 38 50
+                C29 53 28 65 31 77
+                C34 91 43 108 52 108
+                C57 108 58 105 64 105
+                C70 105 72 108 77 108
+                C85 108 94 92 96 83
+                C88 80 84 73 85 66
+                C86 59 91 55 96 53
+                C90 46 82 44 75 46
+                C70 47 67 48 64 48Z"
+                fill="white"/>
+
+              <path d="M65 45
+                C65 36 72 29 81 28
+                C81 37 75 44 65 45Z"
+                fill="white"/>
+
+              <text x="60" y="133" text-anchor="middle"
+                font-size="11" font-weight="bold"
+                letter-spacing="1" fill="white">GIFT CARD</text>
             </svg>
           </div>
 
-          <div class="gift-card playstation">
+          <!-- STEAM -->
+
+          <div class="gift-card steam">
             <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="psBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#3478ed"/>
-                  <stop offset="1" stop-color="#07266e"/>
+                <linearGradient id="steamBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#40546a"/>
+                  <stop offset="1" stop-color="#101820"/>
                 </linearGradient>
               </defs>
-              <rect width="120" height="160" rx="12" fill="url(#psBg)"/>
-              <path d="M48 31L69 38C78 41 82 47 82 57V88L64 82V51C64 47 62 44 58 43L48 40Z"
-                fill="white"/>
-              <path d="M48 42L48 98L36 94V45Z" fill="#d9eaff"/>
-              <path d="M48 98L77 108C82 110 87 107 87 103C87 100 84 98 80 96L65 90"
-                fill="none" stroke="white" stroke-width="5"
-                stroke-linecap="round"/>
-              <text x="60" y="129" text-anchor="middle"
-                font-size="11" font-weight="bold" fill="white">PLAYSTATION</text>
+
+              <rect width="120" height="160" rx="12" fill="url(#steamBg)"/>
+
+              <circle cx="73" cy="63" r="24"
+                fill="none" stroke="white" stroke-width="7"/>
+
+              <circle cx="73" cy="63" r="8"
+                fill="none" stroke="white" stroke-width="5"/>
+
+              <path d="M51 76L34 93L22 88L17 99L31 108L48 96L57 83"
+                fill="none" stroke="white" stroke-width="8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+
+              <circle cx="29" cy="100" r="10"
+                fill="none" stroke="white" stroke-width="5"/>
+
+              <text x="60" y="137" text-anchor="middle"
+                font-size="17" font-weight="bold"
+                letter-spacing="1" fill="white">STEAM</text>
             </svg>
           </div>
 
@@ -1090,6 +1090,19 @@
 
   const BALANCE_VISIBILITY_KEY = "cardonior_balance_visible";
   const balanceToggle = document.getElementById("balanceToggle");
+  const balanceEyeIcon = document.getElementById("balanceEyeIcon");
+
+  const eyeIcon = `
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+  `;
+
+  const eyeOffIcon = `
+    <path d="M3 3l18 18"/>
+    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+    <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
+    <path d="M6.6 6.6C3.6 8.5 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+  `;
 
   function isBalanceVisible() {
     return localStorage.getItem(BALANCE_VISIBILITY_KEY) !== "false";
@@ -1104,7 +1117,7 @@
         : balance.dataset.balanceMask;
     });
 
-    balanceToggle.textContent = visible ? "◉" : "◎";
+    balanceEyeIcon.innerHTML = visible ? eyeIcon : eyeOffIcon;
 
     balanceToggle.setAttribute(
       "aria-label",
