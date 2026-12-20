@@ -172,8 +172,13 @@ body {
 [hidden] { display: none !important; }
 
 @media(max-width:480px) {
-  .details-main { padding: 20px 16px 40px; }
-  .details-card { padding: 17px; }
+  .details-main {
+    padding: 20px 16px 40px;
+  }
+
+  .details-card {
+    padding: 17px;
+  }
 }
 </style>
 </head>
@@ -194,7 +199,7 @@ body {
   <section class="details-heading">
     <h1>Profile Details</h1>
     <p class="muted">
-      Manage your personal information and account security.
+      Manage your profile picture and personal information.
     </p>
   </section>
 
@@ -207,6 +212,7 @@ body {
 
       <div>
         <input type="file" id="photoInput" accept="image/*" hidden>
+
         <button class="secondary-button" type="button" id="choosePhoto">
           Change Picture
         </button>
@@ -219,7 +225,10 @@ body {
 
     <div class="field">
       <label for="fullName">Full Name</label>
-      <input type="text" id="fullName" placeholder="Enter your full name">
+      <input
+        type="text"
+        id="fullName"
+        placeholder="Enter your full name">
     </div>
 
     <div class="field">
@@ -227,29 +236,11 @@ body {
       <input type="email" id="email" readonly>
     </div>
 
-    <div class="field">
-      <label for="country">Country</label>
-      <input type="text" id="country" placeholder="Enter your country">
-    </div>
-
     <button class="primary-button" type="button" id="saveProfile">
       Save Changes
     </button>
 
     <div class="status-message" id="profileMessage"></div>
-  </section>
-
-  <section class="details-card">
-    <h2>Password &amp; Security</h2>
-    <p class="muted">
-      Request a password-reset email to update your account password.
-    </p>
-
-    <button class="primary-button" type="button" id="resetPassword">
-      Reset Password
-    </button>
-
-    <div class="status-message" id="passwordMessage"></div>
   </section>
 
 </main>
@@ -262,8 +253,7 @@ import {
   getAuth,
   onAuthStateChanged,
   signOut,
-  updateProfile,
-  sendPasswordResetEmail
+  updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
@@ -286,8 +276,8 @@ const content = document.getElementById("detailsContent");
 let currentUser = null;
 let selectedPhoto = null;
 
-function showMessage(id, message, isError = false) {
-  const box = document.getElementById(id);
+function showMessage(message, isError = false) {
+  const box = document.getElementById("profileMessage");
   box.textContent = message;
   box.classList.toggle("error", isError);
   box.style.display = "block";
@@ -330,9 +320,6 @@ onAuthStateChanged(auth, async user => {
     document.getElementById("email").value =
       currentUser.email || "";
 
-    document.getElementById("country").value =
-      localStorage.getItem("cardonior_country") || "";
-
     const savedPhoto =
       localStorage.getItem("cardonior_profile_photo");
 
@@ -346,6 +333,7 @@ onAuthStateChanged(auth, async user => {
     console.error(error);
     loading.hidden = true;
     errorBox.style.display = "block";
+
     document.getElementById("authErrorMessage").textContent =
       "Unable to verify your account. Please log in again.";
   }
@@ -361,12 +349,12 @@ document.getElementById("photoInput").addEventListener("change", event => {
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
-    showMessage("profileMessage", "Please choose an image file.", true);
+    showMessage("Please choose an image file.", true);
     return;
   }
 
   if (file.size > 8 * 1024 * 1024) {
-    showMessage("profileMessage", "Please choose an image smaller than 8 MB.", true);
+    showMessage("Please choose an image smaller than 8 MB.", true);
     return;
   }
 
@@ -397,16 +385,17 @@ document.getElementById("photoInput").addEventListener("change", event => {
       context.drawImage(image, 0, 0, width, height);
 
       selectedPhoto = canvas.toDataURL("image/jpeg", 0.82);
-      showPhoto(selectedPhoto, document.getElementById("fullName").value);
 
-      showMessage(
-        "profileMessage",
-        "Picture selected. Save Changes to apply it."
+      showPhoto(
+        selectedPhoto,
+        document.getElementById("fullName").value
       );
+
+      showMessage("Picture selected. Save Changes to apply it.");
     };
 
     image.onerror = () => {
-      showMessage("profileMessage", "This image could not be opened.", true);
+      showMessage("This image could not be opened.", true);
     };
 
     image.src = reader.result;
@@ -419,10 +408,9 @@ document.getElementById("saveProfile").addEventListener("click", async () => {
   if (!currentUser) return;
 
   const name = document.getElementById("fullName").value.trim();
-  const country = document.getElementById("country").value.trim();
 
   if (!name) {
-    showMessage("profileMessage", "Please enter your full name.", true);
+    showMessage("Please enter your full name.", true);
     return;
   }
 
@@ -433,51 +421,20 @@ document.getElementById("saveProfile").addEventListener("click", async () => {
       localStorage.setItem("cardonior_profile_photo", selectedPhoto);
     }
 
-    if (country) {
-      localStorage.setItem("cardonior_country", country);
-    } else {
-      localStorage.removeItem("cardonior_country");
-    }
-
     showPhoto(
-      selectedPhoto || localStorage.getItem("cardonior_profile_photo")
-        || currentUser.photoURL,
+      selectedPhoto ||
+      localStorage.getItem("cardonior_profile_photo") ||
+      currentUser.photoURL,
       name
     );
 
     selectedPhoto = null;
 
-    showMessage("profileMessage", "Your profile details have been saved.");
+    showMessage("Your profile details have been saved.");
 
   } catch (error) {
     console.error(error);
-    showMessage(
-      "profileMessage",
-      "Unable to save your changes. Please try again.",
-      true
-    );
-  }
-});
-
-document.getElementById("resetPassword").addEventListener("click", async () => {
-  if (!currentUser || !currentUser.email) return;
-
-  try {
-    await sendPasswordResetEmail(auth, currentUser.email);
-
-    showMessage(
-      "passwordMessage",
-      "Password reset instructions have been sent to your email."
-    );
-
-  } catch (error) {
-    console.error(error);
-
-    showMessage(
-      "passwordMessage",
-      "Unable to send the password reset email. Please try again.",
-      true
-    );
+    showMessage("Unable to save your changes. Please try again.", true);
   }
 });
 </script>
