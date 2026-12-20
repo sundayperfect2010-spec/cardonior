@@ -228,9 +228,8 @@
     <h1>A New Vision for Global Gift Cards.</h1>
 
     <p>
-      We are building the foundation for an international
-      gift-card platform designed around simplicity,
-      transparency and accessibility.
+      We are building an international gift-card platform
+      designed around simplicity, transparency and accessibility.
     </p>
   </section>
 
@@ -238,9 +237,9 @@
     <h2>Who We Are</h2>
 
     <p class="section-intro">
-      Cardonior is an international gift-card platform project.
-      Our goal is to bring gift-card information and future
-      trading services together in one easy-to-understand place.
+      Cardonior is an international gift-card platform
+      designed to bring gift-card information and trading
+      opportunities together in one easy-to-understand place.
     </p>
 
     <div class="about-grid">
@@ -268,7 +267,7 @@
         <h3>Transparency</h3>
         <p>
           We aim to communicate clearly about availability,
-          rates, requirements and the services we actually provide.
+          rates, requirements and the services we provide.
         </p>
       </article>
 
@@ -279,8 +278,8 @@
     <h2>Our Mission</h2>
     <p>
       To develop an accessible international gift-card platform
-      where people can explore gift-card brands and, when services
-      become operational, understand their available options clearly.
+      where people can explore gift-card brands and understand
+      their available options clearly.
     </p>
   </section>
 
@@ -298,8 +297,8 @@
     <h2>What We Plan to Offer</h2>
 
     <p class="section-intro">
-      These are planned features for future development,
-      not currently active services.
+      Cardonior is working towards bringing these services
+      together on one international platform.
     </p>
 
     <div class="feature-list">
@@ -330,19 +329,20 @@
   </section>
 
   <section class="status-panel">
-    <h2>Current Development Status</h2>
+    <h2>Current Platform Status</h2>
 
     <p>
-      Cardonior is currently a front-end demonstration.
-      Real user accounts, gift-card purchases, sales,
-      payments, wallet deposits, withdrawals and live rates
-      are not yet available.
+      Cardonior supports member registration, login and
+      email verification. Members can access their accounts
+      through the platform.
     </p>
 
     <p style="margin-top:10px;">
-      The countries and features shown on this website describe
-      our plans. They should not be interpreted as confirmed
-      availability or active financial services.
+      Gift-card purchases, sales, live trading rates,
+      deposits, withdrawals and payment processing are
+      still being developed and are not currently active.
+      Availability will be announced as these services
+      become operational.
     </p>
   </section>
 
@@ -377,7 +377,7 @@
   <footer>
     <h2>Cardonior.</h2>
     <p>International Gift Card Platform</p>
-    <small>Development prototype — services are not active.</small>
+    <small>Powered by Twenty Two Labs.</small>
 
     <p style="margin-top:12px;">
       <a href="about.html">About</a> ·
@@ -393,7 +393,7 @@
 
 <script>
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKhf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKhf0Rja6",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -412,6 +412,7 @@
   const navigation = document.getElementById("navigation");
 
   const publicMenu = [
+    { text: "Home", href: "index.html" },
     { text: "Login", href: "login.html" },
     { text: "Create Account", href: "signup.html" },
     { text: "Help & Support", href: "help.html" },
@@ -449,7 +450,6 @@
     });
   }
 
-  // Start with public links until Firebase confirms the account.
   displayMenu(publicMenu);
 
   auth.onAuthStateChanged(user => {
