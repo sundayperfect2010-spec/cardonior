@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,6 +14,39 @@
         radial-gradient(circle at 85% 15%, #164879, transparent 35%),
         linear-gradient(145deg, #08111f, #102744);
     }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .creator-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #dcecff;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+    }
+
+    .creator-mark {
+      width: 29px;
+      height: 29px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #267cff, #20d6b1);
+      color: white;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
     .login-screen {
       min-height: 78vh;
       display: flex;
@@ -22,6 +54,7 @@
       justify-content: center;
       padding: 35px 18px;
     }
+
     .login-card {
       width: 100%;
       max-width: 470px;
@@ -31,6 +64,7 @@
       padding: 35px 27px;
       box-shadow: 0 20px 55px rgba(0,0,0,.3);
     }
+
     .brand-icon {
       width: 65px;
       height: 65px;
@@ -44,21 +78,25 @@
       font-size: 32px;
       font-weight: bold;
     }
+
     .login-card h1 {
       text-align: center;
       margin-bottom: 10px;
     }
+
     .muted {
       color: #b9c6d8;
       font-size: 14px;
       text-align: center;
       line-height: 1.6;
     }
+
     .login-card label {
       display: block;
       margin-top: 20px;
       font-weight: bold;
     }
+
     .login-card input {
       width: 100%;
       padding: 14px;
@@ -70,13 +108,16 @@
       font-size: 16px;
       box-sizing: border-box;
     }
+
     .password-wrapper {
       position: relative;
       width: 100%;
     }
+
     .password-wrapper input {
       padding-right: 52px;
     }
+
     .toggle-password {
       position: absolute;
       right: 5px;
@@ -93,6 +134,7 @@
       border: none !important;
       cursor: pointer;
     }
+
     .toggle-password svg {
       width: 22px;
       height: 22px;
@@ -102,6 +144,7 @@
       stroke-linecap: round;
       stroke-linejoin: round;
     }
+
     .login-card button {
       width: 100%;
       padding: 15px;
@@ -114,16 +157,19 @@
       font-size: 16px;
       cursor: pointer;
     }
+
     .login-card button:disabled {
       opacity: .6;
       cursor: not-allowed;
     }
+
     .login-card button.secondary {
       background: #243d5a;
       color: white;
       border: 1px solid #456486;
       margin-top: 12px;
     }
+
     .notice {
       background: #172b43;
       padding: 15px;
@@ -131,30 +177,51 @@
       margin-top: 20px;
       border: 1px solid #263951;
     }
+
     .notice p {
       color: #b9c6d8;
       font-size: 13px;
       margin-top: 5px;
     }
+
     .login-links {
       text-align: center;
       margin-top: 22px;
       line-height: 2.2;
     }
+
     .login-links a,
     .forgot-link {
       color: #55a5ff;
       text-decoration: none;
     }
+
     .forgot-row {
       text-align: right;
       margin-top: 10px;
       font-size: 14px;
     }
-    #message { margin-top: 15px; }
+
+    #message {
+      margin-top: 15px;
+    }
+
     footer {
       background: transparent;
       margin-top: 0;
+      text-align: center;
+    }
+
+    .footer-creator {
+      color: #20d6b1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-top: 15px;
+    }
+
+    footer small {
+      color: #b9c6d8;
     }
   </style>
 </head>
@@ -163,6 +230,11 @@
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
+  <a href="index.html" class="creator-brand">
+    <span class="creator-mark">22</span>
+    <span>TWENTY TWO LABS</span>
+  </a>
 </header>
 
 <main class="login-screen">
@@ -189,6 +261,7 @@
         required>
 
       <label for="password">Password</label>
+
       <div class="password-wrapper">
         <input
           type="password"
@@ -203,10 +276,12 @@
           aria-label="Show password"
           aria-pressed="false"
           data-target="password">
+
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
             <circle cx="12" cy="12" r="3"/>
           </svg>
+
         </button>
       </div>
 
@@ -230,6 +305,7 @@
 
     <div class="notice">
       <strong>Email verification</strong>
+
       <p>
         You must verify your email address before accessing
         your Cardonior dashboard. Check your inbox and spam folder.
@@ -247,7 +323,12 @@
 <footer>
   <h2>Cardonior.</h2>
   <p>Your Global Gift Card Marketplace</p>
-  <small>© 2026 Cardonior.</small>
+
+  <p class="footer-creator">
+    BUILT BY TWENTY TWO LABS
+  </p>
+
+  <small>© 2026 Twenty Two Labs. All Rights Reserved.</small>
 </footer>
 
 <script>
@@ -257,7 +338,12 @@
       const showing = input.type === "password";
 
       input.type = showing ? "text" : "password";
-      button.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+
+      button.setAttribute(
+        "aria-label",
+        showing ? "Hide password" : "Show password"
+      );
+
       button.setAttribute("aria-pressed", String(showing));
 
       button.innerHTML = showing
@@ -382,7 +468,9 @@
       if (userCredential.user.emailVerified) {
         message.textContent =
           "Your email is already verified. You can log in now.";
+
         resendButton.hidden = true;
+
       } else {
         await sendEmailVerification(userCredential.user);
 
