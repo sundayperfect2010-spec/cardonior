@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       min-height: 100vh;
       background:
@@ -40,13 +44,6 @@
       color: #20d6b1;
       text-decoration: none;
       font-size: 25px;
-      line-height: 1;
-      transition: background .2s, transform .2s;
-    }
-
-    .back-arrow:hover {
-      background: #243d5a;
-      transform: translateX(-2px);
     }
 
     .creator-brand {
@@ -132,7 +129,6 @@
       border: 1px solid #344861;
       border-radius: 9px;
       font-size: 16px;
-      box-sizing: border-box;
     }
 
     .password-wrapper {
@@ -148,16 +144,16 @@
       position: absolute;
       right: 5px;
       top: 8px;
-      width: 43px !important;
+      width: 43px;
       height: 45px;
-      margin: 0 !important;
-      padding: 0 !important;
+      margin: 0;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent !important;
-      color: #b9c6d8 !important;
-      border: none !important;
+      background: transparent;
+      color: #b9c6d8;
+      border: none;
       cursor: pointer;
     }
 
@@ -171,7 +167,7 @@
       stroke-linejoin: round;
     }
 
-    .login-card button {
+    .login-card button[type="submit"] {
       width: 100%;
       padding: 15px;
       margin-top: 24px;
@@ -190,9 +186,12 @@
     }
 
     .login-card button.secondary {
+      width: 100%;
+      padding: 15px;
       background: #243d5a;
       color: white;
       border: 1px solid #456486;
+      border-radius: 9px;
       margin-top: 12px;
     }
 
@@ -235,12 +234,109 @@
     footer small {
       color: #b9c6d8;
     }
+
+    /* Login-only transition screen */
+    .login-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background:
+        radial-gradient(circle at 50% 35%, #123d59, transparent 42%),
+        #08111f;
+      color: white;
+      text-align: center;
+    }
+
+    .login-loader.active {
+      display: flex;
+    }
+
+    .loader-content {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .loader-logo {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      color: #20d6b1;
+      margin-bottom: 10px;
+    }
+
+    .loader-tagline {
+      color: #b9c6d8;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 38px;
+    }
+
+    .loader-spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(32,214,177,.18);
+      border-top-color: #20d6b1;
+      border-radius: 50%;
+      animation: cardoniorSpin .8s linear infinite;
+      margin-bottom: 25px;
+    }
+
+    @keyframes cardoniorSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loader-heading {
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 9px;
+    }
+
+    .loader-description {
+      color: #b9c6d8;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .loader-track {
+      width: 100%;
+      height: 4px;
+      background: #20334a;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 28px;
+    }
+
+    .loader-progress {
+      width: 35%;
+      height: 100%;
+      background: #20d6b1;
+      border-radius: 20px;
+      animation: cardoniorProgress 1.5s ease-in-out infinite;
+    }
+
+    @keyframes cardoniorProgress {
+      0% {
+        transform: translateX(-110%);
+      }
+      100% {
+        transform: translateX(310%);
+      }
+    }
   </style>
 </head>
 
 <body>
 
-<a href="index.html" class="back-arrow" id="backArrow"
+<a href="index.html" class="back-arrow"
    aria-label="Go back" title="Go back">←</a>
 
 <header class="header">
@@ -312,11 +408,13 @@
 
     </form>
 
-    <button type="button" id="resendButton" class="secondary" hidden>
+    <button type="button" id="resendButton"
+      class="secondary" hidden>
       Resend Verification Email
     </button>
 
-    <p id="message" class="muted" role="status" aria-live="polite"></p>
+    <p id="message" class="muted"
+       role="status" aria-live="polite"></p>
 
     <div class="login-links">
       <p>New to Cardonior? <a href="signup.html">Create Account</a></p>
@@ -336,20 +434,33 @@
   <small>© 2026 Twenty Two Labs. All Rights Reserved.</small>
 </footer>
 
+<!-- This screen is used only by the login page -->
+<div class="login-loader" id="loginLoader" aria-live="polite"
+     aria-hidden="true">
+  <div class="loader-content">
+
+    <div class="loader-logo">Cardonior.</div>
+
+    <div class="loader-tagline">
+      YOUR GLOBAL GIFT CARD MARKETPLACE
+    </div>
+
+    <div class="loader-spinner"></div>
+
+    <div class="loader-heading">Welcome to Cardonior</div>
+
+    <div class="loader-description">
+      Securing your account and preparing your dashboard...
+    </div>
+
+    <div class="loader-track">
+      <div class="loader-progress"></div>
+    </div>
+
+  </div>
+</div>
+
 <script>
-  const backArrow = document.getElementById("backArrow");
-
-  backArrow.addEventListener("click", function(event) {
-    if (
-      document.referrer &&
-      new URL(document.referrer).origin === window.location.origin &&
-      window.history.length > 1
-    ) {
-      event.preventDefault();
-      window.history.back();
-    }
-  });
-
   document.querySelectorAll(".toggle-password").forEach(button => {
     button.addEventListener("click", () => {
       const input = document.getElementById(button.dataset.target);
@@ -379,7 +490,10 @@
     getAuth,
     signInWithEmailAndPassword,
     sendEmailVerification,
-    signOut
+    signOut,
+    setPersistence,
+    browserLocalPersistence,
+    onAuthStateChanged
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
@@ -399,6 +513,38 @@
   const message = document.getElementById("message");
   const loginButton = document.getElementById("loginButton");
   const resendButton = document.getElementById("resendButton");
+  const loginLoader = document.getElementById("loginLoader");
+
+  let authFlowInProgress = false;
+
+  function showLoginLoader() {
+    loginLoader.classList.add("active");
+    loginLoader.setAttribute("aria-hidden", "false");
+  }
+
+  function hideLoginLoader() {
+    loginLoader.classList.remove("active");
+    loginLoader.setAttribute("aria-hidden", "true");
+  }
+
+  // An already signed-in verified member goes to Dashboard.
+  onAuthStateChanged(auth, async function(user) {
+    if (!user || authFlowInProgress) return;
+
+    try {
+      await user.reload();
+
+      if (user.emailVerified) {
+        showLoginLoader();
+        window.location.replace("dashboard.html");
+      } else {
+        await signOut(auth);
+      }
+
+    } catch (error) {
+      console.error("Session check error:", error);
+    }
+  });
 
   loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -411,34 +557,40 @@
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
+    authFlowInProgress = true;
     loginButton.disabled = true;
     resendButton.hidden = true;
-    loginButton.textContent = "Checking...";
-    message.textContent = "Checking your account...";
+    message.textContent = "";
+
+    showLoginLoader();
 
     try {
+      await setPersistence(auth, browserLocalPersistence);
+
       const userCredential =
         await signInWithEmailAndPassword(auth, email, password);
 
       await userCredential.user.reload();
 
       if (!userCredential.user.emailVerified) {
-        resendButton.hidden = false;
+        hideLoginLoader();
 
         message.textContent =
           "Your email is not verified yet. Check your inbox or tap Resend Verification Email.";
+
+        resendButton.hidden = false;
 
         await signOut(auth);
         return;
       }
 
-      message.textContent =
-        "Email verified. Opening your dashboard...";
-
-      window.location.href = "dashboard.html";
+      // Every successful login goes to Dashboard first.
+      window.location.replace("dashboard.html");
 
     } catch (error) {
       console.error("Firebase login error:", error);
+
+      hideLoginLoader();
 
       const messages = {
         "auth/invalid-email":
@@ -464,8 +616,8 @@
         "Unable to log in. Please try again.";
 
     } finally {
+      authFlowInProgress = false;
       loginButton.disabled = false;
-      loginButton.textContent = "Login";
     }
   });
 
@@ -473,11 +625,19 @@
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
+    if (!email || !password) {
+      message.textContent =
+        "Enter your email address and password first.";
+      return;
+    }
+
+    authFlowInProgress = true;
     resendButton.disabled = true;
-    resendButton.textContent = "Sending...";
-    message.textContent = "Checking your account...";
+    message.textContent = "";
 
     try {
+      await setPersistence(auth, browserLocalPersistence);
+
       const userCredential =
         await signInWithEmailAndPassword(auth, email, password);
 
@@ -488,7 +648,6 @@
           "Your email is already verified. You can log in now.";
 
         resendButton.hidden = true;
-
       } else {
         await sendEmailVerification(userCredential.user);
 
@@ -505,8 +664,8 @@
         "We couldn't send the verification email. Check your email and password, then try again.";
 
     } finally {
+      authFlowInProgress = false;
       resendButton.disabled = false;
-      resendButton.textContent = "Resend Verification Email";
     }
   });
 </script>
