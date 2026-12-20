@@ -462,38 +462,37 @@
       margin-top: 22px;
     }
 
-    /* PROFESSIONAL GIFT CARD ARTWORK */
+    /* REAL GIFT CARD PICTURES */
 
     .gift-card-art {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 310px;
       padding: 22px 15px;
       perspective: 1000px;
-      isolation: isolate;
     }
 
     .gift-card {
       width: 116px;
       height: 158px;
       flex-shrink: 0;
-      border-radius: 13px;
       overflow: hidden;
       position: relative;
-      background: #101d30;
-      border: 1px solid rgba(255,255,255,.18);
-      box-shadow:
-        0 15px 28px rgba(0,0,0,.38),
-        inset 0 1px 0 rgba(255,255,255,.2);
+      border-radius: 13px;
+      background: #fff;
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 14px 28px rgba(0,0,0,.4);
       transition: transform .3s ease, box-shadow .3s ease;
     }
 
-    .gift-card svg {
+    .gift-card img {
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
+      object-fit: cover;
+      object-position: center;
     }
 
     .gift-card.google {
@@ -506,10 +505,7 @@
       height: 170px;
       transform: translateY(-5px) scale(1.04);
       z-index: 3;
-      box-shadow:
-        0 20px 38px rgba(0,0,0,.48),
-        0 0 22px rgba(255,255,255,.08),
-        inset 0 1px 0 rgba(255,255,255,.35);
+      box-shadow: 0 20px 38px rgba(0,0,0,.5);
     }
 
     .gift-card.steam {
@@ -965,175 +961,39 @@
 
         </div>
 
-        <!-- PROFESSIONAL GIFT CARD DESIGNS -->
+        <!-- REAL GIFT CARD PRODUCT PICTURES -->
 
-        <div class="gift-card-art" aria-label="Apple, Google Play and Steam gift card designs">
+        <div class="gift-card-art"
+             aria-label="Apple, Google Play and Steam gift card pictures">
 
           <!-- GOOGLE PLAY -->
 
           <div class="gift-card google">
-            <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="googleBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#153e73"/>
-                  <stop offset="55%" stop-color="#087fc4"/>
-                  <stop offset="100%" stop-color="#13b9c8"/>
-                </linearGradient>
-                <linearGradient id="googleGlow" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#ffffff" stop-opacity=".22"/>
-                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-
-              <rect width="120" height="160" rx="13" fill="url(#googleBg)"/>
-              <path d="M0 0H120L0 120Z" fill="url(#googleGlow)"/>
-              <circle cx="103" cy="18" r="43" fill="#ffffff" opacity=".055"/>
-              <circle cx="8" cy="145" r="52" fill="#071d39" opacity=".18"/>
-
-              <rect x="10" y="10" width="100" height="140" rx="9"
-                fill="none" stroke="#ffffff" stroke-opacity=".2"/>
-
-              <!-- Google Play symbol -->
-              <g transform="translate(31 31)">
-                <path d="M4 2C2.5 2.8 2 4.2 2 6V48C2 49.8 2.5 51.2 4 52L28 27Z"
-                  fill="#34A853"/>
-                <path d="M4 2L31 22L40 13L8 1C6.5 .3 5 .7 4 2Z"
-                  fill="#4285F4"/>
-                <path d="M31 32L40 41L8 53C6.5 53.7 5 53.3 4 52Z"
-                  fill="#EA4335"/>
-                <path d="M31 22L40 13L50 19C54 21.5 54 25.5 50 28L40 34L31 27Z"
-                  fill="#FBBC04"/>
-                <path d="M31 22L40 34L31 32L28 27Z" fill="#ffffff" opacity=".12"/>
-              </g>
-
-              <text x="60" y="111" text-anchor="middle"
-                font-family="Arial,sans-serif" font-size="13"
-                font-weight="700" fill="#ffffff">Google Play</text>
-
-              <path d="M31 121H89" stroke="#ffffff"
-                stroke-opacity=".55" stroke-width="1"/>
-
-              <text x="60" y="136" text-anchor="middle"
-                font-family="Arial,sans-serif" font-size="7"
-                letter-spacing="2" fill="#d9f5ff">GIFT CARD</text>
-            </svg>
+            <img
+              src="https://media.shopmyexchange.com/is/image/aafes/3722706_0002%3A2000-full-web?fmt=jpg&hei=1134&wid=1134"
+              alt="Google Play gift card"
+              loading="lazy"
+              decoding="async">
           </div>
 
           <!-- APPLE - CENTRE AND FRONT -->
 
           <div class="gift-card apple">
-            <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="appleBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#59616d"/>
-                  <stop offset="38%" stop-color="#222a35"/>
-                  <stop offset="100%" stop-color="#080b12"/>
-                </linearGradient>
-                <linearGradient id="appleShine" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#ffffff" stop-opacity=".3"/>
-                  <stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/>
-                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-
-              <rect width="120" height="160" rx="13" fill="url(#appleBg)"/>
-              <path d="M0 0H120L0 160Z" fill="url(#appleShine)"/>
-
-              <circle cx="105" cy="18" r="48"
-                fill="#ffffff" opacity=".045"/>
-
-              <circle cx="10" cy="150" r="48"
-                fill="#aab8ca" opacity=".045"/>
-
-              <rect x="9" y="9" width="102" height="142" rx="9"
-                fill="none" stroke="#ffffff" stroke-opacity=".24"/>
-
-              <!-- Apple symbol -->
-              <g transform="translate(30 30)" fill="#ffffff">
-                <path d="M30 18
-                  C24 18 21 22 16 22
-                  C12 22 9 19 5 21
-                  C-2 24 -2 35 1 46
-                  C4 58 12 74 20 74
-                  C25 74 26 71 31 71
-                  C36 71 38 74 43 74
-                  C51 74 59 59 62 48
-                  C55 46 51 40 52 33
-                  C53 27 57 23 62 21
-                  C57 15 49 14 43 16
-                  C38 17 34 18 30 18Z"
-                  transform="translate(0 0) scale(.92)"/>
-
-                <path d="M31 14
-                  C31 6 37 0 46 -2
-                  C46 6 40 13 31 14Z"
-                  transform="translate(-2 0) scale(.9)"/>
-              </g>
-
-              <text x="60" y="122" text-anchor="middle"
-                font-family="Arial,sans-serif" font-size="11"
-                font-weight="700" letter-spacing="3"
-                fill="#ffffff">APPLE</text>
-
-              <text x="60" y="136" text-anchor="middle"
-                font-family="Arial,sans-serif" font-size="7"
-                letter-spacing="2" fill="#d5dbe4">GIFT CARD</text>
-            </svg>
+            <img
+              src="https://m.media-amazon.com/images/I/51eDjXbjMpL._AC_US1400_.jpg"
+              alt="Apple gift card"
+              loading="lazy"
+              decoding="async">
           </div>
 
           <!-- STEAM -->
 
           <div class="gift-card steam">
-            <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="steamBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#354f70"/>
-                  <stop offset="55%" stop-color="#172b43"/>
-                  <stop offset="100%" stop-color="#080f1b"/>
-                </linearGradient>
-                <linearGradient id="steamLine" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#ffffff"/>
-                  <stop offset="1" stop-color="#a9c4df"/>
-                </linearGradient>
-              </defs>
-
-              <rect width="120" height="160" rx="13" fill="url(#steamBg)"/>
-
-              <circle cx="106" cy="18" r="47"
-                fill="#ffffff" opacity=".055"/>
-
-              <circle cx="4" cy="150" r="49"
-                fill="#ffffff" opacity=".035"/>
-
-              <rect x="9" y="9" width="102" height="142" rx="9"
-                fill="none" stroke="#ffffff" stroke-opacity=".2"/>
-
-              <!-- Steam-inspired emblem -->
-              <g transform="translate(25 28)" fill="none"
-                stroke="url(#steamLine)" stroke-linecap="round"
-                stroke-linejoin="round">
-
-                <circle cx="48" cy="25" r="20" stroke-width="6"/>
-                <circle cx="48" cy="25" r="7" stroke-width="5"/>
-
-                <path d="M33 40L19 55L8 50L3 61L18 70L37 52"
-                  stroke-width="8"/>
-
-                <circle cx="17" cy="63" r="9" stroke-width="5"/>
-              </g>
-
-              <text x="60" y="112" text-anchor="middle"
-                font-family="Arial,sans-serif" font-size="17"
-                font-weight="800" letter-spacing="1.5"
-                fill="#ffffff">STEAM</text>
-
-              <path d="M30 121H90" stroke="#ffffff"
-                stroke-opacity=".5" stroke-width="1"/>
-
-              <text x="60" y="136" text-anchor="middle"
-                font-family="Arial,sans-serif" font-size="7"
-                letter-spacing="2" fill="#d4e4f4">GIFT CARD</text>
-            </svg>
+            <img
+              src="https://titan.com.pa/cdn/shop/files/tarjeta-digital-steam-de-100-steam-30224382-7226298.jpg?v=1773202749&width=1946"
+              alt="Steam gift card"
+              loading="lazy"
+              decoding="async">
           </div>
 
         </div>
