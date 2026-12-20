@@ -9,227 +9,83 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#08111f;
-  color:#eef4ff;
-  min-height:100vh;
-}
-
+body{font-family:Arial,Helvetica,sans-serif;background:#08111f;color:#eef4ff;min-height:100vh}
 a{text-decoration:none;color:inherit}
 
 header{
-  height:70px;
-  padding:0 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  background:#0c192b;
-  border-bottom:1px solid #1d3048;
+  min-height:70px;padding:0 6%;display:flex;align-items:center;
+  justify-content:space-between;background:#0c192b;border-bottom:1px solid #1d3048
 }
-
-.brand{
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:.5px;
-  color:#fff;
-}
-
+.brand{font-size:23px;font-weight:800;letter-spacing:.5px;color:#fff}
 .brand span{color:#20c7d9}
+.home-link{color:#b9c9df;font-size:14px}
 
-.home-link{
-  color:#b9c9df;
-  font-size:14px;
-}
-
-.container{
-  width:92%;
-  max-width:850px;
-  margin:35px auto;
-}
-
+.container{width:92%;max-width:850px;margin:35px auto}
 .heading{margin-bottom:25px}
-
-.heading h1{
-  font-size:29px;
-  margin-bottom:9px;
-}
-
-.heading p{
-  color:#91a5bf;
-  font-size:14px;
-  line-height:1.6;
-}
+.heading h1{font-size:29px;margin-bottom:9px}
+.heading p{color:#91a5bf;font-size:14px;line-height:1.6}
 
 .settings-card{
-  background:#101f33;
-  border:1px solid #243953;
-  border-radius:15px;
-  padding:25px;
-  margin-bottom:20px;
+  background:#101f33;border:1px solid #243953;
+  border-radius:15px;padding:25px;margin-bottom:20px
 }
+.settings-card h2{font-size:18px;margin-bottom:8px}
+.description{color:#8fa4bf;font-size:13px;line-height:1.6;margin-bottom:22px}
 
-.settings-card h2{
-  font-size:18px;
-  margin-bottom:8px;
-}
-
-.description{
-  color:#8fa4bf;
-  font-size:13px;
-  line-height:1.6;
-  margin-bottom:22px;
-}
-
-.profile-photo{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  margin-bottom:20px;
-}
-
+.profile-photo{display:flex;align-items:center;gap:18px}
 .avatar{
-  width:82px;
-  height:82px;
-  border-radius:50%;
-  background:#1b3551;
-  border:2px solid #20c7d9;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  font-size:30px;
-  color:#20c7d9;
-  font-weight:bold;
-  flex-shrink:0;
+  width:82px;height:82px;border-radius:50%;background:#1b3551;
+  border:2px solid #20c7d9;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;font-size:30px;
+  color:#20c7d9;font-weight:bold;flex-shrink:0
 }
-
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
+.avatar img{width:100%;height:100%;object-fit:cover}
 .upload-label{
-  display:inline-block;
-  padding:11px 15px;
-  background:#183c55;
-  color:#57dce6;
-  border-radius:8px;
-  cursor:pointer;
-  font-size:13px;
+  display:inline-block;padding:11px 15px;background:#183c55;
+  color:#57dce6;border-radius:8px;cursor:pointer;font-size:13px
 }
-
 #photoInput{display:none}
 
 .field{margin-bottom:19px}
-
-.field label{
-  display:block;
-  font-size:13px;
-  color:#c4d2e5;
-  margin-bottom:9px;
-}
-
+.field label{display:block;font-size:13px;color:#c4d2e5;margin-bottom:9px}
 .field input,.field select{
-  width:100%;
-  height:48px;
-  padding:0 14px;
-  border-radius:8px;
-  border:1px solid #304762;
-  outline:none;
-  background:#0a1728;
-  color:#fff;
-  font-size:14px;
+  width:100%;height:48px;padding:0 14px;border-radius:8px;
+  border:1px solid #304762;outline:none;background:#0a1728;
+  color:#fff;font-size:14px
 }
+.field input:focus,.field select:focus{border-color:#20c7d9}
+.field input:disabled{opacity:.7;cursor:not-allowed}
 
-.field input:focus,.field select:focus{
-  border-color:#20c7d9;
-}
-
-.field input:disabled{
-  opacity:.7;
-  cursor:not-allowed;
-}
-
+.primary-btn,.secondary-btn,.logout-btn{cursor:pointer}
 .primary-btn{
-  border:0;
-  border-radius:8px;
-  background:#17b9cc;
-  color:#061421;
-  padding:13px 20px;
-  font-weight:700;
-  font-size:14px;
-  cursor:pointer;
+  border:0;border-radius:8px;background:#17b9cc;color:#061421;
+  padding:13px 20px;font-weight:700;font-size:14px
 }
-
 .secondary-btn{
-  border:1px solid #20c7d9;
-  border-radius:8px;
-  background:transparent;
-  color:#55dbe5;
-  padding:12px 17px;
-  font-size:13px;
-  cursor:pointer;
+  border:1px solid #20c7d9;border-radius:8px;background:transparent;
+  color:#55dbe5;padding:12px 17px;font-size:13px
 }
+button:disabled{opacity:.6;cursor:not-allowed}
 
-.message{
-  margin-top:14px;
-  font-size:13px;
-  line-height:1.5;
-  color:#58dcae;
-}
-
+.message{margin-top:14px;font-size:13px;line-height:1.5;color:#58dcae}
 .security-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap
 }
+.security-row p{color:#9db0c8;font-size:13px;line-height:1.6}
 
-.security-row p{
-  color:#9db0c8;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.logout-card{
-  border:1px solid #63313b;
-  background:#201925;
-}
-
+.logout-card{border:1px solid #63313b;background:#201925}
 .logout-card h2{color:#ff929b}
-
-.logout-card p{
-  color:#b9a6ad;
-  font-size:13px;
-  line-height:1.6;
-  margin:10px 0 20px;
-}
-
+.logout-card p{color:#b9a6ad;font-size:13px;line-height:1.6;margin:10px 0 20px}
 .logout-btn{
-  width:100%;
-  border:1px solid #d95767;
-  background:#46212c;
-  color:#ffb4bb;
-  border-radius:8px;
-  padding:14px;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
+  width:100%;border:1px solid #d95767;background:#46212c;
+  color:#ffb4bb;border-radius:8px;padding:14px;font-size:14px;font-weight:700
 }
 
 footer{
-  text-align:center;
-  padding:25px 15px;
-  color:#71859e;
-  font-size:12px;
-  border-top:1px solid #1d3048;
-  margin-top:45px;
+  text-align:center;padding:25px 15px;color:#71859e;
+  font-size:12px;border-top:1px solid #1d3048;margin-top:45px
 }
-
 footer span{color:#20c7d9}
 
 @media(max-width:600px){
@@ -307,25 +163,18 @@ footer span{color:#20c7d9}
         </select>
       </div>
 
-      <button type="submit" class="primary-btn" id="saveBtn">
-        Save Changes
-      </button>
-
+      <button type="submit" class="primary-btn" id="saveBtn">Save Changes</button>
       <p class="message" id="saveMessage" aria-live="polite"></p>
     </form>
   </section>
 
   <section class="settings-card">
     <h2>Password & Security</h2>
-    <p class="description">
-      Request a password reset link using your registered email address.
-    </p>
+    <p class="description">Request a password reset link using your registered email address.</p>
 
     <div class="security-row">
       <p>Change your account password through a secure email link.</p>
-      <button class="secondary-btn" id="resetPasswordBtn" type="button">
-        Reset Password
-      </button>
+      <button class="secondary-btn" id="resetPasswordBtn" type="button">Reset Password</button>
     </div>
 
     <p class="message" id="securityMessage" aria-live="polite"></p>
@@ -333,14 +182,8 @@ footer span{color:#20c7d9}
 
   <section class="settings-card logout-card">
     <h2>Logout</h2>
-    <p>
-      Sign out of your Cardonior account on this device.
-      You will need to sign in again to access your account.
-    </p>
-
-    <button class="logout-btn" id="logoutBtn" type="button">
-      Log Out of Account
-    </button>
+    <p>Sign out of your Cardonior account on this device. You will need to sign in again to access your account.</p>
+    <button class="logout-btn" id="logoutBtn" type="button">Log Out of Account</button>
   </section>
 
 </main>
@@ -384,10 +227,12 @@ const saveMessage = document.getElementById("saveMessage");
 const securityMessage = document.getElementById("securityMessage");
 
 let currentUser = null;
+let accountReady = false;
 
 function showAvatar(photo) {
+  avatar.innerHTML = "";
+
   if (photo) {
-    avatar.innerHTML = "";
     const img = document.createElement("img");
     img.src = photo;
     img.alt = "Profile picture";
@@ -399,6 +244,8 @@ function showAvatar(photo) {
 }
 
 onAuthStateChanged(auth, async (user) => {
+  accountReady = false;
+
   if (!user) {
     window.location.replace("login.html");
     return;
@@ -416,15 +263,10 @@ onAuthStateChanged(auth, async (user) => {
 
     fullName.value = currentUser.displayName || "";
     email.value = currentUser.email || "";
-
     country.value = localStorage.getItem("cardonior_country") || "";
 
-    const savedPhoto =
-      localStorage.getItem("cardonior_profile_photo");
-
-    showAvatar(savedPhoto);
-
-    if (!savedPhoto) showAvatar(null);
+    showAvatar(localStorage.getItem("cardonior_profile_photo"));
+    accountReady = true;
 
   } catch (error) {
     console.error(error);
@@ -432,14 +274,13 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-// Save account information
+// Save personal information
 document.getElementById("settingsForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (!currentUser) return;
+  if (!accountReady || !currentUser) return;
 
   const name = fullName.value.trim();
-  const selectedCountry = country.value;
 
   if (!name) {
     saveMessage.textContent = "Please enter your name.";
@@ -456,7 +297,7 @@ document.getElementById("settingsForm").addEventListener("submit", async (event)
       displayName: name
     });
 
-    localStorage.setItem("cardonior_country", selectedCountry);
+    localStorage.setItem("cardonior_country", country.value);
 
     saveMessage.textContent = "Your account information has been updated.";
     showAvatar(localStorage.getItem("cardonior_profile_photo"));
@@ -470,14 +311,14 @@ document.getElementById("settingsForm").addEventListener("submit", async (event)
   }
 });
 
-// Select and save profile picture locally
+// Choose and save profile picture locally
 photoInput.addEventListener("change", () => {
   const file = photoInput.files[0];
-
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
     alert("Please select an image file.");
+    photoInput.value = "";
     return;
   }
 
@@ -490,11 +331,9 @@ photoInput.addEventListener("change", () => {
   const reader = new FileReader();
 
   reader.onload = () => {
-    const photo = reader.result;
-
     try {
-      localStorage.setItem("cardonior_profile_photo", photo);
-      showAvatar(photo);
+      localStorage.setItem("cardonior_profile_photo", reader.result);
+      showAvatar(reader.result);
     } catch (error) {
       alert("This image could not be saved in your browser. Please choose a smaller image.");
     }
@@ -503,26 +342,30 @@ photoInput.addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 
-// Send password reset email
+// Password reset
 document.getElementById("resetPasswordBtn").addEventListener("click", async () => {
-  if (!currentUser || !currentUser.email) return;
+  if (!accountReady || !currentUser || !currentUser.email) return;
 
+  const button = document.getElementById("resetPasswordBtn");
+  button.disabled = true;
   securityMessage.textContent = "Sending password reset email...";
 
   try {
     await sendPasswordResetEmail(auth, currentUser.email);
-    securityMessage.textContent =
-      "If the email address is registered, a password reset link will be sent. Check your inbox.";
+    securityMessage.textContent = "Password reset email requested. Check your inbox.";
   } catch (error) {
     console.error(error);
-    securityMessage.textContent =
-      "Unable to send the reset email. Please try again later.";
+    securityMessage.textContent = "Unable to send the reset email. Please try again later.";
+  } finally {
+    button.disabled = false;
   }
 });
 
 // Logout
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const button = document.getElementById("logoutBtn");
+
+  if (!currentUser) return;
 
   button.disabled = true;
   button.textContent = "Logging out...";
