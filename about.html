@@ -208,19 +208,15 @@
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
 
-  <button class="menu" id="menuButton" aria-label="Open navigation">☰</button>
+  <button
+    class="menu"
+    id="menuButton"
+    aria-label="Open navigation"
+    aria-expanded="false"
+  >☰</button>
 
   <nav id="navigation" class="navigation">
-    <a href="index.html">Home</a>
-    <a href="buy.html">Buy Gift Cards</a>
-    <a href="sell.html">Sell Gift Cards</a>
-    <a href="rates.html">Rates</a>
-    <a href="countries.html">Countries</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="wallet.html">Wallet</a>
-    <a href="transactions.html">Transactions</a>
-    <a href="profile.html">Profile</a>
-    <a href="help.html">Help</a>
+    <!-- Menu links are added according to login status -->
   </nav>
 </header>
 
@@ -391,12 +387,82 @@
 
 </main>
 
+<!-- Firebase Authentication -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
 <script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKhf0Rja6A",
+    authDomain: "cardonior-a7552.firebaseapp.com",
+    projectId: "cardonior-a7552",
+    storageBucket: "cardonior-a7552.firebasestorage.app",
+    messagingSenderId: "65699987413",
+    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+    measurementId: "G-PQ1GR8XCC9"
+  };
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+
+  const auth = firebase.auth();
+
   const menuButton = document.getElementById("menuButton");
   const navigation = document.getElementById("navigation");
 
+  const publicMenu = [
+    { text: "Login", href: "login.html" },
+    { text: "Create Account", href: "signup.html" },
+    { text: "Help & Support", href: "help.html" },
+    { text: "About Cardonior", href: "about.html" }
+  ];
+
+  const memberMenu = [
+    { text: "Home", href: "index.html" },
+    { text: "Buy Gift Cards", href: "buy.html" },
+    { text: "Sell Gift Cards", href: "sell.html" },
+    { text: "Rates", href: "rates.html" },
+    { text: "Countries", href: "countries.html" },
+    { text: "Dashboard", href: "dashboard.html" },
+    { text: "Wallet", href: "wallet.html" },
+    { text: "Transactions", href: "transactions.html" },
+    { text: "Profile", href: "profile.html" },
+    { text: "Help", href: "help.html" },
+    { text: "About Cardonior", href: "about.html" }
+  ];
+
+  function displayMenu(items) {
+    navigation.innerHTML = "";
+
+    items.forEach(item => {
+      const link = document.createElement("a");
+      link.href = item.href;
+      link.textContent = item.text;
+
+      link.addEventListener("click", () => {
+        navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+
+      navigation.appendChild(link);
+    });
+  }
+
+  // Start with public links until Firebase confirms the account.
+  displayMenu(publicMenu);
+
+  auth.onAuthStateChanged(user => {
+    if (user && user.emailVerified) {
+      displayMenu(memberMenu);
+    } else {
+      displayMenu(publicMenu);
+    }
+  });
+
   menuButton.addEventListener("click", () => {
-    navigation.classList.toggle("open");
+    const isOpen = navigation.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 </script>
 
