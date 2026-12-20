@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071321">
+  <meta name="theme-color" content="#08111f">
 
   <title>Cardonior | Global Gift Card Marketplace</title>
-  <meta name="description" content="Discover Cardonior, a global gift card marketplace created by Twenty Two Labs.">
+
+  <meta name="description" content="Discover Cardonior, a modern global gift card marketplace.">
 
   <style>
     * {
@@ -16,24 +17,15 @@
       box-sizing: border-box;
     }
 
-    :root {
-      --background: #071321;
-      --surface: #0d2034;
-      --surface-light: #132b45;
-      --turquoise: #20d6c0;
-      --blue: #168bff;
-      --white: #ffffff;
-      --muted: #a8bad0;
-      --border: rgba(148, 181, 215, .17);
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      min-height: 100vh;
-      background: var(--background);
-      color: var(--white);
-      font-family: Inter, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
-      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #08111f;
+      color: #ffffff;
+      line-height: 1.6;
     }
 
     a {
@@ -42,556 +34,514 @@
     }
 
     .container {
-      width: min(1160px, 90%);
+      width: 90%;
+      max-width: 1200px;
       margin: auto;
     }
 
     /* HEADER */
 
-    .header {
-      position: relative;
-      z-index: 5;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 19, 33, .94);
+    header {
+      width: 100%;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: #08111f;
     }
 
-    .nav {
-      min-height: 82px;
+    .navbar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 20px;
     }
 
-    .cardonior-logo {
-      font-size: 29px;
-      font-weight: 850;
-      letter-spacing: -1.5px;
-    }
-
-    .cardonior-logo span {
-      color: var(--turquoise);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .nav-link {
-      font-size: 14px;
-      font-weight: 650;
-      color: #d6e2ef;
-      padding: 11px 17px;
-    }
-
-    .nav-create {
-      background: var(--turquoise);
-      color: #061521;
-      border-radius: 9px;
-      padding: 12px 19px;
-      font-size: 14px;
-      font-weight: 750;
-      transition: .2s;
-    }
-
-    .nav-create:hover,
-    .primary-button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    /* HERO */
-
-    .hero {
-      position: relative;
-      padding: 95px 0 90px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 85% 35%, rgba(0, 139, 190, .18), transparent 38%),
-        radial-gradient(ellipse at 5% 80%, rgba(22, 105, 190, .12), transparent 40%);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 450px;
-      height: 450px;
-      right: -240px;
-      top: -170px;
-      border: 1px solid rgba(32, 214, 192, .13);
-      border-radius: 50%;
-      box-shadow:
-        0 0 0 45px rgba(32, 214, 192, .025),
-        0 0 0 95px rgba(32, 214, 192, .02);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr .95fr;
-      align-items: center;
-      gap: 55px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--turquoise);
-      background: rgba(32, 214, 192, .08);
-      border: 1px solid rgba(32, 214, 192, .22);
-      padding: 9px 13px;
-      border-radius: 30px;
-      font-size: 11px;
+    .logo {
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: 1.5px;
-      margin-bottom: 24px;
+      letter-spacing: -1px;
+      color: #ffffff;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--turquoise);
-      box-shadow: 0 0 10px var(--turquoise);
+    .logo span {
+      color: #19d6c3;
     }
 
-    .hero h1 {
-      font-size: clamp(40px, 5.5vw, 66px);
-      line-height: 1.09;
-      letter-spacing: -2.7px;
-      font-weight: 850;
-      max-width: 650px;
-    }
-
-    .hero h1 span {
-      color: var(--turquoise);
-    }
-
-    .hero-description {
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1.85;
-      max-width: 510px;
-      margin: 25px 0 30px;
-    }
-
-    .hero-buttons {
+    .nav-links {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
-
-    .primary-button,
-    .secondary-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 51px;
-      padding: 0 23px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 750;
-      transition: .2s;
-    }
-
-    .primary-button {
-      background: linear-gradient(110deg, #16d9bd, #49e4d3);
-      color: #061521;
-    }
-
-    .secondary-button {
-      background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.18);
-      color: white;
-    }
-
-    .secondary-button:hover {
-      background: var(--surface-light);
-    }
-
-    .hero-caption {
-      color: #8298b1;
-      font-size: 12px;
-      margin-top: 25px;
-    }
-
-    /* GIFT CARD VISUAL */
-
-    .showcase {
-      position: relative;
-      min-height: 390px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .showcase-glow {
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      background: rgba(0, 177, 201, .17);
-      filter: blur(80px);
-      border-radius: 50%;
-    }
-
-    .gift-card {
-      position: absolute;
-      width: min(330px, 85%);
-      min-height: 205px;
-      border-radius: 20px;
-      padding: 25px;
-      border: 1px solid rgba(255,255,255,.2);
-      box-shadow: 0 25px 65px rgba(0,0,0,.4);
-      overflow: hidden;
-    }
-
-    .gift-card::after {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      right: -65px;
-      bottom: -100px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 50%;
-      box-shadow:
-        0 0 0 22px rgba(255,255,255,.035),
-        0 0 0 48px rgba(255,255,255,.025);
-    }
-
-    .gift-card-one {
-      background: linear-gradient(135deg, #124f77, #087d9a);
-      transform: rotate(-10deg) translate(-18px, -15px);
-      z-index: 1;
-    }
-
-    .gift-card-two {
-      background: linear-gradient(135deg, #172b58, #294da0);
-      transform: rotate(9deg) translate(35px, 30px);
-      z-index: 2;
-    }
-
-    .gift-card-three {
-      background: linear-gradient(135deg, #0d756c, #16a994);
-      transform: rotate(-2deg) translate(-3px, 3px);
-      z-index: 3;
-      width: min(310px, 80%);
-      min-height: 185px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    .card-label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      font-weight: 850;
-      color: rgba(255,255,255,.85);
-    }
-
-    .card-symbol {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      border: 1px solid rgba(255,255,255,.4);
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      font-weight: 900;
-    }
-
-    .card-main {
-      margin-top: 47px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .card-main strong {
-      display: block;
-      font-size: 23px;
-      letter-spacing: -.5px;
-    }
-
-    .card-main small {
-      display: block;
-      color: rgba(255,255,255,.75);
-      margin-top: 7px;
-      font-size: 11px;
-    }
-
-    .showcase-note {
-      position: absolute;
-      bottom: 2px;
-      right: 0;
-      background: rgba(12, 31, 51, .95);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 17px;
-      z-index: 4;
-      box-shadow: 0 10px 35px rgba(0,0,0,.3);
-    }
-
-    .showcase-note strong {
-      display: block;
-      font-size: 12px;
-    }
-
-    .showcase-note small {
-      display: block;
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 5px;
-    }
-
-    /* VALUE STRIP */
-
-    .value-strip {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 36, 57, .6);
-      padding: 27px 0;
-    }
-
-    .value-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 25px;
     }
 
-    .value-item {
-      display: flex;
-      align-items: center;
-      gap: 13px;
+    .nav-links a {
+      color: #bdc9d8;
+      font-size: 14px;
+      transition: 0.3s;
     }
 
-    .value-icon {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: rgba(32,214,192,.1);
-      border: 1px solid rgba(32,214,192,.17);
-      color: var(--turquoise);
-      font-size: 18px;
+    .nav-links a:hover {
+      color: #19d6c3;
     }
 
-    .value-item strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .value-item small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding: 48px 0 25px;
-      background: #06101d;
-    }
-
-    .footer-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 30px;
-      padding-bottom: 35px;
-    }
-
-    .footer-product p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 9px;
-    }
-
-    .labs-brand {
+    .nav-buttons {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .labs-emblem {
-      width: 65px;
-      height: 65px;
-      flex-shrink: 0;
+    .btn {
+      display: inline-block;
+      padding: 12px 21px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.3s;
+      text-align: center;
     }
 
-    .labs-divider {
-      width: 1px;
-      height: 45px;
-      background: rgba(255,255,255,.3);
+    .btn-login {
+      border: 1px solid #294158;
+      color: #ffffff;
     }
 
-    .labs-name {
+    .btn-login:hover {
+      border-color: #19d6c3;
+      color: #19d6c3;
+    }
+
+    .btn-primary {
+      background: #19d6c3;
+      color: #06131d;
+    }
+
+    .btn-primary:hover {
+      background: #11bba9;
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 85px 0 75px;
+      background:
+        radial-gradient(circle at 80% 40%, rgba(25,214,195,0.12), transparent 35%),
+        #08111f;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero-text h1 span {
+      color: #19d6c3;
+    }
+
+    .hero-text p {
+      color: #aab9ca;
+      font-size: 17px;
+      max-width: 520px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-image {
+      background: linear-gradient(145deg, #12263b, #0b1726);
+      border: 1px solid rgba(25,214,195,0.2);
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    /* VALUE STRIP */
+
+    .value-strip {
+      padding: 24px 0;
+      background: #0d1a2a;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .value-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .value-item h3 {
+      color: #19d6c3;
       font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      line-height: 1.25;
+      margin-bottom: 4px;
     }
 
-    .labs-name span {
-      color: var(--turquoise);
+    .value-item p {
+      color: #91a3b8;
+      font-size: 12px;
     }
 
-    .labs-tagline {
-      font-size: 8px;
-      letter-spacing: .8px;
-      color: #a9bbcf;
-      margin-top: 5px;
+    /* GIFT CARDS */
+
+    .gift-section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-heading .eyebrow {
+      color: #19d6c3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #9eafc2;
+      font-size: 15px;
+    }
+
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gift-card {
+      overflow: hidden;
+      background: #101f31;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(25,214,195,0.45);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .gift-card-image {
+      height: 190px;
+      padding: 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gift-card-info {
+      padding: 19px;
+    }
+
+    .gift-card-info h3 {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .gift-card-info p {
+      color: #9eafc2;
+      font-size: 13px;
+    }
+
+    /* MARKETPLACE SECTION */
+
+    .marketplace {
+      padding: 75px 0;
+      background: #0d1a2a;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .marketplace-content {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .marketplace-content h2 {
+      font-size: 34px;
+      margin-bottom: 17px;
+    }
+
+    .marketplace-content h2 span {
+      color: #19d6c3;
+    }
+
+    .marketplace-content p {
+      color: #aab9ca;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 55px 0 25px;
+      background: #060d17;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 35px;
+    }
+
+    .footer-brand {
+      max-width: 340px;
+    }
+
+    .footer-brand h2 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand h2 span {
+      color: #19d6c3;
+    }
+
+    .footer-brand p {
+      color: #8fa1b5;
+      font-size: 13px;
+    }
+
+    .footer-column h3 {
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #91a3b8;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .footer-column a:hover {
+      color: #19d6c3;
     }
 
     .footer-bottom {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255,255,255,0.08);
       padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      color: #879bb2;
-      font-size: 11px;
+      text-align: center;
+      color: #8298b1;
+      font-size: 12px;
     }
 
-    .footer-credit {
-      color: var(--turquoise);
-      font-weight: 700;
+    .labs-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .labs-symbol {
+      width: 43px;
+      height: 43px;
+      border: 2px solid #19d6c3;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #19d6c3;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .labs-name {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .labs-name strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .labs-name span {
+      display: block;
+      font-size: 11px;
+      color: #19d6c3;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .labs-tagline {
+      color: #8298b1;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      margin-top: 5px;
     }
 
     /* MOBILE */
 
-    @media(max-width: 800px) {
-      .hero {
-        padding: 70px 0 55px;
-      }
-
-      .hero-grid {
+    @media (max-width: 850px) {
+      .hero-content {
         grid-template-columns: 1fr;
-        gap: 25px;
+        gap: 35px;
       }
 
-      .hero-copy {
+      .hero-text {
         text-align: center;
       }
 
-      .hero-description {
+      .hero-text p {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .hero-buttons {
+      .hero-actions {
         justify-content: center;
       }
 
-      .hero-caption {
-        text-align: center;
+      .hero-image {
+        max-width: 520px;
+        width: 100%;
+        margin: auto;
       }
 
-      .showcase {
-        min-height: 340px;
+      .gift-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .value-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
       }
     }
 
-    @media(max-width: 520px) {
-      .container {
-        width: 91%;
+    @media (max-width: 600px) {
+      header {
+        padding: 16px 0;
       }
 
-      .nav {
-        min-height: 72px;
+      .navbar {
+        flex-wrap: wrap;
       }
 
-      .cardonior-logo {
+      .logo {
         font-size: 23px;
       }
 
-      .nav-actions {
-        gap: 3px;
+      .nav-links {
+        display: none;
       }
 
-      .nav-link {
+      .nav-buttons {
+        gap: 8px;
+      }
+
+      .btn {
+        padding: 10px 13px;
         font-size: 12px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero-text h1 {
+        font-size: 39px;
+      }
+
+      .hero-text p {
+        font-size: 15px;
+      }
+
+      .hero-image img {
+        height: 210px;
+      }
+
+      .value-items {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .gift-section {
+        padding: 65px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
+
+      .gift-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+
+      .gift-card-image {
+        height: 135px;
         padding: 10px;
       }
 
-      .nav-create {
-        font-size: 11px;
-        padding: 11px 12px;
+      .gift-card-info {
+        padding: 13px;
       }
 
-      .hero h1 {
-        font-size: 42px;
-        letter-spacing: -1.8px;
-      }
-
-      .hero-description {
+      .gift-card-info h3 {
         font-size: 14px;
       }
 
-      .primary-button,
-      .secondary-button {
-        min-height: 48px;
-        padding: 0 16px;
-        font-size: 12px;
+      .gift-card-info p {
+        font-size: 11px;
       }
 
-      .showcase {
-        min-height: 300px;
+      .marketplace-content h2 {
+        font-size: 28px;
       }
 
-      .gift-card {
-        min-height: 180px;
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
       }
 
-      .gift-card-three {
-        min-height: 165px;
-      }
-
-      .card-main {
-        margin-top: 35px;
-      }
-
-      .showcase-note {
-        right: 0;
-        bottom: -5px;
-      }
-
-      .footer-main {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        line-height: 1.7;
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        scroll-behavior: auto !important;
+      .footer-brand {
+        grid-column: 1 / -1;
       }
     }
   </style>
@@ -601,223 +551,273 @@
 
   <!-- HEADER -->
 
-  <header class="header">
-    <div class="container nav">
+  <header>
+    <div class="container navbar">
 
-      <a href="index.html" class="cardonior-logo">
+      <a href="index.html" class="logo">
         Cardonior<span>.</span>
       </a>
 
-      <nav class="nav-actions" aria-label="Main navigation">
-        <a href="login.html" class="nav-link">Login</a>
-        <a href="signup.html" class="nav-create">Create Account</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rates.html">Rates</a>
+        <a href="help.html">Help</a>
       </nav>
+
+      <div class="nav-buttons">
+        <a href="login.html" class="btn btn-login">Login</a>
+        <a href="signup.html" class="btn btn-primary">Create Account</a>
+      </div>
 
     </div>
   </header>
 
   <!-- HERO -->
 
-  <main>
+  <section class="hero">
+    <div class="container hero-content">
 
-    <section class="hero">
-      <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>
+          Gift Cards.<br>
+          A World of <span>Possibilities.</span>
+        </h1>
 
-        <div class="hero-copy">
+        <p>
+          Welcome to Cardonior, a modern destination designed around
+          gift cards, global brands and a better digital marketplace experience.
+        </p>
 
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            WELCOME TO CARDONIOR
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary">
+            Get Started
+          </a>
+
+          <a href="about.html" class="btn btn-login">
+            Explore Cardonior
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://qatarmobile.qa/media/catalog/product/cache/c1d0a1103f39b2e8cbde60f9f2a04464/1/0/10_9__1.jpg"
+          alt="Apple gift card"
+        >
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VALUE STRIP -->
+
+  <section class="value-strip">
+    <div class="container value-items">
+
+      <div class="value-item">
+        <h3>International Brands</h3>
+        <p>A marketplace built with global brands in mind.</p>
+      </div>
+
+      <div class="value-item">
+        <h3>Modern Experience</h3>
+        <p>A clean and simple digital experience.</p>
+      </div>
+
+      <div class="value-item">
+        <h3>Global Vision</h3>
+        <p>Designed with an international audience in mind.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GIFT CARD COLLECTION -->
+
+  <section class="gift-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">Discover the Marketplace</div>
+        <h2>Explore Gift Card Brands</h2>
+        <p>
+          Discover some of the popular gift card brands around the world.
+        </p>
+      </div>
+
+      <div class="gift-grid">
+
+        <div class="gift-card">
+          <div class="gift-card-image">
+            <img
+              src="https://qatarmobile.qa/media/catalog/product/cache/c1d0a1103f39b2e8cbde60f9f2a04464/1/0/10_9__1.jpg"
+              alt="Apple gift card"
+              loading="lazy"
+            >
           </div>
-
-          <h1>
-            Gift Cards.<br>
-            A World of<br>
-            <span>Possibilities.</span>
-          </h1>
-
-          <p class="hero-description">
-            Discover a world of gift cards with Cardonior.
-            Explore international brands and experience a
-            modern, simpler way to navigate the gift-card market.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="signup.html" class="primary-button">
-              Get Started
-              <span aria-hidden="true">&nbsp; →</span>
-            </a>
-
-            <a href="login.html" class="secondary-button">
-              Login to Your Account
-            </a>
+          <div class="gift-card-info">
+            <h3>Apple</h3>
+            <p>Digital gift cards</p>
           </div>
-
-          <p class="hero-caption">
-            Your gift-card journey starts here.
-          </p>
-
         </div>
 
-        <!-- VISUAL GIFT CARD SHOWCASE -->
-
-        <div class="showcase">
-
-          <div class="showcase-glow"></div>
-
-          <div class="gift-card gift-card-one">
-            <div class="card-top">
-              <span class="card-label">CARDONIOR COLLECTION</span>
-              <span class="card-symbol">C</span>
-            </div>
-            <div class="card-main">
-              <strong>Explore More.</strong>
-              <small>A world of gift cards.</small>
-            </div>
+        <div class="gift-card">
+          <div class="gift-card-image">
+            <img
+              src="https://gameline.ph/cdn/shop/products/amazon-usd-50_1024x1024.png?v=1651024009"
+              alt="Amazon gift card"
+              loading="lazy"
+            >
           </div>
-
-          <div class="gift-card gift-card-two">
-            <div class="card-top">
-              <span class="card-label">GLOBAL DISCOVERY</span>
-              <span class="card-symbol">22</span>
-            </div>
-            <div class="card-main">
-              <strong>Discover Brands.</strong>
-              <small>Explore international markets.</small>
-            </div>
+          <div class="gift-card-info">
+            <h3>Amazon</h3>
+            <p>Shopping gift cards</p>
           </div>
+        </div>
 
-          <div class="gift-card gift-card-three">
-            <div class="card-top">
-              <span class="card-label">WELCOME TO CARDONIOR</span>
-              <span class="card-symbol">C.</span>
-            </div>
-            <div class="card-main">
-              <strong>Gift Cards, Reimagined.</strong>
-              <small>Discover a different experience.</small>
-            </div>
+        <div class="gift-card">
+          <div class="gift-card-image">
+            <img
+              src="https://i5.walmartimages.com/seo/Google-Play-50_e1745d3c-a423-4070-9a74-938e76fb72c0_1.d15f6442424adb90242e6225873a8ae3.jpeg"
+              alt="Google Play gift card"
+              loading="lazy"
+            >
           </div>
-
-          <div class="showcase-note">
-            <strong>THE CARDONIOR EXPERIENCE</strong>
-            <small>Discover. Explore. Experience.</small>
+          <div class="gift-card-info">
+            <h3>Google Play</h3>
+            <p>Apps and entertainment</p>
           </div>
+        </div>
 
+        <div class="gift-card">
+          <div class="gift-card-image">
+            <img
+              src="https://www.jbhifi.co.nz/cdn/shop/files/282943-Product-0-I-638917023651142189_grande.jpg"
+              alt="Steam gift card"
+              loading="lazy"
+            >
+          </div>
+          <div class="gift-card-info">
+            <h3>Steam</h3>
+            <p>Gaming gift cards</p>
+          </div>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-card-image">
+            <img
+              src="https://www.kroger.com/product/images/large/front/0079936633629"
+              alt="Xbox gift card"
+              loading="lazy"
+            >
+          </div>
+          <div class="gift-card-info">
+            <h3>Xbox</h3>
+            <p>Gaming and entertainment</p>
+          </div>
+        </div>
+
+        <div class="gift-card">
+          <div class="gift-card-image">
+            <img
+              src="https://i5.walmartimages.com/seo/Sony-PlayStation-Store-75-Prepaid-Gaming-Card-PlayStation_2e059686-c191-4540-855d-750b3e29782e.f69951c180ac33bf911eb95b15e39653.jpeg?odnBg=FFFFFF&odnHeight=576&odnWidth=576"
+              alt="PlayStation gift card"
+              loading="lazy"
+            >
+          </div>
+          <div class="gift-card-info">
+            <h3>PlayStation</h3>
+            <p>Gaming gift cards</p>
+          </div>
         </div>
 
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- VALUE STRIP -->
+  <!-- MARKETPLACE INTRODUCTION -->
 
-    <section class="value-strip">
-      <div class="container value-grid">
+  <section class="marketplace">
+    <div class="container marketplace-content">
 
-        <div class="value-item">
-          <div class="value-icon">◎</div>
-          <div>
-            <strong>Global Discovery</strong>
-            <small>Explore gift cards from international brands.</small>
-          </div>
-        </div>
+      <h2>
+        Welcome to <span>Cardonior</span>
+      </h2>
 
-        <div class="value-item">
-          <div class="value-icon">✦</div>
-          <div>
-            <strong>Modern Experience</strong>
-            <small>A thoughtfully designed marketplace.</small>
-          </div>
-        </div>
+      <p>
+        Cardonior brings a fresh approach to the gift card marketplace.
+        Our vision is to create a convenient, accessible and modern
+        destination for gift card users around the world.
+      </p>
 
-        <div class="value-item">
-          <div class="value-icon">↗</div>
-          <div>
-            <strong>Built for Growth</strong>
-            <small>Created with a global vision.</small>
-          </div>
-        </div>
+      <a href="signup.html" class="btn btn-primary">
+        Join Cardonior
+      </a>
 
-      </div>
-    </section>
-
-  </main>
+    </div>
+  </section>
 
   <!-- FOOTER -->
 
   <footer>
     <div class="container">
 
-      <div class="footer-main">
+      <div class="footer-content">
 
-        <div class="footer-product">
-          <a href="index.html" class="cardonior-logo">
-            Cardonior<span>.</span>
-          </a>
-          <p>Your Global Gift Card Marketplace.</p>
+        <div class="footer-brand">
+          <h2>Cardonior<span>.</span></h2>
+
+          <p>
+            A global gift card marketplace concept built to bring
+            a modern digital experience to gift card users.
+          </p>
         </div>
 
-        <!-- TWENTY TWO LABS VISUAL BRAND -->
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="rates.html">Rates</a>
+          <a href="countries.html">Countries</a>
+        </div>
 
-        <div class="labs-brand">
-
-          <svg class="labs-emblem" viewBox="0 0 110 85"
-               xmlns="http://www.w3.org/2000/svg"
-               role="img" aria-label="Twenty Two Labs interlocking 22 emblem">
-
-            <defs>
-              <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#20d6c0"/>
-                <stop offset="55%" stop-color="#168bff"/>
-                <stop offset="100%" stop-color="#20d6c0"/>
-              </linearGradient>
-            </defs>
-
-            <path d="M7 29 C7 13 20 5 34 5 C50 5 57 14 57 27
-                     C57 38 48 45 38 54 L20 69 H59"
-                  fill="none" stroke="url(#logoGradient)"
-                  stroke-width="11" stroke-linecap="round"
-                  stroke-linejoin="round"/>
-
-            <path d="M48 29 C48 13 61 5 75 5 C91 5 98 14 98 27
-                     C98 38 89 45 79 54 L61 69 H100"
-                  fill="none" stroke="url(#logoGradient)"
-                  stroke-width="11" stroke-linecap="round"
-                  stroke-linejoin="round"/>
-
-          </svg>
-
-          <div class="labs-divider"></div>
-
-          <div>
-            <div class="labs-name">
-              TWENTY TWO<br>
-              <span>LABS</span>
-            </div>
-            <div class="labs-tagline">
-              BUILD • INNOVATE • EMPOWER
-            </div>
-          </div>
-
+        <div class="footer-column">
+          <h3>Account</h3>
+          <a href="login.html">Login</a>
+          <a href="signup.html">Create Account</a>
+          <a href="help.html">Help & Support</a>
         </div>
 
       </div>
 
       <div class="footer-bottom">
 
-        <span>
-          © 2026 Twenty Two Labs. All Rights Reserved.
-        </span>
+        <div class="labs-brand">
+          <div class="labs-symbol">22</div>
 
-        <span class="footer-credit">
+          <div class="labs-name">
+            <strong>TWENTY TWO</strong>
+            <span>LABS</span>
+            <div class="labs-tagline">
+              BUILD • INNOVATE • EMPOWER
+            </div>
+          </div>
+        </div>
+
+        <p>
+          © 2026 Twenty Two Labs. All Rights Reserved.
+        </p>
+
+        <p>
           Cardonior is a Twenty Two Labs product.
-        </span>
+        </p>
+
+        <p style="color:#8298b1;font-size:11px;margin-top:24px;">
+          Under Development
+        </p>
 
       </div>
-
-      <p style="color:#71869e;font-size:10px;margin-top:15px;line-height:1.7;">
-        Cardonior is currently a development prototype.
-        Account access and gift-card trading are not yet active.
-      </p>
 
     </div>
   </footer>
