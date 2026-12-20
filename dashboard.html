@@ -334,19 +334,20 @@
     }
 
     .shortcut-icon {
-      width: 55px;
-      height: 55px;
-      color: #20d6d1;
+      width: 76px;
+      height: 76px;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid #20d6d1;
+      background: #0a1c31;
+      box-shadow: 0 5px 16px rgba(0,0,0,.3);
     }
 
-    .shortcut-icon svg {
+    .shortcut-icon img {
+      display: block;
       width: 100%;
       height: 100%;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      object-fit: cover;
     }
 
     .quick-shortcut span {
@@ -384,14 +385,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       border-radius: 20px;
       background: #0c426d;
       box-shadow: inset 0 0 18px rgba(32,214,209,.12);
     }
 
-    .wallet-icon svg {
-      width: 65px;
-      height: 65px;
+    .wallet-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
     }
 
     .wallet-information p {
@@ -711,8 +715,8 @@
       }
 
       .shortcut-icon {
-        width: 45px;
-        height: 45px;
+        width: 48px;
+        height: 48px;
       }
 
       .quick-shortcut {
@@ -727,11 +731,6 @@
       .wallet-icon {
         width: 65px;
         height: 65px;
-      }
-
-      .wallet-icon svg {
-        width: 51px;
-        height: 51px;
       }
 
       .wallet-information { gap: 13px; }
@@ -964,47 +963,49 @@
 
       <section class="quick-shortcuts" aria-label="Quick shortcuts">
 
-        <div class="quick-shortcut">
+        <a href="coupon.html" class="quick-shortcut">
           <div class="shortcut-icon">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="15" rx="2"/>
-              <path d="M7 9h5M7 13h9"/>
-            </svg>
+            <img
+              src="https://images.squarespace-cdn.com/content/v1/63d3d4936595921a0ee0560d/d970e268-6747-48fd-9aba-241e9a06599f/voucher-na-sesje-biznesowe-bon-na-sesje-kobiece10.jpg"
+              alt="Coupon voucher"
+              loading="lazy"
+              decoding="async">
           </div>
           <span>Coupon</span>
-        </div>
+        </a>
 
-        <div class="quick-shortcut">
+        <a href="insider.html" class="quick-shortcut">
           <div class="shortcut-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 4h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
-              <path d="M7 8h8M7 12h5"/>
-              <path d="m14 19 6-6 2 2-6 6-3 1z"/>
-            </svg>
+            <img
+              src="https://godomall-storage.cdn-nhncommerce.com/e9f3698822f4752689e2e476d8056c3d/goods/9231128/image/detail/9231128_Detail0.jpg"
+              alt="Insider membership card"
+              loading="lazy"
+              decoding="async">
           </div>
           <span>Insider</span>
-        </div>
+        </a>
 
-        <div class="quick-shortcut">
+        <a href="scan.html" class="quick-shortcut">
           <div class="shortcut-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/>
-              <path d="M3 12h18M7 8v8M17 8v8"/>
-            </svg>
+            <img
+              src="https://cdn8.futura-sciences.com/s640/images/qr-code-smartphone.jpeg"
+              alt="Phone scanning a QR code"
+              loading="lazy"
+              decoding="async">
           </div>
           <span>Scan</span>
-        </div>
+        </a>
 
-        <div class="quick-shortcut">
+        <a href="ranking.html" class="quick-shortcut">
           <div class="shortcut-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M8 21h8M12 17v4"/>
-              <path d="M6 4h12l2 5a8 8 0 0 1-16 0z"/>
-              <path d="M4 9H2v2a4 4 0 0 0 4 4M20 9h2v2a4 4 0 0 1-4 4"/>
-            </svg>
+            <img
+              src="https://assets.cdn.filesafe.space/9H92LkK9tp80J8n9fp8j/media/69d33c6dfa2dde97426bcf41.png"
+              alt="Team ranking and trophy"
+              loading="lazy"
+              decoding="async">
           </div>
           <span>Ranking</span>
-        </div>
+        </a>
 
       </section>
 
@@ -1015,19 +1016,11 @@
         <div class="wallet-information">
 
           <div class="wallet-icon" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none"
-              xmlns="http://www.w3.org/2000/svg">
-              <path d="M18 29L66 12L82 24"
-                stroke="#20d6d1" stroke-width="7"
-                stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M14 30H79C84 30 88 34 88 39V79C88 85 84 89 78 89H17C11 89 8 85 8 79V38C8 33 10 30 14 30Z"
-                fill="#20c9e8"/>
-              <path d="M8 43H88V78C88 85 84 89 78 89H17C11 89 8 85 8 79V43Z"
-                fill="#08a9db"/>
-              <path d="M67 48H92V70H67C60 70 55 65 55 59C55 53 60 48 67 48Z"
-                fill="#071d39" stroke="#20d6d1" stroke-width="4"/>
-              <circle cx="69" cy="59" r="3" fill="#20d6d1"/>
-            </svg>
+            <img
+              src="https://down-ph.img.susercontent.com/file/cn-11134208-7qukw-lg0btdvnncp4d5"
+              alt=""
+              loading="lazy"
+              decoding="async">
           </div>
 
           <div>
