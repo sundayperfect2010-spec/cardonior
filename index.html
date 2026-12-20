@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +7,6 @@
   <title>Welcome to Cardonior</title>
   <meta name="description" content="Welcome to Cardonior, your global gift card marketplace.">
   <link rel="stylesheet" href="style.css">
-
   <style>
     body {
       min-height: 100vh;
@@ -16,13 +14,42 @@
         radial-gradient(circle at 85% 15%, #164879 0, transparent 35%),
         linear-gradient(145deg, #08111f, #102744);
     }
-
     .header {
       position: relative;
       background: transparent;
       border-bottom: 1px solid rgba(255,255,255,.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 5%;
     }
-
+    .creator-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: white;
+      text-decoration: none;
+    }
+    .creator-symbol {
+      width: 35px;
+      height: 35px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #20d6b1, #2685ff);
+      color: #08111f;
+      font-weight: 900;
+      font-size: 17px;
+    }
+    .creator-name {
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+    }
+    .creator-name span {
+      color: #20d6b1;
+    }
     .welcome-screen {
       min-height: 78vh;
       display: flex;
@@ -30,7 +57,6 @@
       justify-content: center;
       padding: 45px 20px;
     }
-
     .welcome-card {
       width: 100%;
       max-width: 570px;
@@ -41,7 +67,6 @@
       border-radius: 22px;
       box-shadow: 0 20px 65px rgba(0,0,0,.3);
     }
-
     .brand-icon {
       width: 76px;
       height: 76px;
@@ -55,28 +80,23 @@
       font-size: 38px;
       font-weight: bold;
     }
-
     .welcome-card h1 {
       font-size: clamp(32px, 6vw, 48px);
       line-height: 1.2;
       margin: 15px 0;
     }
-
     .welcome-card h1 span {
       color: #20d6b1;
     }
-
     .welcome-card > p {
       color: #bdcce0;
       margin: 15px auto 28px;
       max-width: 430px;
     }
-
     .welcome-actions {
       display: grid;
       gap: 14px;
     }
-
     .welcome-actions a {
       display: block;
       padding: 15px;
@@ -85,96 +105,98 @@
       font-weight: bold;
       font-size: 16px;
     }
-
     .create-account {
       background: #20d6b1;
       color: #08111f;
     }
-
     .login-account {
       background: #1c3554;
       color: white;
       border: 1px solid #55708f;
     }
-
     .welcome-actions a:hover {
       opacity: .88;
     }
-
     .welcome-note {
       font-size: 12px;
       color: #91a8c2;
       margin-top: 24px;
     }
-
     footer {
       background: transparent;
       margin-top: 0;
+      text-align: center;
+      padding: 25px 15px;
     }
-
+    .footer-creator {
+      color: #20d6b1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-top: 15px;
+    }
+    footer small {
+      color: #91a8c2;
+    }
     @media(max-width:480px) {
       .welcome-card {
         padding: 35px 20px;
       }
-
       .welcome-screen {
         min-height: 75vh;
+      }
+      .creator-name {
+        font-size: 10px;
       }
     }
   </style>
 </head>
-
 <body>
-
   <header class="header">
     <a href="index.html" class="logo">Cardonior<span>.</span></a>
+    <a href="index.html" class="creator-brand">
+      <div class="creator-symbol">22</div>
+      <div class="creator-name">
+        TWENTY TWO <span>LABS</span>
+      </div>
+    </a>
   </header>
-
   <main class="welcome-screen">
-
     <section class="welcome-card">
-
       <div class="brand-icon">C</div>
-
       <p class="tag">WELCOME TO CARDONIOR</p>
-
       <h1>
         Your Global<br>
         <span>Gift Card Marketplace.</span>
       </h1>
-
       <p>
         Discover a world of gift cards.
         Explore international brands and experience
         a simpler way to navigate the gift-card market.
       </p>
-
       <div class="welcome-actions">
-
         <a href="signup.html" class="create-account">
           Create Your Account
         </a>
-
         <a href="login.html" class="login-account">
           Login to Your Account
         </a>
-
       </div>
-
       <p class="welcome-note">
         Cardonior is currently a development prototype.
         Account access and trading are not yet active.
       </p>
-
     </section>
-
   </main>
-
   <footer>
     <h2>Cardonior.</h2>
     <p>Your Global Gift Card Marketplace</p>
-    <small>© 2026 Cardonior. Development prototype.</small>
+    <div class="footer-creator">
+      BUILT BY TWENTY TWO LABS
+    </div>
+    <small>
+      © 2026 Twenty Two Labs. All Rights Reserved.
+    </small>
   </footer>
-
 </body>
 </html>
