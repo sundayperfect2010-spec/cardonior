@@ -157,6 +157,11 @@ input[type="file"] {
   background: #20d6b1;
 }
 
+.save-button:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
 #status {
   margin-top: 15px;
   font-size: 14px;
@@ -164,14 +169,15 @@ input[type="file"] {
   color: #19d6c3;
 }
 
-#authLoading, #authError {
+#authError {
   text-align: center;
   padding: 70px 20px;
+  color: #ff7777;
 }
 
-#authLoading { color: #19d6c3; }
-#authError { display: none; color: #ff7777; }
-#authError a { color: #19d6c3; }
+#authError a {
+  color: #19d6c3;
+}
 
 [hidden] { display: none !important; }
 </style>
@@ -179,9 +185,7 @@ input[type="file"] {
 
 <body>
 
-<div id="authLoading">Checking your account...</div>
-
-<div id="authError">
+<div id="authError" hidden>
   <p id="authErrorMessage">Unable to verify your account.</p>
   <a href="login.html">Go to Login</a>
 </div>
@@ -270,7 +274,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-const loading = document.getElementById("authLoading");
 const errorBox = document.getElementById("authError");
 const content = document.getElementById("detailsContent");
 const pictureInput = document.getElementById("pictureInput");
@@ -284,9 +287,8 @@ let currentUser = null;
 let selectedPicture = null;
 
 function showError(message) {
-  loading.hidden = true;
   content.hidden = true;
-  errorBox.style.display = "block";
+  errorBox.hidden = false;
   document.getElementById("authErrorMessage").textContent = message;
 }
 
@@ -312,7 +314,7 @@ onAuthStateChanged(auth, async user => {
   try {
     await user.reload();
 
-    if (!auth.currentUser.emailVerified) {
+    if (!auth.currentUser?.emailVerified) {
       await signOut(auth);
       window.location.replace("login.html");
       return;
@@ -326,7 +328,7 @@ onAuthStateChanged(auth, async user => {
     const picture = localStorage.getItem("cardonior_profile_photo");
     showPicture(picture || currentUser.photoURL, currentUser.displayName);
 
-    loading.hidden = true;
+    errorBox.hidden = true;
     content.hidden = false;
 
   } catch (error) {
