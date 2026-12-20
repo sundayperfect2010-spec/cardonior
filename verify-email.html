@@ -5,14 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
-  <title>Account Security | Cardonior</title>
+  <title>Email Verification | Cardonior</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 85% 15%, #164879, transparent 35%),
-                  linear-gradient(145deg, #08111f, #102744);
+      background:
+        radial-gradient(circle at 85% 15%, #164879, transparent 35%),
+        linear-gradient(145deg, #08111f, #102744);
     }
+
     .verify-screen {
       min-height: 80vh;
       display: flex;
@@ -20,6 +23,7 @@
       justify-content: center;
       padding: 35px 18px;
     }
+
     .verify-card {
       width: 100%;
       max-width: 470px;
@@ -30,6 +34,7 @@
       text-align: center;
       box-shadow: 0 20px 55px rgba(0,0,0,.3);
     }
+
     .brand-icon {
       width: 65px;
       height: 65px;
@@ -43,17 +48,34 @@
       font-size: 32px;
       font-weight: bold;
     }
-    .status-icon { font-size: 55px; margin: 20px 0; }
-    .verify-card h1 { margin-bottom: 12px; }
+
+    .status-icon {
+      width: 85px;
+      height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 25px auto;
+      border-radius: 50%;
+      background: #173b43;
+      color: #20d6b1;
+      font-size: 42px;
+    }
+
+    .verify-card h1 {
+      margin-bottom: 12px;
+    }
+
     .verify-card p {
       color: #b9c6d8;
       font-size: 14px;
       line-height: 1.7;
     }
+
     .verify-card button {
       width: 100%;
       padding: 15px;
-      margin-top: 18px;
+      margin-top: 20px;
       background: #20d6b1;
       color: #08111f;
       border: 0;
@@ -62,7 +84,12 @@
       font-size: 16px;
       cursor: pointer;
     }
-    .verify-card button:disabled { opacity: .6; }
+
+    .verify-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
     .verify-card input {
       width: 100%;
       padding: 14px;
@@ -74,16 +101,25 @@
       font-size: 15px;
       box-sizing: border-box;
     }
+
     .secondary-link {
       display: block;
-      margin-top: 20px;
+      margin-top: 22px;
       color: #55a5ff;
       text-decoration: none;
     }
-    #message { margin-top: 18px; }
-    footer { background: transparent; margin-top: 0; }
+
+    #message {
+      margin-top: 18px;
+    }
+
+    footer {
+      background: transparent;
+      margin-top: 0;
+    }
   </style>
 </head>
+
 <body>
 
 <header class="header">
@@ -92,17 +128,29 @@
 
 <main class="verify-screen">
   <section class="verify-card">
+
     <div class="brand-icon">C</div>
-    <p class="tag">CARDONIOR ACCOUNT SECURITY</p>
+
+    <p class="tag">WELCOME TO CARDONIOR</p>
+
     <div class="status-icon" id="statusIcon">✉️</div>
-    <h1 id="heading">Account Security</h1>
-    <p id="description">Checking your account action link...</p>
+
+    <h1 id="heading">Verifying Your Email</h1>
+
+    <p id="description">
+      Please wait while we confirm your Cardonior email address.
+    </p>
 
     <div id="passwordFields" hidden>
-      <input id="newPassword" type="password"
+      <input
+        id="newPassword"
+        type="password"
         placeholder="Enter your new password"
         autocomplete="new-password">
-      <input id="confirmPassword" type="password"
+
+      <input
+        id="confirmPassword"
+        type="password"
         placeholder="Confirm your new password"
         autocomplete="new-password">
     </div>
@@ -122,6 +170,7 @@
     <a class="secondary-link" href="index.html">
       Back to Welcome Page
     </a>
+
   </section>
 </main>
 
@@ -168,22 +217,25 @@
   const mode = params.get("mode");
   const actionCode = params.get("oobCode");
 
-  let resetEmail = "";
-
   function showError(title, detail) {
     heading.textContent = title;
     statusIcon.textContent = "⚠️";
     description.textContent = detail;
-    message.textContent = "Please request a new email if necessary.";
+    message.textContent =
+      "Please request a new email if necessary.";
+
     actionButton.hidden = true;
     passwordFields.hidden = true;
+    continueButton.hidden = true;
   }
 
   function showSuccess(title, detail) {
     heading.textContent = title;
-    statusIcon.textContent = "✅";
+    statusIcon.textContent = "✓";
     description.textContent = detail;
-    message.textContent = "Your account action was completed.";
+    message.textContent =
+      "Your Cardonior account action was completed successfully.";
+
     actionButton.hidden = true;
     passwordFields.hidden = true;
     continueButton.hidden = false;
@@ -195,51 +247,49 @@
 
   async function setupPage() {
     if (!actionCode) {
-      showError("Invalid Link", "The required action code was not found.");
+      showError(
+        "Invalid Link",
+        "The required verification information was not found."
+      );
       return;
     }
 
     try {
       if (mode === "verifyEmail") {
-        heading.textContent = "Verify Your Email";
+
+        heading.textContent = "Verifying Your Email";
         statusIcon.textContent = "✉️";
         description.textContent =
-          "Confirm your email address to complete your Cardonior account verification.";
-        message.textContent = "Your verification link is ready.";
-        actionButton.textContent = "Confirm Email Verification";
-        actionButton.hidden = false;
+          "Cardonior is confirming your email address. Please wait.";
+        message.textContent = "Completing email verification...";
 
-        actionButton.onclick = async () => {
-          actionButton.disabled = true;
-          message.textContent = "Verifying your email...";
-          try {
-            await applyActionCode(auth, actionCode);
-            showSuccess(
-              "Email Verified Successfully!",
-              "Your Cardonior account email has been confirmed."
-            );
-          } catch (error) {
-            showError(
-              "Verification Unsuccessful",
-              "This link may have expired or already been used."
-            );
-          }
-        };
+        await applyActionCode(auth, actionCode);
+
+        showSuccess(
+          "Email Verified Successfully!",
+          "Your Cardonior email address has been confirmed. Your account is now ready for login."
+        );
 
       } else if (mode === "resetPassword") {
-        resetEmail = await verifyPasswordResetCode(auth, actionCode);
+
+        await verifyPasswordResetCode(auth, actionCode);
 
         heading.textContent = "Reset Your Password";
         statusIcon.textContent = "🔐";
         description.textContent =
           "Choose a new password for your Cardonior account.";
-        message.textContent = "Enter and confirm your new password.";
+
+        message.textContent =
+          "Enter and confirm your new password.";
+
         passwordFields.hidden = false;
         actionButton.textContent = "Save New Password";
         actionButton.hidden = false;
 
         actionButton.onclick = async () => {
-          const password = document.getElementById("newPassword").value;
+          const password =
+            document.getElementById("newPassword").value;
+
           const confirmation =
             document.getElementById("confirmPassword").value;
 
@@ -250,7 +300,8 @@
           }
 
           if (password !== confirmation) {
-            message.textContent = "The passwords do not match.";
+            message.textContent =
+              "The passwords do not match.";
             return;
           }
 
@@ -258,68 +309,71 @@
           message.textContent = "Updating your password...";
 
           try {
-            await confirmPasswordReset(auth, actionCode, password);
+            await confirmPasswordReset(
+              auth,
+              actionCode,
+              password
+            );
+
             showSuccess(
               "Password Updated!",
               "Your Cardonior password has been changed successfully."
             );
+
           } catch (error) {
+            console.error("Password reset error:", error);
+
             showError(
               "Password Reset Failed",
-              "The link may have expired or the new password may not meet the requirements."
+              "The link may have expired or the password may not meet the requirements."
             );
           }
         };
 
-      } else if (mode === "recoverEmail") {
+      } else if (
+        mode === "recoverEmail" ||
+        mode === "verifyAndChangeEmail"
+      ) {
+
         await checkActionCode(auth, actionCode);
 
-        heading.textContent = "Recover Email Address";
+        heading.textContent =
+          mode === "recoverEmail"
+            ? "Recover Email Address"
+            : "Confirm Email Change";
+
         statusIcon.textContent = "📧";
+
         description.textContent =
-          "Confirm that you want to restore your previous account email address.";
-        message.textContent = "Review this action before continuing.";
-        actionButton.textContent = "Restore Email Address";
+          "Review and confirm this email account action.";
+
+        message.textContent = "Tap below to continue.";
+
+        actionButton.textContent =
+          mode === "recoverEmail"
+            ? "Restore Email Address"
+            : "Confirm Email Change";
+
         actionButton.hidden = false;
 
         actionButton.onclick = async () => {
           actionButton.disabled = true;
+
           try {
             await applyActionCode(auth, actionCode);
+
             showSuccess(
-              "Email Address Restored",
-              "Your previous account email address has been restored."
+              mode === "recoverEmail"
+                ? "Email Address Restored!"
+                : "Email Change Confirmed!",
+              "Your Cardonior account email action has been completed."
             );
+
           } catch (error) {
+            console.error("Email action error:", error);
+
             showError(
-              "Recovery Failed",
-              "This recovery link may have expired or already been used."
-            );
-          }
-        };
-
-      } else if (mode === "verifyAndChangeEmail") {
-        await checkActionCode(auth, actionCode);
-
-        heading.textContent = "Confirm Email Change";
-        statusIcon.textContent = "📧";
-        description.textContent =
-          "Confirm the requested change to your Cardonior account email address.";
-        message.textContent = "Tap below to confirm.";
-        actionButton.textContent = "Confirm Email Change";
-        actionButton.hidden = false;
-
-        actionButton.onclick = async () => {
-          actionButton.disabled = true;
-          try {
-            await applyActionCode(auth, actionCode);
-            showSuccess(
-              "Email Change Confirmed",
-              "Your account email change has been confirmed."
-            );
-          } catch (error) {
-            showError(
-              "Email Change Failed",
+              "Action Failed",
               "This link may have expired or already been used."
             );
           }
@@ -334,6 +388,7 @@
 
     } catch (error) {
       console.error("Firebase action error:", error);
+
       showError(
         "Invalid or Expired Link",
         "This link may have expired, already been used, or is not valid."
