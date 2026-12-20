@@ -167,7 +167,23 @@
       min-width: 0;
     }
 
-    .top-profile-name { overflow-wrap: anywhere; }
+    .top-profile-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .top-profile-name {
+      overflow-wrap: anywhere;
+    }
+
+    .rank-label {
+      color: #20d6d1;
+      font-size: 11px;
+      font-weight: 600;
+    }
 
     .top-avatar {
       width: 45px;
@@ -288,6 +304,59 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: bold;
+    }
+
+    /* QUICK SHORTCUTS */
+
+    .quick-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      padding: 22px 12px;
+      border: 1px solid #17466e;
+      border-radius: 18px;
+      background: linear-gradient(130deg,#102b49,#07172b);
+    }
+
+    .quick-shortcut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 0;
+      padding: 12px 4px;
+      color: #f4f8ff;
+      text-align: center;
+      text-decoration: none;
+      transition: color .2s, transform .2s;
+    }
+
+    .shortcut-icon {
+      width: 55px;
+      height: 55px;
+      color: #20d6d1;
+    }
+
+    .shortcut-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .quick-shortcut span {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .quick-shortcut:hover {
+      color: #20d6d1;
+      transform: translateY(-3px);
     }
 
     /* WALLET */
@@ -607,6 +676,10 @@
         font-size: 14px;
       }
 
+      .rank-label {
+        font-size: 10px;
+      }
+
       .dashboard-main { padding: 16px 13px 25px; }
 
       .welcome-banner {
@@ -629,6 +702,26 @@
       .panel {
         padding: 17px;
         margin-top: 16px;
+      }
+
+      .quick-shortcuts {
+        margin-top: 16px;
+        padding: 17px 6px;
+        gap: 4px;
+      }
+
+      .shortcut-icon {
+        width: 45px;
+        height: 45px;
+      }
+
+      .quick-shortcut {
+        gap: 10px;
+        padding: 10px 2px;
+      }
+
+      .quick-shortcut span {
+        font-size: 13px;
       }
 
       .wallet-icon {
@@ -675,6 +768,24 @@
       .globe-art { min-width: 85px; }
 
       .top-profile { gap: 6px; }
+
+      .top-profile-name {
+        max-width: 115px;
+      }
+
+      .quick-shortcuts {
+        gap: 2px;
+        padding: 15px 3px;
+      }
+
+      .shortcut-icon {
+        width: 39px;
+        height: 39px;
+      }
+
+      .quick-shortcut span {
+        font-size: 11px;
+      }
 
       .gift-card-art { gap: 5px; }
 
@@ -777,7 +888,10 @@
 
         <div class="top-avatar" id="topAvatar">C</div>
 
-        <span class="top-profile-name" id="topProfileName">Member</span>
+        <div class="top-profile-info">
+          <span class="top-profile-name" id="topProfileName">Member</span>
+          <span class="rank-label">Rank: Not assigned yet</span>
+        </div>
 
         <span class="top-arrow">⌄</span>
 
@@ -842,6 +956,54 @@
             <circle cx="272" cy="62" r="4" fill="#7ceaff"/>
             <circle cx="35" cy="178" r="3" fill="#20d6d1"/>
           </svg>
+        </div>
+
+      </section>
+
+      <!-- QUICK SHORTCUTS -->
+
+      <section class="quick-shortcuts" aria-label="Quick shortcuts">
+
+        <div class="quick-shortcut">
+          <div class="shortcut-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="15" rx="2"/>
+              <path d="M7 9h5M7 13h9"/>
+            </svg>
+          </div>
+          <span>Coupon</span>
+        </div>
+
+        <div class="quick-shortcut">
+          <div class="shortcut-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 4h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+              <path d="M7 8h8M7 12h5"/>
+              <path d="m14 19 6-6 2 2-6 6-3 1z"/>
+            </svg>
+          </div>
+          <span>Insider</span>
+        </div>
+
+        <div class="quick-shortcut">
+          <div class="shortcut-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/>
+              <path d="M3 12h18M7 8v8M17 8v8"/>
+            </svg>
+          </div>
+          <span>Scan</span>
+        </div>
+
+        <div class="quick-shortcut">
+          <div class="shortcut-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 21h8M12 17v4"/>
+              <path d="M6 4h12l2 5a8 8 0 0 1-16 0z"/>
+              <path d="M4 9H2v2a4 4 0 0 0 4 4M20 9h2v2a4 4 0 0 1-4 4"/>
+            </svg>
+          </div>
+          <span>Ranking</span>
         </div>
 
       </section>
@@ -966,8 +1128,6 @@
         <div class="gift-card-art"
              aria-label="Apple, Google Play and Steam gift card pictures">
 
-          <!-- GOOGLE PLAY -->
-
           <div class="gift-card google">
             <img
               src="https://media.shopmyexchange.com/is/image/aafes/3722706_0002%3A2000-full-web?fmt=jpg&hei=1134&wid=1134"
@@ -976,8 +1136,6 @@
               decoding="async">
           </div>
 
-          <!-- APPLE - CENTRE AND FRONT -->
-
           <div class="gift-card apple">
             <img
               src="https://m.media-amazon.com/images/I/51eDjXbjMpL._AC_US1400_.jpg"
@@ -985,8 +1143,6 @@
               loading="lazy"
               decoding="async">
           </div>
-
-          <!-- STEAM -->
 
           <div class="gift-card steam">
             <img
@@ -1160,7 +1316,7 @@
     authErrorMessage.textContent = message;
   }
 
-  // PROFILE PICTURE IN TOP RIGHT ONLY
+  // PROFILE PICTURE IN TOP RIGHT
 
   function setTopAvatar(element, picture, name) {
     if (picture) {
@@ -1188,19 +1344,20 @@
     try {
       await user.reload();
 
-      if (!user.emailVerified) {
+      if (!auth.currentUser.emailVerified) {
         await signOut(auth);
         window.location.replace("login.html");
         return;
       }
 
-      const displayName = user.displayName || "Cardonior User";
+      const currentUser = auth.currentUser;
+      const displayName = currentUser.displayName || "Cardonior User";
 
       const savedPicture = localStorage.getItem(
         "cardonior_profile_photo"
       );
 
-      const picture = savedPicture || user.photoURL || "";
+      const picture = savedPicture || currentUser.photoURL || "";
 
       document.getElementById("welcomeName").textContent =
         displayName + "!";
