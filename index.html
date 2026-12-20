@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
   <title>Home | Cardonior</title>
-  <meta name="description" content="Welcome to Cardonior, your global gift card marketplace.">
+  <meta name="description" content="Discover gift card services, popular brands and supported markets with Cardonior.">
 
   <style>
     * {
@@ -242,16 +242,15 @@
     }
 
     .balance-amount {
-      font-size: clamp(29px, 6vw, 39px);
+      font-size: clamp(25px, 6vw, 35px);
       font-weight: 800;
-      margin: 12px 0 21px;
+      margin: 12px 0 12px;
       letter-spacing: -.7px;
     }
 
     .balance-note {
       color: #91a3b8;
       font-size: 11px;
-      margin-top: -13px;
       margin-bottom: 19px;
     }
 
@@ -685,7 +684,7 @@
         <div class="welcome-heading">
           <small>Your marketplace</small>
           <h1>Welcome to Cardonior</h1>
-          <p>Discover your world of gift cards in one place.</p>
+          <p>Discover gift cards, explore popular brands and access our marketplace services.</p>
         </div>
 
         <!-- BALANCE -->
@@ -703,15 +702,15 @@
             >◉</button>
           </div>
 
-          <div class="balance-amount" id="balanceAmount">₦0.00</div>
+          <div class="balance-amount" id="balanceAmount">Not available</div>
 
           <div class="balance-note">
-            Display placeholder — not a processed account balance.
+            Your account balance will appear here when wallet services are available.
           </div>
 
           <div class="balance-links">
             <a href="transactions.html" class="balance-link">
-              <span>↔</span> Transaction
+              <span>↔</span> Transactions
             </a>
 
             <a href="wallet.html" class="balance-link">
@@ -765,7 +764,7 @@
 
         <div class="services-heading">
           <h2>Gift Card Services</h2>
-          <p>Explore the services available on Cardonior.</p>
+          <p>Access Cardonior's gift card marketplace services.</p>
         </div>
 
         <div class="service-grid">
@@ -773,28 +772,28 @@
           <a href="buy.html" class="service-card">
             <div class="service-icon">🛍️</div>
             <h3>Buy Gift Cards</h3>
-            <p>Explore available gift card options.</p>
+            <p>Browse gift card categories and available options.</p>
             <span class="service-arrow">→</span>
           </a>
 
           <a href="sell.html" class="service-card">
             <div class="service-icon">🎁</div>
             <h3>Sell Gift Cards</h3>
-            <p>Explore the gift card selling section.</p>
+            <p>Explore gift card categories and selling information.</p>
             <span class="service-arrow">→</span>
           </a>
 
           <a href="rates.html" class="service-card">
             <div class="service-icon">📊</div>
             <h3>Card Rates</h3>
-            <p>View the available rate information.</p>
+            <p>View gift card rate information and rate updates.</p>
             <span class="service-arrow">→</span>
           </a>
 
           <a href="countries.html" class="service-card">
             <div class="service-icon">🌍</div>
             <h3>Country Marketplace</h3>
-            <p>Explore supported countries.</p>
+            <p>Discover supported countries and regional options.</p>
             <span class="service-arrow">→</span>
           </a>
 
@@ -810,7 +809,7 @@
 
         <div class="gift-heading">
           <h2>Popular Gift Card Brands</h2>
-          <p>Discover some familiar brands from around the world.</p>
+          <p>Explore gift card brands across shopping, gaming and entertainment.</p>
         </div>
 
         <div class="gift-grid">
@@ -904,7 +903,7 @@
       </div>
     </section>
 
-    <!-- MORE SERVICES -->
+    <!-- MORE INFORMATION -->
 
     <section class="more-section">
       <div class="container">
@@ -913,8 +912,8 @@
           <h2>Explore <span>Cardonior</span></h2>
 
           <p>
-            Find out more about Cardonior and get assistance
-            whenever you need it.
+            Learn more about our marketplace, explore our services
+            and find assistance whenever you need it.
           </p>
 
           <div class="more-links">
@@ -939,11 +938,10 @@
       </div>
 
       <p class="footer-description">
-        A global gift card marketplace concept built around
-        a modern digital experience.
+        Your destination for discovering gift card brands,
+        marketplace services and supported markets.
       </p>
 
-      <!-- Upload the approved logo into the repository as twenty2-logo.png -->
       <img
         src="twenty2-logo.png"
         alt="TWENTY2 brand logo"
@@ -955,7 +953,6 @@
       <div class="footer-bottom">
         <p>© 2026 TWENTY2. All Rights Reserved.</p>
         <p>Cardonior is a TWENTY2 brand.</p>
-        <p style="margin-top:12px;">Under Development</p>
       </div>
 
     </div>
@@ -1011,26 +1008,37 @@
     const headerActions = document.getElementById("headerActions");
     const userNavigation = document.getElementById("userNavigation");
 
-    onAuthStateChanged(auth, (user) => {
-      if (user && user.emailVerified) {
-        const fullName = user.displayName?.trim();
+    onAuthStateChanged(
+      auth,
+      (user) => {
+        if (user && user.emailVerified) {
+          const fullName = user.displayName?.trim();
 
-        greetingName.textContent = fullName
-          ? `Hello, ${fullName}`
-          : "Hello there";
+          greetingName.textContent = fullName
+            ? `Hello, ${fullName}`
+            : "Hello there";
 
-        headerActions.style.display = "none";
-        userNavigation.href = "profile.html";
+          headerActions.style.display = "none";
+          userNavigation.href = "profile.html";
 
-      } else {
+        } else {
+          greetingName.textContent = "Hello there";
+
+          headerActions.style.display = "flex";
+          userNavigation.href = "login.html";
+        }
+
+        loadingScreen.classList.add("hidden");
+      },
+      (error) => {
+        console.error("Authentication check failed:", error);
+
         greetingName.textContent = "Hello there";
-
         headerActions.style.display = "flex";
         userNavigation.href = "login.html";
+        loadingScreen.classList.add("hidden");
       }
-
-      loadingScreen.classList.add("hidden");
-    });
+    );
 
     // MENU: HOME ONLY
 
@@ -1064,8 +1072,12 @@
     }
 
     function updateBalanceVisibility() {
-      balanceAmount.textContent = balanceVisible ? "₦0.00" : "••••••";
+      balanceAmount.textContent = balanceVisible
+        ? "Not available"
+        : "••••••";
+
       balanceToggle.textContent = balanceVisible ? "◉" : "◎";
+
       balanceToggle.setAttribute(
         "aria-label",
         balanceVisible ? "Hide wallet balance" : "Show wallet balance"
