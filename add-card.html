@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>Add Bank Card | Cardonior</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+
+body{background:#08111f;color:#fff}
+
+.loading-screen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#08111f;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:15px;
+}
+.loader{
+  width:38px;height:38px;
+  border:3px solid #263951;
+  border-top-color:#20d6d1;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen p{color:#cbd5e1;font-size:14px}
+
+.page-heading{padding:30px 0 20px}
+
+.add-card-container{
+  max-width:650px;
+  margin:15px auto 45px;
+}
+
+.card-panel{
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:19px;
+  padding:25px;
+}
+
+.card-illustration{
+  background:linear-gradient(130deg,#123d49,#126b70 60%,#10233b);
+  border:1px solid #28556a;
+  border-radius:17px;
+  padding:24px;
+  min-height:185px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.card-illustration:after{
+  content:"";
+  position:absolute;
+  width:190px;height:190px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+  right:-65px;bottom:-120px;
+  box-shadow:0 0 0 25px rgba(255,255,255,.025),
+             0 0 0 50px rgba(255,255,255,.02);
+}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+.card-chip{
+  width:43px;height:32px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:7px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.card-chip svg{
+  width:25px;height:25px;
+  fill:none;stroke:#fff;stroke-width:1.5;
+}
+.card-bottom{
+  position:relative;
+  z-index:1;
+  margin-top:53px;
+}
+.card-bottom strong{font-size:16px}
+.card-bottom p{
+  font-size:12px;
+  color:#c6e1df;
+  margin-top:7px;
+}
+
+.section-title{
+  font-size:19px;
+  margin-bottom:9px;
+}
+.section-description{
+  color:#94a3b8;
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.security-note{
+  background:#102b35;
+  border:1px solid #24515a;
+  border-radius:13px;
+  padding:16px;
+  display:flex;
+  gap:12px;
+  margin:20px 0;
+}
+.security-icon{
+  color:#20d6d1;
+  font-size:22px;
+  flex-shrink:0;
+}
+.security-note strong{
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
+}
+.security-note p{
+  color:#a9c5d1;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.provider-status{
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:13px;
+  padding:17px;
+  margin-top:18px;
+}
+.provider-status strong{
+  display:block;
+  font-size:14px;
+  margin-bottom:7px;
+}
+.provider-status p{
+  color:#94a3b8;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.back-link{
+  display:inline-block;
+  color:#20d6d1;
+  text-decoration:none;
+  font-size:14px;
+  margin-top:22px;
+}
+.back-link:hover{text-decoration:underline}
+
+.auth-message{
+  text-align:center;
+  padding:35px 20px;
+  color:#cbd5e1;
+  line-height:1.7;
+}
+.auth-message a{color:#20d6d1}
+
+@media(max-width:480px){
+  .card-panel{padding:18px}
+  .card-illustration{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader"></div>
+  <p>Loading Add Bank Card… Please wait.</p>
+</div>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="page-heading">
+    <p class="tag">PAYMENT METHODS</p>
+    <h1>Add Bank Card</h1>
+    <p class="muted">Manage your saved payment methods.</p>
+  </section>
+
+  <div class="add-card-container">
+    <section class="card-panel" id="cardContent" hidden>
+
+      <div class="card-illustration">
+        <div class="card-top">
+          <strong>Cardonior</strong>
+          <span class="card-chip">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="M2 9h20M8 4v16M16 4v16M8 12h8"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="card-bottom">
+          <strong>Secure Payment Card</strong>
+          <p>Connect a payment method to your account.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Add a payment card</h2>
+      <p class="section-description">
+        Cardonior will use a secure payment provider to handle
+        card registration. Your full card details should only
+        be entered on the provider's secure payment page.
+      </p>
+
+      <div class="security-note">
+        <span class="security-icon">✓</span>
+        <div>
+          <strong>Payment security</strong>
+          <p>
+            Card numbers and security codes should not be entered
+            into ordinary Cardonior website forms or stored in
+            website files.
+          </p>
+        </div>
+      </div>
+
+      <div class="provider-status">
+        <strong>Secure card connection</strong>
+        <p>
+          A payment-provider connection is required before you
+          can register a bank card. No card details are collected
+          on this page.
+        </p>
+      </div>
+
+      <a href="wallet.html" class="back-link">← Back to My Wallet</a>
+    </section>
+
+    <section class="card-panel auth-message" id="authMessage">
+      Checking your account…
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <h2>Cardonior.</h2>
+  <p>International Gift Card Platform</p>
+  <p>© 2026 Cardonior</p>
+  <p>Powered by TWENTY TWO LABS</p>
+</footer>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  reload
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+  authDomain: "cardonior-a7552.firebaseapp.com",
+  projectId: "cardonior-a7552",
+  storageBucket: "cardonior-a7552.firebasestorage.app",
+  messagingSenderId: "65699987413",
+  appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+  measurementId: "G-PQ1GR8XCC9"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+const loadingScreen=document.getElementById("loadingScreen");
+const cardContent=document.getElementById("cardContent");
+const authMessage=document.getElementById("authMessage");
+
+function finishLoading(){
+  loadingScreen.style.display="none";
+}
+
+onAuthStateChanged(auth,async(user)=>{
+  if(!user){
+    window.location.replace("login.html");
+    return;
+  }
+
+  try{
+    await reload(user);
+
+    if(!auth.currentUser.emailVerified){
+      authMessage.textContent=
+        "Please verify your email address before accessing this page.";
+      finishLoading();
+      return;
+    }
+
+    cardContent.hidden=false;
+    authMessage.hidden=true;
+    finishLoading();
+
+  }catch(error){
+    authMessage.textContent=
+      "We couldn't verify your account. Please refresh the page and try again.";
+    finishLoading();
+  }
+});
+
+const menuButton=document.getElementById("menuButton");
+const navigation=document.getElementById("navigation");
+
+menuButton.addEventListener("click",()=>{
+  const isOpen=navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(isOpen));
+});
+</script>
+
+</body>
+</html>
