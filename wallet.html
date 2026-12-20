@@ -70,7 +70,7 @@ body{background:#08111f;color:#fff}
 .balance-display{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:9px;
   margin-top:13px;
   position:relative;
   z-index:1;
@@ -81,20 +81,26 @@ body{background:#08111f;color:#fff}
   color:#fff;
   letter-spacing:-1px;
 }
+
+/* Dashboard-style password visibility icon */
 .balance-toggle{
-  width:38px;height:38px;
-  border:1px solid #416477;
+  width:28px;
+  height:28px;
+  padding:0;
+  border:0;
   border-radius:50%;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:rgba(255,255,255,.06);
+  background:transparent;
   color:#20d6d1;
   cursor:pointer;
 }
 .balance-toggle svg{
-  width:19px;height:19px;
-  fill:none;stroke:currentColor;
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
   stroke-width:1.8;
   stroke-linecap:round;
   stroke-linejoin:round;
@@ -126,78 +132,54 @@ body{background:#08111f;color:#fff}
   text-decoration:none;
 }
 
-.saved-card{
-  min-height:185px;
+/* Bank card feature notice */
+.card-notice{
   border-radius:19px;
-  padding:21px;
-  background:linear-gradient(125deg,#123d49,#126b70 60%,#123d49);
-  border:1px solid rgba(32,214,209,.45);
-  position:relative;
-  overflow:hidden;
+  padding:28px 20px;
+  background:#101d30;
+  border:1px solid #263951;
+  text-align:center;
 }
-.saved-card:before{
-  content:"";
-  position:absolute;
-  width:230px;height:230px;
-  border:1px solid rgba(255,255,255,.09);
-  border-radius:50%;
-  right:-75px;bottom:-145px;
-  box-shadow:0 0 0 25px rgba(255,255,255,.025),
-             0 0 0 50px rgba(255,255,255,.02);
-}
-.card-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:relative;
-  z-index:1;
-}
-.card-brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  font-weight:700;
-}
-.card-symbol{
-  width:42px;height:32px;
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:7px;
+.notice-icon{
+  width:58px;
+  height:58px;
+  border-radius:16px;
+  background:rgba(32,214,209,.12);
+  color:#20d6d1;
   display:flex;
   align-items:center;
   justify-content:center;
+  margin:0 auto 17px;
 }
-.card-symbol svg{
-  width:23px;height:23px;
-  fill:none;stroke:#fff;
+.notice-icon svg{
+  width:29px;
+  height:29px;
+  fill:none;
+  stroke:currentColor;
   stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
-.card-check{
-  width:25px;height:25px;
-  border-radius:50%;
-  background:#fff;
-  color:#087e78;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
+.card-notice h3{
+  font-size:19px;
+  margin:0 0 10px;
 }
-.card-bottom{
-  margin-top:48px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  position:relative;
-  z-index:1;
-}
-.card-bottom strong{font-size:17px}
-.card-bottom a{
-  color:#fff;
-  text-decoration:none;
+.card-notice p{
+  color:#94a3b8;
   font-size:13px;
-  white-space:nowrap;
+  line-height:1.7;
+  margin:0;
 }
-.card-bottom a:hover{text-decoration:underline}
+.feature-status{
+  display:inline-block;
+  margin-top:18px;
+  padding:8px 14px;
+  border-radius:20px;
+  color:#f4d28b;
+  background:#302719;
+  border:1px solid #765d2c;
+  font-size:12px;
+}
 
 .wallet-option{
   width:100%;
@@ -300,8 +282,7 @@ body{background:#08111f;color:#fff}
 @media(max-width:480px){
   .wallet-balance-card{padding:21px}
   .wallet-balance{font-size:33px}
-  .saved-card{min-height:175px;padding:18px}
-  .card-bottom{margin-top:42px}
+  .card-notice{padding:25px 17px}
   .wallet-option{padding:15px}
 }
 </style>
@@ -381,25 +362,19 @@ body{background:#08111f;color:#fff}
     <a href="payment-settings.html">Manage</a>
   </div>
 
-  <div class="saved-card">
-    <div class="card-top">
-      <div class="card-brand">
-        <span class="card-symbol">
-          <svg viewBox="0 0 24 24">
-            <rect x="2" y="4" width="20" height="16" rx="3"/>
-            <path d="M2 9h20"/>
-            <path d="M6 15h4"/>
-          </svg>
-        </span>
-        <span>Saved Bank Card</span>
-      </div>
-      <span class="card-check">✓</span>
+  <div class="card-notice">
+    <div class="notice-icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <path d="M2 9h20"/>
+        <path d="M12 13v5M9.5 15.5h5"/>
+      </svg>
     </div>
 
-    <div class="card-bottom">
-      <strong>Card saved</strong>
-      <a href="payment-settings.html">View Details →</a>
-    </div>
+    <h3>Not Available Yet</h3>
+    <p>This feature is currently in development.</p>
+
+    <span class="feature-status">Coming Soon</span>
   </div>
 
   <a href="add-card.html" class="wallet-option">
