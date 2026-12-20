@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>Account Settings | Cardonior</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#08111f;
+  color:#eef4ff;
+  min-height:100vh;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#0c192b;
+  border-bottom:1px solid #1d3048;
+}
+
+.brand{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+  color:#fff;
+}
+
+.brand span{color:#20c7d9}
+
+.home-link{
+  color:#b9c9df;
+  font-size:14px;
+}
+
+.container{
+  width:92%;
+  max-width:850px;
+  margin:35px auto;
+}
+
+.heading{margin-bottom:25px}
+
+.heading h1{
+  font-size:29px;
+  margin-bottom:9px;
+}
+
+.heading p{
+  color:#91a5bf;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.settings-card{
+  background:#101f33;
+  border:1px solid #243953;
+  border-radius:15px;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.settings-card h2{
+  font-size:18px;
+  margin-bottom:8px;
+}
+
+.description{
+  color:#8fa4bf;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+
+.profile-photo{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.avatar{
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  background:#1b3551;
+  border:2px solid #20c7d9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-size:30px;
+  color:#20c7d9;
+  font-weight:bold;
+  flex-shrink:0;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.upload-label{
+  display:inline-block;
+  padding:11px 15px;
+  background:#183c55;
+  color:#57dce6;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+#photoInput{display:none}
+
+.field{margin-bottom:19px}
+
+.field label{
+  display:block;
+  font-size:13px;
+  color:#c4d2e5;
+  margin-bottom:9px;
+}
+
+.field input,.field select{
+  width:100%;
+  height:48px;
+  padding:0 14px;
+  border-radius:8px;
+  border:1px solid #304762;
+  outline:none;
+  background:#0a1728;
+  color:#fff;
+  font-size:14px;
+}
+
+.field input:focus,.field select:focus{
+  border-color:#20c7d9;
+}
+
+.field input:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+
+.primary-btn{
+  border:0;
+  border-radius:8px;
+  background:#17b9cc;
+  color:#061421;
+  padding:13px 20px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.secondary-btn{
+  border:1px solid #20c7d9;
+  border-radius:8px;
+  background:transparent;
+  color:#55dbe5;
+  padding:12px 17px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.message{
+  margin-top:14px;
+  font-size:13px;
+  line-height:1.5;
+  color:#58dcae;
+}
+
+.security-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.security-row p{
+  color:#9db0c8;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.logout-card{
+  border:1px solid #63313b;
+  background:#201925;
+}
+
+.logout-card h2{color:#ff929b}
+
+.logout-card p{
+  color:#b9a6ad;
+  font-size:13px;
+  line-height:1.6;
+  margin:10px 0 20px;
+}
+
+.logout-btn{
+  width:100%;
+  border:1px solid #d95767;
+  background:#46212c;
+  color:#ffb4bb;
+  border-radius:8px;
+  padding:14px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  color:#71859e;
+  font-size:12px;
+  border-top:1px solid #1d3048;
+  margin-top:45px;
+}
+
+footer span{color:#20c7d9}
+
+@media(max-width:600px){
+  header{padding:0 5%}
+  .container{margin:25px auto}
+  .settings-card{padding:19px}
+  .heading h1{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="brand">CARDON<span>IOR</span></a>
+  <a href="index.html" class="home-link">Home</a>
+</header>
+
+<main class="container">
+
+  <div class="heading">
+    <h1>Account Settings</h1>
+    <p>Manage your personal information and account preferences.</p>
+  </div>
+
+  <section class="settings-card">
+    <h2>Profile Picture</h2>
+    <p class="description">Choose a picture to represent your account.</p>
+
+    <div class="profile-photo">
+      <div class="avatar" id="avatar">C</div>
+      <div>
+        <label class="upload-label" for="photoInput">Choose Photo</label>
+        <input type="file" id="photoInput" accept="image/*">
+        <p style="font-size:11px;color:#8297b1;margin-top:9px">
+          Image preview is saved on this browser.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="settings-card">
+    <h2>Personal Information</h2>
+    <p class="description">Update the name and country associated with your account.</p>
+
+    <form id="settingsForm">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" required maxlength="80">
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" disabled>
+      </div>
+
+      <div class="field">
+        <label for="country">Country</label>
+        <select id="country">
+          <option value="">Select your country</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Canada</option>
+          <option>Australia</option>
+          <option>Germany</option>
+          <option>France</option>
+          <option>Singapore</option>
+          <option>Japan</option>
+          <option>Italy</option>
+          <option>Spain</option>
+          <option>Taiwan</option>
+          <option>Brazil</option>
+          <option>Mexico</option>
+          <option>Philippines</option>
+        </select>
+      </div>
+
+      <button type="submit" class="primary-btn" id="saveBtn">
+        Save Changes
+      </button>
+
+      <p class="message" id="saveMessage" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="settings-card">
+    <h2>Password & Security</h2>
+    <p class="description">
+      Request a password reset link using your registered email address.
+    </p>
+
+    <div class="security-row">
+      <p>Change your account password through a secure email link.</p>
+      <button class="secondary-btn" id="resetPasswordBtn" type="button">
+        Reset Password
+      </button>
+    </div>
+
+    <p class="message" id="securityMessage" aria-live="polite"></p>
+  </section>
+
+  <section class="settings-card logout-card">
+    <h2>Logout</h2>
+    <p>
+      Sign out of your Cardonior account on this device.
+      You will need to sign in again to access your account.
+    </p>
+
+    <button class="logout-btn" id="logoutBtn" type="button">
+      Log Out of Account
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  Cardonior · Powered by <span>TWENTY TWO LABS</span>
+</footer>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  updateProfile,
+  sendPasswordResetEmail,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAJrJT7Wu98X5XHdsKFEQmKDKhf0Rja6A",
+  authDomain: "cardonior-a7552.firebaseapp.com",
+  projectId: "cardonior-a7552",
+  storageBucket: "cardonior-a7552.firebasestorage.app",
+  messagingSenderId: "65699987413",
+  appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+  measurementId: "G-PQ1GR8XCC9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const fullName = document.getElementById("fullName");
+const email = document.getElementById("email");
+const country = document.getElementById("country");
+const avatar = document.getElementById("avatar");
+const photoInput = document.getElementById("photoInput");
+const saveMessage = document.getElementById("saveMessage");
+const securityMessage = document.getElementById("securityMessage");
+
+let currentUser = null;
+
+function showAvatar(photo) {
+  if (photo) {
+    avatar.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = photo;
+    img.alt = "Profile picture";
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent =
+      (fullName.value.trim().charAt(0) || "C").toUpperCase();
+  }
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  try {
+    await user.reload();
+    currentUser = auth.currentUser;
+
+    if (!currentUser || !currentUser.emailVerified) {
+      await signOut(auth);
+      window.location.replace("login.html");
+      return;
+    }
+
+    fullName.value = currentUser.displayName || "";
+    email.value = currentUser.email || "";
+
+    country.value = localStorage.getItem("cardonior_country") || "";
+
+    const savedPhoto =
+      localStorage.getItem("cardonior_profile_photo");
+
+    showAvatar(savedPhoto);
+
+    if (!savedPhoto) showAvatar(null);
+
+  } catch (error) {
+    console.error(error);
+    window.location.replace("login.html");
+  }
+});
+
+// Save account information
+document.getElementById("settingsForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  const name = fullName.value.trim();
+  const selectedCountry = country.value;
+
+  if (!name) {
+    saveMessage.textContent = "Please enter your name.";
+    return;
+  }
+
+  const saveBtn = document.getElementById("saveBtn");
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Saving...";
+  saveMessage.textContent = "";
+
+  try {
+    await updateProfile(currentUser, {
+      displayName: name
+    });
+
+    localStorage.setItem("cardonior_country", selectedCountry);
+
+    saveMessage.textContent = "Your account information has been updated.";
+    showAvatar(localStorage.getItem("cardonior_profile_photo"));
+
+  } catch (error) {
+    console.error(error);
+    saveMessage.textContent = "Unable to save your changes. Please try again.";
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Save Changes";
+  }
+});
+
+// Select and save profile picture locally
+photoInput.addEventListener("change", () => {
+  const file = photoInput.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please choose an image smaller than 5 MB.");
+    photoInput.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const photo = reader.result;
+
+    try {
+      localStorage.setItem("cardonior_profile_photo", photo);
+      showAvatar(photo);
+    } catch (error) {
+      alert("This image could not be saved in your browser. Please choose a smaller image.");
+    }
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// Send password reset email
+document.getElementById("resetPasswordBtn").addEventListener("click", async () => {
+  if (!currentUser || !currentUser.email) return;
+
+  securityMessage.textContent = "Sending password reset email...";
+
+  try {
+    await sendPasswordResetEmail(auth, currentUser.email);
+    securityMessage.textContent =
+      "If the email address is registered, a password reset link will be sent. Check your inbox.";
+  } catch (error) {
+    console.error(error);
+    securityMessage.textContent =
+      "Unable to send the reset email. Please try again later.";
+  }
+});
+
+// Logout
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const button = document.getElementById("logoutBtn");
+
+  button.disabled = true;
+  button.textContent = "Logging out...";
+
+  try {
+    await signOut(auth);
+    window.location.replace("login.html");
+  } catch (error) {
+    console.error(error);
+    button.disabled = false;
+    button.textContent = "Log Out of Account";
+    alert("Unable to log out. Please try again.");
+  }
+});
+</script>
+
+</body>
+</html>
