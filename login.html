@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,6 +22,31 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+    }
+
+    .back-arrow {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 1000;
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #172b43;
+      border: 1px solid #345477;
+      color: #20d6b1;
+      text-decoration: none;
+      font-size: 25px;
+      line-height: 1;
+      transition: background .2s, transform .2s;
+    }
+
+    .back-arrow:hover {
+      background: #243d5a;
+      transform: translateX(-2px);
     }
 
     .creator-brand {
@@ -52,7 +78,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 35px 18px;
+      padding: 75px 18px 35px;
     }
 
     .login-card {
@@ -170,20 +196,6 @@
       margin-top: 12px;
     }
 
-    .notice {
-      background: #172b43;
-      padding: 15px;
-      border-radius: 10px;
-      margin-top: 20px;
-      border: 1px solid #263951;
-    }
-
-    .notice p {
-      color: #b9c6d8;
-      font-size: 13px;
-      margin-top: 5px;
-    }
-
     .login-links {
       text-align: center;
       margin-top: 22px;
@@ -227,6 +239,9 @@
 </head>
 
 <body>
+
+<a href="index.html" class="back-arrow" id="backArrow"
+   aria-label="Go back" title="Go back">‹</a>
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
@@ -303,18 +318,8 @@
 
     <p id="message" class="muted" role="status" aria-live="polite"></p>
 
-    <div class="notice">
-      <strong>Email verification</strong>
-
-      <p>
-        You must verify your email address before accessing
-        your Cardonior dashboard. Check your inbox and spam folder.
-      </p>
-    </div>
-
     <div class="login-links">
       <p>New to Cardonior? <a href="signup.html">Create Account</a></p>
-      <p><a href="index.html">← Back to Welcome Page</a></p>
     </div>
 
   </section>
@@ -332,6 +337,19 @@
 </footer>
 
 <script>
+  const backArrow = document.getElementById("backArrow");
+
+  backArrow.addEventListener("click", function(event) {
+    if (
+      document.referrer &&
+      new URL(document.referrer).origin === window.location.origin &&
+      window.history.length > 1
+    ) {
+      event.preventDefault();
+      window.history.back();
+    }
+  });
+
   document.querySelectorAll(".toggle-password").forEach(button => {
     button.addEventListener("click", () => {
       const input = document.getElementById(button.dataset.target);
