@@ -158,6 +158,39 @@
       background: #20d6d1;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .notification-button {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid #173957;
+      border-radius: 12px;
+      background: #0a1c31;
+      color: #20d6d1;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .notification-button:hover {
+      border-color: #20d6d1;
+      background: #102b45;
+    }
+
+    .notification-button svg {
+      width: 22px;
+      height: 22px;
+    }
+
     .top-profile {
       display: flex;
       align-items: center;
@@ -205,11 +238,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .top-arrow {
-      color: #91b6df;
-      font-size: 20px;
     }
 
     .dashboard-main {
@@ -535,7 +563,7 @@
       margin-top: 22px;
     }
 
-    /* REAL GIFT CARD PICTURES */
+    /* GIFT CARD PICTURES */
 
     .gift-card-art {
       display: flex;
@@ -667,6 +695,15 @@
       .menu-button {
         width: 41px;
         height: 41px;
+      }
+
+      .topbar-actions {
+        gap: 10px;
+      }
+
+      .notification-button {
+        width: 37px;
+        height: 37px;
       }
 
       .top-profile {
@@ -883,18 +920,40 @@
         <span></span>
       </button>
 
-      <a href="profile.html" class="top-profile">
+      <!-- NOTIFICATIONS AND PROFILE -->
 
-        <div class="top-avatar" id="topAvatar">C</div>
+      <div class="topbar-actions">
 
-        <div class="top-profile-info">
-          <span class="top-profile-name" id="topProfileName">Member</span>
-          <span class="rank-label">Rank: Not assigned yet</span>
-        </div>
+        <a href="notification.html"
+           class="notification-button"
+           aria-label="Notifications"
+           title="Notifications">
 
-        <span class="top-arrow">⌄</span>
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.8"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+          </svg>
 
-      </a>
+        </a>
+
+        <a href="profile.html" class="top-profile">
+
+          <div class="top-avatar" id="topAvatar">C</div>
+
+          <div class="top-profile-info">
+            <span class="top-profile-name" id="topProfileName">Member</span>
+            <span class="rank-label">Rank: Not assigned yet</span>
+          </div>
+
+        </a>
+
+      </div>
 
     </header>
 
@@ -1115,8 +1174,6 @@
           </div>
 
         </div>
-
-        <!-- REAL GIFT CARD PRODUCT PICTURES -->
 
         <div class="gift-card-art"
              aria-label="Apple, Google Play and Steam gift card pictures">
