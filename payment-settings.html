@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>Payment Settings | Cardonior</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{background:#08111f;color:#fff}
+
+.loading-screen{
+  position:fixed;inset:0;z-index:9999;
+  background:#08111f;display:flex;
+  align-items:center;justify-content:center;
+  flex-direction:column;gap:15px;
+}
+.loader{
+  width:38px;height:38px;
+  border:3px solid #263951;
+  border-top-color:#20d6d1;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen p{color:#cbd5e1;font-size:14px}
+
+.page-heading{padding:30px 0 20px}
+.settings-container{max-width:650px;margin:10px auto 45px}
+
+.settings-card{
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:17px;
+  padding:21px;
+  margin-bottom:16px;
+}
+.settings-card h2{font-size:18px;margin-bottom:8px}
+.settings-description{
+  color:#94a3b8;font-size:13px;line-height:1.7;
+}
+
+.settings-option{
+  display:flex;align-items:center;gap:14px;
+  padding:17px 0;
+  border-bottom:1px solid #263951;
+  text-decoration:none;color:#fff;
+}
+.settings-option:last-child{border-bottom:0;padding-bottom:0}
+.option-icon{
+  width:43px;height:43px;
+  flex-shrink:0;border-radius:13px;
+  background:rgba(32,214,209,.12);
+  color:#20d6d1;
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;
+}
+.option-text{flex:1}
+.option-text strong{display:block;font-size:14px}
+.option-text small{
+  display:block;color:#94a3b8;
+  font-size:12px;margin-top:5px;line-height:1.5;
+}
+.option-arrow{color:#20d6d1;font-size:22px}
+
+.security-note{
+  background:#102b35;
+  border:1px solid #24515a;
+  border-radius:13px;padding:16px;
+  margin-top:20px;
+}
+.security-note strong{
+  display:block;color:#20d6d1;
+  font-size:13px;margin-bottom:7px;
+}
+.security-note p{
+  color:#a9c5d1;font-size:12px;line-height:1.7;
+}
+.back-link{
+  display:inline-block;color:#20d6d1;
+  text-decoration:none;font-size:14px;margin-top:20px;
+}
+.auth-message{
+  text-align:center;padding:30px;
+  background:#101d30;border-radius:15px;
+  color:#cbd5e1;line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader"></div>
+  <p>Loading Payment Settings… Please wait.</p>
+</div>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+  <button class="menu" id="menuButton"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav id="navigation" class="navigation">
+    <a href="index.html">Home</a>
+    <a href="buy.html">Buy Gift Cards</a>
+    <a href="sell.html">Sell Gift Cards</a>
+    <a href="rates.html">Rates</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="profile.html">Profile</a>
+    <a href="help.html">Help</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="page-heading">
+    <p class="tag">MY ACCOUNT</p>
+    <h1>Payment Settings</h1>
+    <p class="muted">Manage your payment preferences.</p>
+  </section>
+
+  <div class="settings-container" id="settingsContent" hidden>
+
+    <section class="settings-card">
+      <h2>Payment Methods</h2>
+      <p class="settings-description">
+        Manage the payment methods associated with your Cardonior account.
+      </p>
+
+      <a href="add-card.html" class="settings-option">
+        <span class="option-icon">＋</span>
+        <span class="option-text">
+          <strong>Add Bank Card</strong>
+          <small>Register another payment method when secure card registration is available.</small>
+        </span>
+        <span class="option-arrow">›</span>
+      </a>
+
+      <a href="wallet.html" class="settings-option">
+        <span class="option-icon">▣</span>
+        <span class="option-text">
+          <strong>Saved Cards</strong>
+          <small>Return to your Wallet to view the saved-card section.</small>
+        </span>
+        <span class="option-arrow">›</span>
+      </a>
+    </section>
+
+    <section class="settings-card">
+      <h2>Payment Preferences</h2>
+      <p class="settings-description">
+        Your payment preferences and supported payment options will be managed here.
+      </p>
+
+      <div class="settings-option">
+        <span class="option-icon">₦</span>
+        <span class="option-text">
+          <strong>Wallet Currency</strong>
+          <small>Nigerian Naira (NGN)</small>
+        </span>
+      </div>
+
+      <div class="settings-option">
+        <span class="option-icon">🔒</span>
+        <span class="option-text">
+          <strong>Payment Security</strong>
+          <small>Secure payment-provider integration is required for card processing.</small>
+        </span>
+      </div>
+    </section>
+
+    <div class="security-note">
+      <strong>Keep your payment details secure</strong>
+      <p>
+        Cardonior does not collect full card numbers or security codes
+        through this page. A secure payment provider must handle
+        sensitive card information.
+      </p>
+    </div>
+
+    <a href="wallet.html" class="back-link">← Back to My Wallet</a>
+  </div>
+
+  <div class="auth-message" id="authMessage">
+    Verifying your account…
+  </div>
+</main>
+
+<footer class="footer">
+  <h2>Cardonior.</h2>
+  <p>International Gift Card Platform</p>
+  <p>© 2026 Cardonior</p>
+  <p>Powered by TWENTY TWO LABS</p>
+</footer>
+
+<script type="module">
+import {initializeApp}
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,onAuthStateChanged,reload
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+  authDomain:"cardonior-a7552.firebaseapp.com",
+  projectId:"cardonior-a7552",
+  storageBucket:"cardonior-a7552.firebasestorage.app",
+  messagingSenderId:"65699987413",
+  appId:"1:65699987413:web:f5682ca243be8bf57c075c",
+  measurementId:"G-PQ1GR8XCC9"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+const loadingScreen=document.getElementById("loadingScreen");
+const settingsContent=document.getElementById("settingsContent");
+const authMessage=document.getElementById("authMessage");
+
+function finishLoading(){
+  loadingScreen.style.display="none";
+}
+
+onAuthStateChanged(auth,async(user)=>{
+  if(!user){
+    window.location.replace("login.html");
+    return;
+  }
+
+  try{
+    await reload(user);
+
+    if(!auth.currentUser.emailVerified){
+      authMessage.textContent=
+        "Please verify your email address before accessing this page.";
+      finishLoading();
+      return;
+    }
+
+    settingsContent.hidden=false;
+    authMessage.hidden=true;
+    finishLoading();
+
+  }catch(error){
+    authMessage.textContent=
+      "We couldn't verify your account. Please refresh the page and try again.";
+    finishLoading();
+  }
+});
+
+const menuButton=document.getElementById("menuButton");
+const navigation=document.getElementById("navigation");
+
+menuButton.addEventListener("click",()=>{
+  const isOpen=navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(isOpen));
+});
+</script>
+
+</body>
+</html>
