@@ -5,463 +5,279 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
-  <title>Login | Cardonior</title>
+  <title>Forgot Password | Cardonior</title>
   <link rel="stylesheet" href="style.css">
 
   <style>
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 85% 15%, #164879, transparent 35%),
-        linear-gradient(145deg, #08111f, #102744);
-    }
-    .login-screen {
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 35px 18px;
-    }
-    .login-card {
-      width: 100%;
-      max-width: 470px;
-      background: #111e30;
-      border: 1px solid #345477;
-      border-radius: 20px;
-      padding: 35px 27px;
-      box-shadow: 0 20px 55px rgba(0,0,0,.3);
-    }
-    .brand-icon {
-      width: 65px;
-      height: 65px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      border-radius: 17px;
-      background: #20d6b1;
-      color: #08111f;
-      font-size: 32px;
-      font-weight: bold;
-    }
-    .login-card h1 {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-    .muted {
-      color: #b9c6d8;
-      font-size: 14px;
-      text-align: center;
-      line-height: 1.6;
-    }
-    .login-card label {
-      display: block;
-      margin-top: 20px;
-      font-weight: bold;
-    }
-    .login-card input {
-      width: 100%;
-      padding: 14px;
-      margin-top: 8px;
-      background: #08111f;
-      color: white;
-      border: 1px solid #344861;
-      border-radius: 9px;
-      font-size: 16px;
+    * {
       box-sizing: border-box;
     }
-    .password-wrapper {
-      position: relative;
-      width: 100%;
-    }
-    .password-wrapper input {
-      padding-right: 52px;
-    }
-    .toggle-password {
-      position: absolute;
-      right: 5px;
-      top: 8px;
-      width: 43px !important;
-      height: 45px;
-      margin: 0 !important;
-      padding: 0 !important;
+
+    body {
+      margin: 0;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: transparent !important;
-      color: #b9c6d8 !important;
-      border: none !important;
-      cursor: pointer;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at top right, #123d50 0%, transparent 38%),
+        linear-gradient(135deg, #050b16, #081827, #07111f);
     }
-    .toggle-password svg {
-      width: 22px;
-      height: 22px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .login-card button {
+
+    .container {
       width: 100%;
-      padding: 15px;
-      margin-top: 24px;
-      background: #20d6b1;
-      color: #08111f;
-      border: 0;
-      border-radius: 9px;
-      font-weight: bold;
-      font-size: 16px;
-      cursor: pointer;
+      max-width: 440px;
     }
-    .login-card button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-    .login-card button.secondary {
-      background: #243d5a;
-      color: white;
-      border: 1px solid #456486;
-      margin-top: 12px;
-    }
-    .notice {
-      background: #172b43;
-      padding: 15px;
-      border-radius: 10px;
-      margin-top: 20px;
-      border: 1px solid #263951;
-    }
-    .notice p {
-      color: #b9c6d8;
-      font-size: 13px;
-      margin-top: 5px;
-    }
-    .login-links {
+
+    .brand {
       text-align: center;
-      margin-top: 22px;
-      line-height: 2.2;
+      margin-bottom: 30px;
     }
-    .login-links a,
-    .forgot-link {
-      color: #55a5ff;
-      text-decoration: none;
+
+    .brand h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: 1px;
+      color: #36e0c1;
     }
-    .forgot-row {
-      text-align: right;
-      margin-top: 10px;
+
+    .brand p {
+      color: #9aabba;
+      font-size: 13px;
+      letter-spacing: 2px;
+      margin-top: 9px;
+    }
+
+    .card {
+      background: rgba(15, 30, 47, 0.96);
+      border: 1px solid rgba(54, 224, 193, 0.18);
+      border-radius: 20px;
+      padding: 35px 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 17px;
+      background: rgba(54, 224, 193, 0.12);
+      color: #36e0c1;
+      font-size: 27px;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    .description {
+      text-align: center;
+      color: #a9b8c7;
+      line-height: 1.7;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      color: #dce8f2;
       font-size: 14px;
     }
-    #message { margin-top: 15px; }
-    footer {
-      background: transparent;
-      margin-top: 0;
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #30465a;
+      background: #091522;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    input:focus {
+      border-color: #36e0c1;
+      box-shadow: 0 0 0 3px rgba(54,224,193,0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #36e0c1, #16bfa8);
+      color: #06131c;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 9px;
+      background: rgba(54,224,193,0.1);
+      color: #70ead4;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #36e0c1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #718398;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 30px 21px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <main class="container">
 
-<header class="header">
-  <a href="index.html" class="logo">Cardonior<span>.</span></a>
-</header>
+    <div class="brand">
+      <h1>Cardonior</h1>
+      <p>YOUR DIGITAL VALUE. SIMPLIFIED.</p>
+    </div>
 
-<main class="login-screen">
-  <section class="login-card">
+    <section class="card">
+      <div class="icon">↗</div>
 
-    <div class="brand-icon">C</div>
+      <h2>Forgot Your Password?</h2>
 
-    <p class="tag" style="text-align:center;">WELCOME BACK</p>
+      <p class="description">
+        Don't worry. Enter the email address associated
+        with your Cardonior account and we'll send you
+        a password reset link.
+      </p>
 
-    <h1>Login to Cardonior</h1>
+      <form id="forgotForm">
+        <label for="email">Email Address</label>
 
-    <p class="muted">
-      Enter the email address and password you registered with.
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email address"
+          autocomplete="email"
+          required
+        >
+
+        <button type="submit" id="submitButton">
+          Request Password Reset Link
+        </button>
+      </form>
+
+      <div id="message" role="status"></div>
+
+      <a class="back" href="login.html">
+        ← Back to Login
+      </a>
+    </section>
+
+    <p class="footer">
+      © 2026 Cardonior. All rights reserved.
     </p>
 
-    <form id="loginForm">
+  </main>
 
-      <label for="email">Email Address</label>
-      <input
-        type="email"
-        id="email"
-        placeholder="Enter your registered email"
-        autocomplete="email"
-        required>
+  <script type="module">
+    import {
+      getAuth,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-      <label for="password">Password</label>
-      <div class="password-wrapper">
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter your password"
-          autocomplete="current-password"
-          required>
+    import {
+      initializeApp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-        <button
-          type="button"
-          class="toggle-password"
-          aria-label="Show password"
-          aria-pressed="false"
-          data-target="password">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-        </button>
-      </div>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+      authDomain: "cardonior-a7552.firebaseapp.com",
+      projectId: "cardonior-a7552",
+      storageBucket: "cardonior-a7552.firebasestorage.app",
+      messagingSenderId: "65699987413",
+      appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+      measurementId: "G-PQ1GR8XCC9"
+    };
 
-      <div class="forgot-row">
-        <a href="#" id="forgotPassword" class="forgot-link">
-          Forgot Password?
-        </a>
-      </div>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-      <button type="submit" id="loginButton">
-        Login
-      </button>
+    const form = document.getElementById("forgotForm");
+    const emailInput = document.getElementById("email");
+    const button = document.getElementById("submitButton");
+    const message = document.getElementById("message");
 
-    </form>
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-    <button type="button" id="resendButton" class="secondary" hidden>
-      Resend Verification Email
-    </button>
+      const email = emailInput.value.trim();
 
-    <p id="message" class="muted" role="status" aria-live="polite"></p>
+      button.disabled = true;
+      button.textContent = "Sending...";
+      message.style.display = "none";
 
-    <div class="notice">
-      <strong>Email verification</strong>
-      <p>
-        You must verify your email address before accessing
-        your Cardonior dashboard. Check your inbox and spam folder.
-      </p>
-    </div>
+      try {
+        const actionCodeSettings = {
+          url: "https://sundayperfect2010-spec.github.io/cardonior/reset-password.html",
+          handleCodeInApp: true
+        };
 
-    <div class="login-links">
-      <p>New to Cardonior? <a href="signup.html">Create Account</a></p>
-      <p><a href="index.html">← Back to Welcome Page</a></p>
-    </div>
+        await sendPasswordResetEmail(
+          auth,
+          email,
+          actionCodeSettings
+        );
 
-  </section>
-</main>
+        message.textContent =
+          "If an account exists for that email, a password reset link will be sent. Please check your inbox and spam folder.";
 
-<footer>
-  <h2>Cardonior.</h2>
-  <p>Your Global Gift Card Marketplace</p>
-  <small>© 2026 Cardonior.</small>
-</footer>
+        message.style.display = "block";
+        form.reset();
 
-<script>
-  document.querySelectorAll(".toggle-password").forEach(button => {
-    button.addEventListener("click", () => {
-      const input = document.getElementById(button.dataset.target);
-      const showing = input.type === "password";
+      } catch (error) {
+        console.error("Password reset error:", error);
 
-      input.type = showing ? "text" : "password";
-      button.setAttribute("aria-label", showing ? "Hide password" : "Show password");
-      button.setAttribute("aria-pressed", String(showing));
+        message.textContent =
+          "We couldn't submit your request. Please check your connection and try again.";
 
-      button.innerHTML = showing
-        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.5 10.5 0 0112 5c6.5 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 005.8-1.8"/></svg>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+        message.style.display = "block";
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Request Password Reset Link";
+      }
     });
-  });
-</script>
-
-<script type="module">
-  import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-  import {
-    getAuth,
-    signInWithEmailAndPassword,
-    sendEmailVerification,
-    sendPasswordResetEmail,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
-    authDomain: "cardonior-a7552.firebaseapp.com",
-    projectId: "cardonior-a7552",
-    storageBucket: "cardonior-a7552.firebasestorage.app",
-    messagingSenderId: "65699987413",
-    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
-    measurementId: "G-PQ1GR8XCC9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-
-  const loginForm = document.getElementById("loginForm");
-  const message = document.getElementById("message");
-  const loginButton = document.getElementById("loginButton");
-  const resendButton = document.getElementById("resendButton");
-  const forgotPassword = document.getElementById("forgotPassword");
-
-  forgotPassword.addEventListener("click", async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-
-    if (!email) {
-      message.textContent =
-        "Enter your registered email address first.";
-      document.getElementById("email").focus();
-      return;
-    }
-
-    forgotPassword.style.pointerEvents = "none";
-    message.textContent = "Sending password reset email...";
-
-    try {
-      const actionCodeSettings = {
-        url: "https://sundayperfect2010-spec.github.io/cardonior/reset-password.html",
-        handleCodeInApp: true
-      };
-
-      await sendPasswordResetEmail(
-        auth,
-        email,
-        actionCodeSettings
-      );
-
-      message.textContent =
-        "If an account matches that email, a password reset link will be sent. Check your inbox and spam folder.";
-
-    } catch (error) {
-      console.error("Password reset error:", error);
-
-      const messages = {
-        "auth/invalid-email":
-          "Please enter a valid email address.",
-        "auth/user-not-found":
-          "We couldn't find an account with that email address.",
-        "auth/too-many-requests":
-          "Too many requests. Please wait and try again.",
-        "auth/network-request-failed":
-          "Network error. Check your internet connection.",
-        "auth/unauthorized-continue-uri":
-          "The reset page address is not authorized in Firebase.",
-        "auth/invalid-continue-uri":
-          "The reset page address is invalid."
-      };
-
-      message.textContent =
-        messages[error.code] ||
-        "Unable to send the reset email. Please try again.";
-    } finally {
-      forgotPassword.style.pointerEvents = "auto";
-    }
-  });
-
-  loginForm.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    if (!loginForm.checkValidity()) {
-      loginForm.reportValidity();
-      return;
-    }
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    loginButton.disabled = true;
-    resendButton.hidden = true;
-    loginButton.textContent = "Checking...";
-    message.textContent = "Checking your account...";
-
-    try {
-      const userCredential =
-        await signInWithEmailAndPassword(auth, email, password);
-
-      await userCredential.user.reload();
-
-      if (!userCredential.user.emailVerified) {
-        resendButton.hidden = false;
-
-        message.textContent =
-          "Your email is not verified yet. Check your inbox or tap Resend Verification Email.";
-
-        await signOut(auth);
-        return;
-      }
-
-      message.textContent =
-        "Email verified. Opening your dashboard...";
-
-      window.location.href = "dashboard.html";
-
-    } catch (error) {
-      console.error("Firebase login error:", error);
-
-      const messages = {
-        "auth/invalid-email":
-          "Please enter a valid email address.",
-        "auth/invalid-credential":
-          "Incorrect email address or password.",
-        "auth/user-not-found":
-          "Incorrect email address or password.",
-        "auth/wrong-password":
-          "Incorrect email address or password.",
-        "auth/too-many-requests":
-          "Too many attempts. Please wait and try again.",
-        "auth/network-request-failed":
-          "Network error. Check your internet connection.",
-        "auth/operation-not-allowed":
-          "Email and Password login is not enabled in Firebase.",
-        "auth/unauthorized-domain":
-          "This website domain is not yet authorized in Firebase."
-      };
-
-      message.textContent =
-        messages[error.code] ||
-        "Unable to log in. Please try again.";
-
-    } finally {
-      loginButton.disabled = false;
-      loginButton.textContent = "Login";
-    }
-  });
-
-  resendButton.addEventListener("click", async function() {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    resendButton.disabled = true;
-    resendButton.textContent = "Sending...";
-    message.textContent = "Checking your account...";
-
-    try {
-      const userCredential =
-        await signInWithEmailAndPassword(auth, email, password);
-
-      await userCredential.user.reload();
-
-      if (userCredential.user.emailVerified) {
-        message.textContent =
-          "Your email is already verified. You can log in now.";
-        resendButton.hidden = true;
-      } else {
-        await sendEmailVerification(userCredential.user);
-
-        message.textContent =
-          "A new verification link has been sent. Check your inbox and spam folder.";
-      }
-
-      await signOut(auth);
-
-    } catch (error) {
-      console.error("Verification resend error:", error);
-
-      message.textContent =
-        "We couldn't send the verification email. Check your email and password, then try again.";
-
-    } finally {
-      resendButton.disabled = false;
-      resendButton.textContent = "Resend Verification Email";
-    }
-  });
-</script>
-
+  </script>
 </body>
 </html>
