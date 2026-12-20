@@ -62,22 +62,6 @@
       color: #19d6c3;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .nav-links a {
-      color: #bdc9d8;
-      font-size: 14px;
-      transition: 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: #19d6c3;
-    }
-
     .btn {
       display: inline-block;
       padding: 12px 21px;
@@ -86,16 +70,6 @@
       font-weight: 700;
       transition: 0.3s;
       text-align: center;
-    }
-
-    .btn-login {
-      border: 1px solid #294158;
-      color: #ffffff;
-    }
-
-    .btn-login:hover {
-      border-color: #19d6c3;
-      color: #19d6c3;
     }
 
     .btn-primary {
@@ -108,7 +82,7 @@
       transform: translateY(-2px);
     }
 
-    /* MENU */
+    /* PUBLIC MENU */
 
     .menu-container {
       position: relative;
@@ -361,7 +335,7 @@
 
     .footer-content {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 40px;
       padding-bottom: 35px;
     }
@@ -510,10 +484,6 @@
         font-size: 23px;
       }
 
-      .nav-links {
-        display: none;
-      }
-
       .menu-button {
         padding: 10px 13px;
         font-size: 12px;
@@ -588,7 +558,7 @@
 
 <body>
 
-  <!-- HEADER -->
+  <!-- PUBLIC HEADER -->
 
   <header>
     <div class="container navbar">
@@ -597,21 +567,17 @@
         Cardonior<span>.</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="rates.html">Rates</a>
-        <a href="help.html">Help</a>
-      </nav>
-
       <div class="menu-container">
-        <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="menuDropdown">
+        <button class="menu-button" id="menuButton"
+          aria-expanded="false" aria-controls="menuDropdown">
           ☰ Menu
         </button>
 
         <div class="menu-dropdown" id="menuDropdown">
+          <a href="public-about.html">About Us</a>
+          <a href="public-help.html">Help &amp; Support</a>
           <a href="login.html">Login</a>
           <a href="signup.html">Create Account</a>
-          <a href="help.html">Help &amp; Support</a>
         </div>
       </div>
 
@@ -810,24 +776,17 @@
           <h2>Cardonior<span>.</span></h2>
 
           <p>
-            A global gift card marketplace concept built to bring
+            A global gift card marketplace built to bring
             a modern digital experience to gift card users.
           </p>
         </div>
 
         <div class="footer-column">
-          <h3>Explore</h3>
-          <a href="index.html">Home</a>
-          <a href="about.html">About Us</a>
-          <a href="rates.html">Rates</a>
-          <a href="countries.html">Countries</a>
-        </div>
-
-        <div class="footer-column">
-          <h3>Account</h3>
+          <h3>Information</h3>
+          <a href="public-about.html">About Us</a>
+          <a href="public-help.html">Help &amp; Support</a>
           <a href="login.html">Login</a>
           <a href="signup.html">Create Account</a>
-          <a href="help.html">Help &amp; Support</a>
         </div>
 
       </div>
@@ -852,10 +811,6 @@
 
         <p>
           Cardonior is a Twenty Two Labs product.
-        </p>
-
-        <p style="color:#8298b1;font-size:11px;margin-top:24px;">
-          Under Development
         </p>
 
       </div>
