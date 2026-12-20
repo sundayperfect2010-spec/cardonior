@@ -24,6 +24,31 @@
       gap: 12px;
     }
 
+    .back-arrow {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 1000;
+      width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #172b43;
+      border: 1px solid #345477;
+      color: #20d6b1;
+      text-decoration: none;
+      font-size: 25px;
+      line-height: 1;
+      transition: background .2s, transform .2s;
+    }
+
+    .back-arrow:hover {
+      background: #243d5a;
+      transform: translateX(-2px);
+    }
+
     .creator-brand {
       display: flex;
       align-items: center;
@@ -53,7 +78,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 35px 18px;
+      padding: 75px 18px 35px;
     }
 
     .signup-card {
@@ -98,7 +123,8 @@
       font-weight: bold;
     }
 
-    .signup-card input {
+    .signup-card input,
+    .signup-card select {
       width: 100%;
       padding: 14px;
       margin-top: 8px;
@@ -108,6 +134,15 @@
       border-radius: 9px;
       font-size: 16px;
       box-sizing: border-box;
+    }
+
+    .signup-card select {
+      cursor: pointer;
+    }
+
+    .signup-card select option {
+      background: #08111f;
+      color: white;
     }
 
     .password-wrapper {
@@ -176,6 +211,7 @@
       color: #b9c6d8;
       font-size: 13px;
       margin-top: 5px;
+      line-height: 1.7;
     }
 
     .signup-links {
@@ -211,6 +247,9 @@
 
 <body>
 
+<a href="index.html" class="back-arrow" id="backArrow"
+   aria-label="Go back" title="Go back">‹</a>
+
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
 
@@ -230,10 +269,19 @@
     <h1>Create Your Account</h1>
 
     <p class="muted">
-      Create your Cardonior account using your email address.
+      Create your Cardonior account using your personal details.
     </p>
 
     <form id="signupForm">
+
+      <label for="fullName">Full Name</label>
+      <input
+        type="text"
+        id="fullName"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        maxlength="100"
+        required>
 
       <label for="email">Email Address</label>
       <input
@@ -243,15 +291,10 @@
         autocomplete="email"
         required>
 
-      <label for="username">Username</label>
-      <input
-        type="text"
-        id="username"
-        placeholder="Choose a username"
-        minlength="3"
-        maxlength="20"
-        autocomplete="username"
-        required>
+      <label for="country">Country</label>
+      <select id="country" required>
+        <option value="Nigeria" selected>Nigeria</option>
+      </select>
 
       <label for="password">Password</label>
 
@@ -289,17 +332,17 @@
        aria-live="polite" style="margin-top:15px;"></p>
 
     <div class="notice">
-      <strong>Email verification</strong>
+      <strong>Email Verification</strong>
       <p>
-        After registration, Cardonior will send a verification
-        link to your email address. Open that email and follow
-        the link before logging in.
+        To complete your registration, a verification email
+        will be sent to your registered email address. Please
+        open the email and follow the verification instructions
+        to activate your account before logging in.
       </p>
     </div>
 
     <div class="signup-links">
       <p>Already registered? <a href="login.html">Login here</a></p>
-      <p><a href="index.html">← Back to Welcome Page</a></p>
     </div>
 
   </section>
@@ -317,13 +360,31 @@
 </footer>
 
 <script>
+  const backArrow = document.getElementById("backArrow");
+
+  backArrow.addEventListener("click", function(event) {
+    if (
+      document.referrer &&
+      new URL(document.referrer).origin === window.location.origin &&
+      window.history.length > 1
+    ) {
+      event.preventDefault();
+      window.history.back();
+    }
+  });
+
   document.querySelectorAll(".toggle-password").forEach(button => {
     button.addEventListener("click", () => {
       const input = document.getElementById(button.dataset.target);
       const showing = input.type === "password";
 
       input.type = showing ? "text" : "password";
-      button.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+
+      button.setAttribute(
+        "aria-label",
+        showing ? "Hide password" : "Show password"
+      );
+
       button.setAttribute("aria-pressed", String(showing));
 
       button.innerHTML = showing
@@ -370,13 +431,14 @@
       return;
     }
 
+    const fullName = document.getElementById("fullName").value.trim();
     const email = document.getElementById("email").value.trim();
-    const username = document.getElementById("username").value.trim();
+    const country = document.getElementById("country").value;
     const password = document.getElementById("password").value;
 
-    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    if (fullName.length < 2) {
       message.textContent =
-        "Use 3–20 characters for your username: letters, numbers or underscores.";
+        "Please enter your full name.";
       return;
     }
 
@@ -393,15 +455,17 @@
       accountCreated = true;
 
       await updateProfile(userCredential.user, {
-        displayName: username
+        displayName: fullName
       });
+
+      localStorage.setItem("cardonior_country", country);
 
       await sendEmailVerification(userCredential.user);
 
       await signOut(auth);
 
       message.textContent =
-        "Account created! A verification link has been sent to your email. Check your inbox and spam folder, verify your email, then log in.";
+        "Your account has been created successfully. A verification email has been sent to your email address. Please follow the instructions in that email to activate your account before logging in.";
 
       signupForm.reset();
 
@@ -413,7 +477,7 @@
 
       if (accountCreated) {
         message.textContent =
-          "Your account was created, but verification email could not be sent. Error: " +
+          "Your account was created, but the verification email could not be sent. Error: " +
           errorCode + " — " + errorMessage;
       } else {
         message.textContent =
