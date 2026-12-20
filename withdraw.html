@@ -12,22 +12,6 @@
 *{box-sizing:border-box}
 body{background:#08111f;color:#fff}
 
-.loading-screen{
-  position:fixed;inset:0;z-index:9999;
-  background:#08111f;display:flex;
-  align-items:center;justify-content:center;
-  flex-direction:column;gap:15px;
-}
-.loader{
-  width:38px;height:38px;
-  border:3px solid #263951;
-  border-top-color:#20d6d1;
-  border-radius:50%;
-  animation:spin .8s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-screen p{color:#cbd5e1;font-size:14px}
-
 .page-heading{padding:30px 0 20px}
 
 .feature-card{
@@ -93,11 +77,6 @@ body{background:#08111f;color:#fff}
 
 <body>
 
-<div class="loading-screen" id="loadingScreen">
-  <div class="loader"></div>
-  <p>Loading Withdraw… Please wait.</p>
-</div>
-
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
   <button class="menu" id="menuButton"
@@ -141,9 +120,7 @@ body{background:#08111f;color:#fff}
     <a href="wallet.html" class="back-link">← Back to My Wallet</a>
   </section>
 
-  <div class="auth-message" id="authMessage">
-    Verifying your account…
-  </div>
+  <div class="auth-message" id="authMessage" hidden></div>
 </main>
 
 <footer class="footer">
@@ -174,13 +151,8 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 
-const loadingScreen=document.getElementById("loadingScreen");
 const featureContent=document.getElementById("featureContent");
 const authMessage=document.getElementById("authMessage");
-
-function finishLoading(){
-  loadingScreen.style.display="none";
-}
 
 onAuthStateChanged(auth,async(user)=>{
   if(!user){
@@ -191,21 +163,20 @@ onAuthStateChanged(auth,async(user)=>{
   try{
     await reload(user);
 
-    if(!auth.currentUser.emailVerified){
+    if(!auth.currentUser?.emailVerified){
       authMessage.textContent=
         "Please verify your email address before accessing this page.";
-      finishLoading();
+      authMessage.hidden=false;
       return;
     }
 
-    featureContent.hidden=false;
     authMessage.hidden=true;
-    finishLoading();
+    featureContent.hidden=false;
 
   }catch(error){
     authMessage.textContent=
       "We couldn't verify your account. Please refresh the page and try again.";
-    finishLoading();
+    authMessage.hidden=false;
   }
 });
 
