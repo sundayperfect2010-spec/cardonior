@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>Verify Your Email | Cardonior</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 15%, #164879, transparent 35%),
+        linear-gradient(145deg, #08111f, #102744);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .creator-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #dcecff;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+    }
+
+    .creator-mark {
+      width: 29px;
+      height: 29px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #267cff, #20d6b1);
+      color: white;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .verification-screen {
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 55px 18px 35px;
+    }
+
+    .verification-card {
+      width: 100%;
+      max-width: 490px;
+      background: #111e30;
+      border: 1px solid #345477;
+      border-radius: 20px;
+      padding: 35px 27px;
+      box-shadow: 0 20px 55px rgba(0,0,0,.3);
+      text-align: center;
+    }
+
+    .verification-icon {
+      width: 75px;
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      border-radius: 20px;
+      background: rgba(32,214,177,.13);
+      border: 1px solid rgba(32,214,177,.4);
+      color: #20d6b1;
+      font-size: 36px;
+    }
+
+    .verification-card h1 {
+      margin-bottom: 12px;
+      font-size: 27px;
+    }
+
+    .muted {
+      color: #b9c6d8;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .email-box {
+      margin: 22px 0;
+      padding: 15px;
+      background: #08111f;
+      border: 1px solid #344861;
+      border-radius: 10px;
+      color: #20d6b1;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .verification-button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 12px;
+      background: #20d6b1;
+      color: #08111f;
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .verification-button.secondary {
+      background: #172b43;
+      color: #dcecff;
+      border: 1px solid #345477;
+    }
+
+    .verification-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      min-height: 24px;
+    }
+
+    .help-box {
+      margin-top: 23px;
+      padding: 15px;
+      background: #172b43;
+      border: 1px solid #263951;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .help-box strong {
+      color: #dcecff;
+    }
+
+    .help-box p {
+      color: #b9c6d8;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 6px;
+    }
+
+    .login-link {
+      display: inline-block;
+      margin-top: 23px;
+      color: #55a5ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: transparent;
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .footer-creator {
+      color: #20d6b1;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-top: 15px;
+    }
+
+    footer small {
+      color: #b9c6d8;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">Cardonior<span>.</span></a>
+
+  <a href="index.html" class="creator-brand">
+    <span class="creator-mark">22</span>
+    <span>TWENTY TWO LABS</span>
+  </a>
+</header>
+
+<main class="verification-screen">
+  <section class="verification-card">
+
+    <div class="verification-icon" aria-hidden="true">✉</div>
+
+    <p class="tag">ONE MORE STEP</p>
+
+    <h1>Verify Your Email</h1>
+
+    <p class="muted">
+      Your Cardonior account has been created. To complete
+      your registration, please open the verification email
+      we sent you and follow its instructions.
+    </p>
+
+    <div class="email-box" id="emailAddress">
+      Your registered email address
+    </div>
+
+    <p class="muted">
+      Can't find the email? Check your spam or junk folder.
+      You can also request another verification email below.
+    </p>
+
+    <button
+      type="button"
+      class="verification-button"
+      id="resendButton">
+      Resend Verification Email
+    </button>
+
+    <button
+      type="button"
+      class="verification-button secondary"
+      id="checkButton">
+      I've Verified My Email
+    </button>
+
+    <p id="message" class="muted" role="status" aria-live="polite"></p>
+
+    <div class="help-box">
+      <strong>Important</strong>
+      <p>
+        You must verify your email address before logging in
+        to your Cardonior member account. After verification,
+        return here and select the login link below.
+      </p>
+    </div>
+
+    <a href="login.html" class="login-link" id="loginLink">
+      Already verified? Login here
+    </a>
+
+  </section>
+</main>
+
+<footer>
+  <h2>Cardonior.</h2>
+  <p>Your Global Gift Card Marketplace</p>
+
+  <p class="footer-creator">
+    BUILT BY TWENTY TWO LABS
+  </p>
+
+  <small>© 2026 Twenty Two Labs. All Rights Reserved.</small>
+</footer>
+
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    sendEmailVerification,
+    reload,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    authDomain: "cardonior-a7552.firebaseapp.com",
+    projectId: "cardonior-a7552",
+    storageBucket: "cardonior-a7552.firebasestorage.app",
+    messagingSenderId: "65699987413",
+    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+    measurementId: "G-PQ1GR8XCC9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const emailAddress = document.getElementById("emailAddress");
+  const message = document.getElementById("message");
+  const resendButton = document.getElementById("resendButton");
+  const checkButton = document.getElementById("checkButton");
+  const loginLink = document.getElementById("loginLink");
+
+  const params = new URLSearchParams(window.location.search);
+  const emailFromUrl = params.get("email");
+
+  if (emailFromUrl) {
+    emailAddress.textContent = emailFromUrl;
+  }
+
+  function showMessage(text, color = "#b9c6d8") {
+    message.textContent = text;
+    message.style.color = color;
+  }
+
+  async function getCurrentUser() {
+    const user = auth.currentUser;
+
+    if (!user) {
+      return null;
+    }
+
+    await reload(user);
+    return auth.currentUser;
+  }
+
+  resendButton.addEventListener("click", async () => {
+    resendButton.disabled = true;
+    resendButton.textContent = "Sending...";
+    showMessage("Sending a new verification email...");
+
+    try {
+      const user = await getCurrentUser();
+
+      if (!user) {
+        showMessage(
+          "Your signup session is no longer active. Please return to Login and sign in to continue.",
+          "#ffcc80"
+        );
+        return;
+      }
+
+      if (user.emailVerified) {
+        showMessage(
+          "Your email is already verified. You can log in now.",
+          "#20d6b1"
+        );
+        return;
+      }
+
+      await sendEmailVerification(user);
+
+      showMessage(
+        "A new verification email has been sent. Please check your inbox and spam folder.",
+        "#20d6b1"
+      );
+
+    } catch (error) {
+      console.error("Resend verification error:", error);
+
+      showMessage(
+        "We couldn't send the email. Please check your connection and try again.",
+        "#ff9b9b"
+      );
+
+    } finally {
+      resendButton.disabled = false;
+      resendButton.textContent = "Resend Verification Email";
+    }
+  });
+
+  checkButton.addEventListener("click", async () => {
+    checkButton.disabled = true;
+    checkButton.textContent = "Checking...";
+    showMessage("Checking your email verification status...");
+
+    try {
+      const user = await getCurrentUser();
+
+      if (!user) {
+        showMessage(
+          "Your signup session has expired. Please use the Login page to continue.",
+          "#ffcc80"
+        );
+        return;
+      }
+
+      if (user.emailVerified) {
+        showMessage(
+          "Your email is verified successfully. You can now log in.",
+          "#20d6b1"
+        );
+      } else {
+        showMessage(
+          "Your email is not verified yet. Open the verification link in your email, then check again.",
+          "#ffcc80"
+        );
+      }
+
+    } catch (error) {
+      console.error("Verification status error:", error);
+
+      showMessage(
+        "We couldn't check your status. Please try again.",
+        "#ff9b9b"
+      );
+
+    } finally {
+      checkButton.disabled = false;
+      checkButton.textContent = "I've Verified My Email";
+    }
+  });
+
+  loginLink.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    loginLink.style.pointerEvents = "none";
+    showMessage("Checking your verification status...");
+
+    try {
+      const user = await getCurrentUser();
+
+      if (user && !user.emailVerified) {
+        showMessage(
+          "Please verify your email first. Then return here to log in.",
+          "#ffcc80"
+        );
+
+        loginLink.style.pointerEvents = "auto";
+        return;
+      }
+
+      if (user && user.emailVerified) {
+        await signOut(auth);
+      }
+
+      window.location.href = "login.html";
+
+    } catch (error) {
+      console.error("Login navigation error:", error);
+
+      showMessage(
+        "We couldn't confirm your verification status. Please try again.",
+        "#ff9b9b"
+      );
+
+      loginLink.style.pointerEvents = "auto";
+    }
+  });
+</script>
+
+</body>
+</html>
