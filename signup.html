@@ -334,10 +334,9 @@
     <div class="notice">
       <strong>Email Verification</strong>
       <p>
-        To complete your registration, a verification email
-        will be sent to your registered email address. Please
-        open the email and follow the verification instructions
-        to activate your account before logging in.
+        After creating your account, we'll send a verification
+        link to your email address. Follow the instructions
+        in that email to complete your registration.
       </p>
     </div>
 
@@ -403,11 +402,12 @@
     createUserWithEmailAndPassword,
     updateProfile,
     sendEmailVerification,
-    signOut
+    setPersistence,
+    browserLocalPersistence
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -431,24 +431,33 @@
       return;
     }
 
-    const fullName = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const country = document.getElementById("country").value;
-    const password = document.getElementById("password").value;
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const email =
+      document.getElementById("email").value.trim();
+
+    const country =
+      document.getElementById("country").value;
+
+    const password =
+      document.getElementById("password").value;
 
     if (fullName.length < 2) {
-      message.textContent =
-        "Please enter your full name.";
+      message.textContent = "Please enter your full name.";
       return;
     }
 
     signupButton.disabled = true;
-    signupButton.textContent = "Creating Account...";
-    message.textContent = "Please wait while your account is created.";
+    signupButton.textContent = "Creating Your Account...";
+    message.textContent =
+      "Please wait while Cardonior creates your account and sends your verification email.";
 
     let accountCreated = false;
 
     try {
+      await setPersistence(auth, browserLocalPersistence);
+
       const userCredential =
         await createUserWithEmailAndPassword(auth, email, password);
 
@@ -462,27 +471,39 @@
 
       await sendEmailVerification(userCredential.user);
 
-      await signOut(auth);
+      // Keep the authenticated session so the verification
+      // page can resend the email when requested.
+      const verificationUrl =
+        "email-verification.html?email=" + encodeURIComponent(email);
 
-      message.textContent =
-        "Your account has been created successfully. A verification email has been sent to your email address. Please follow the instructions in that email to activate your account before logging in.";
-
-      signupForm.reset();
+      window.location.replace(verificationUrl);
 
     } catch (error) {
       console.error("Firebase registration error:", error);
 
-      const errorCode = error.code || "unknown";
-      const errorMessage = error.message || "No additional details";
+      const messages = {
+        "auth/email-already-in-use":
+          "An account already exists with this email address. Please log in instead.",
+        "auth/invalid-email":
+          "Please enter a valid email address.",
+        "auth/weak-password":
+          "Your password is too weak. Please choose a stronger password.",
+        "auth/network-request-failed":
+          "Network error. Check your internet connection and try again.",
+        "auth/operation-not-allowed":
+          "Email and Password registration is not enabled in Firebase.",
+        "auth/unauthorized-domain":
+          "This website domain is not authorized in Firebase."
+      };
 
       if (accountCreated) {
         message.textContent =
-          "Your account was created, but the verification email could not be sent. Error: " +
-          errorCode + " — " + errorMessage;
+          "Your account was created, but we couldn't send the verification email. Please try again or contact support. Error: " +
+          (error.code || "unknown");
       } else {
         message.textContent =
-          "Registration failed. Error: " +
-          errorCode + " — " + errorMessage;
+          messages[error.code] ||
+          "We couldn't create your account. Please try again.";
       }
 
     } finally {
