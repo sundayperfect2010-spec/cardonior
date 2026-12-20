@@ -52,7 +52,7 @@
       font-size: 13px;
     }
 
-    .demo-label {
+    .wallet-label {
       color: #65f5d5;
       font-size: 11px;
       border: 1px solid #247c70;
@@ -63,7 +63,7 @@
     .wallet-balance-row {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 5px;
       margin: 18px 0;
     }
 
@@ -73,24 +73,28 @@
     }
 
     .balance-toggle {
+      position: relative;
+      right: 0;
+      top: 0;
+      width: 43px;
+      height: 45px;
+      margin: 0;
+      padding: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border: 0;
       background: transparent;
-      color: #aebed1;
+      color: #b9c6d8;
+      border: none;
       cursor: pointer;
     }
 
     .balance-toggle svg {
-      width: 19px;
-      height: 19px;
+      width: 22px;
+      height: 22px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.8;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -122,6 +126,63 @@
 
     .section-title { margin: 32px 0 16px; }
 
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 19px;
+      background: #111e30;
+      border: 1px solid #345477;
+      border-radius: 14px;
+      text-decoration: none;
+      color: white;
+      transition: .2s;
+    }
+
+    .profile-card:hover {
+      border-color: #20d6b1;
+      transform: translateY(-2px);
+    }
+
+    .profile-avatar {
+      width: 55px;
+      height: 55px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#267cff,#20d6b1);
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-details {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-details h3 { margin-bottom: 5px; }
+
+    .profile-details p {
+      color: #aebed1;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-arrow {
+      color: #20d6b1;
+      font-size: 22px;
+    }
+
     .dashboard-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
@@ -148,7 +209,7 @@
 
     .dash-card h2 {
       margin-top: 9px;
-      font-size: 24px;
+      font-size: 22px;
     }
 
     .quick-grid {
@@ -226,7 +287,31 @@
       margin-top: 7px;
     }
 
+    .logout-link {
+      color: #ff9c9c !important;
+    }
+
     footer { margin-top: 35px; }
+
+    #authLoading {
+      text-align: center;
+      padding: 80px 15px;
+      color: #b9c6d8;
+    }
+
+    #authError {
+      display: none;
+      text-align: center;
+      padding: 25px;
+      color: #ffb1b1;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media(max-width:600px) {
+      .wallet-panel { padding: 19px; }
+      .profile-card { padding: 15px; }
+    }
   </style>
 </head>
 
@@ -249,25 +334,46 @@
     <a href="transactions.html">Transactions</a>
     <a href="profile.html">Profile</a>
     <a href="help.html">Help</a>
+    <a href="login.html" id="logoutLink" class="logout-link">Logout</a>
   </nav>
 </header>
 
-<main class="container dashboard-main">
+<div id="authLoading">
+  Checking your account...
+</div>
+
+<div id="authError">
+  <p id="authErrorMessage">Unable to verify your account.</p>
+  <p><a href="login.html">Go to Login</a></p>
+</div>
+
+<main class="container dashboard-main" id="dashboardContent" hidden>
 
   <section class="welcome-banner">
     <p class="tag">CARDONIOR DASHBOARD</p>
-    <h1>Welcome to Cardonior!</h1>
+    <h1>Welcome, <span id="welcomeName">User</span>!</h1>
     <p>
-      Explore your gift-card marketplace preview.
-      Discover gift-card categories, view sample rates
-      and explore the available sections.
+      Welcome to your Cardonior account.
+      Explore your account, profile and gift-card marketplace sections.
     </p>
   </section>
 
+  <h2 class="section-title">Your Profile</h2>
+
+  <a href="profile.html" class="profile-card">
+    <div class="profile-avatar" id="profileAvatar">C</div>
+    <div class="profile-details">
+      <h3 id="profileName">Your Profile</h3>
+      <p id="profileEmail">Loading account...</p>
+      <p id="profileStatus">Email verified</p>
+    </div>
+    <span class="profile-arrow">›</span>
+  </a>
+
   <section class="wallet-panel">
     <div class="wallet-top">
-      <p>DEMONSTRATION WALLET BALANCE</p>
-      <span class="demo-label">DEMO ACCOUNT</span>
+      <p>WALLET BALANCE</p>
+      <span class="wallet-label">PREVIEW BALANCE</span>
     </div>
 
     <div class="wallet-balance-row">
@@ -277,22 +383,16 @@
 
       <button type="button"
         class="balance-toggle"
-        data-balance-toggle
+        id="balanceToggle"
         aria-label="Hide balance"
         aria-pressed="false"
         title="Hide balance">
 
-        <svg data-eye-open viewBox="0 0 24 24">
-          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
           <circle cx="12" cy="12" r="3"/>
         </svg>
 
-        <svg data-eye-closed viewBox="0 0 24 24" hidden>
-          <path d="m3 3 18 18"/>
-          <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-          <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3 3.8"/>
-          <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.3 0 2.5-.3 3.5-.7"/>
-        </svg>
       </button>
     </div>
 
@@ -307,32 +407,33 @@
   <section class="dashboard-grid">
     <div class="dash-card">
       <div class="dash-icon">🛍️</div>
-      <p>Total Demo Trades</p>
+      <p>Total Trades</p>
       <h2>0</h2>
     </div>
 
     <div class="dash-card">
       <div class="dash-icon">⏳</div>
-      <p>Pending Demo Trades</p>
+      <p>Pending Trades</p>
       <h2>0</h2>
     </div>
 
     <div class="dash-card">
       <div class="dash-icon">✅</div>
-      <p>Completed Demo Trades</p>
+      <p>Completed Trades</p>
       <h2>0</h2>
     </div>
 
     <div class="dash-card">
       <div class="dash-icon">👤</div>
       <p>Account Status</p>
-      <h2>Demo</h2>
+      <h2 id="accountStatus">Verified</h2>
     </div>
   </section>
 
   <h2 class="section-title">Explore Cardonior</h2>
 
   <section class="quick-grid">
+
     <a href="buy.html" class="action-card">
       <div class="action-icon">🛍️</div>
       <h3>Buy Gift Cards</h3>
@@ -342,69 +443,72 @@
     <a href="sell.html" class="action-card">
       <div class="action-icon">💳</div>
       <h3>Sell Gift Cards</h3>
-      <p>Explore the demonstration selling process.</p>
+      <p>Explore the gift-card selling section.</p>
     </a>
 
     <a href="rates.html" class="action-card">
       <div class="action-icon">📊</div>
       <h3>Gift Card Rates</h3>
-      <p>View sample gift-card rate information.</p>
+      <p>View gift-card rate information.</p>
     </a>
 
     <a href="countries.html" class="action-card">
       <div class="action-icon">🌍</div>
       <h3>Supported Countries</h3>
-      <p>Explore countries planned for Cardonior.</p>
+      <p>Explore Cardonior's supported countries.</p>
     </a>
 
     <a href="wallet.html" class="action-card">
       <div class="action-icon">👛</div>
       <h3>My Wallet</h3>
-      <p>View your demonstration wallet page.</p>
+      <p>View your wallet page.</p>
     </a>
 
     <a href="transactions.html" class="action-card">
       <div class="action-icon">📜</div>
       <h3>Transactions</h3>
-      <p>Explore the sample transaction history.</p>
+      <p>View your transaction history section.</p>
     </a>
 
     <a href="profile.html" class="action-card">
       <div class="action-icon">👤</div>
       <h3>My Profile</h3>
-      <p>Open the demonstration profile page.</p>
+      <p>View and manage your account profile.</p>
     </a>
 
     <a href="help.html" class="action-card">
       <div class="action-icon">💬</div>
       <h3>Help Centre</h3>
-      <p>Find information about the prototype.</p>
+      <p>Find information and support.</p>
     </a>
+
   </section>
 
   <h2 class="section-title">Recent Activity</h2>
 
   <section class="activity-panel">
-    <p>No demonstration activity yet.</p>
+    <p>No transaction activity is available yet.</p>
     <a href="transactions.html">View transaction history →</a>
   </section>
 
   <section class="notice">
     <h3>Important Account Notice</h3>
     <p>
-      Cardonior is currently a development prototype.
-      This dashboard does not contain real customer accounts,
-      funds or transactions. No actual gift-card purchases,
-      sales or payments are processed.
+      Your account login is managed by Firebase Authentication.
+      Wallet balances and trade figures on this page are display
+      placeholders. Real gift-card purchases, sales, payments
+      and transfers are not processed here.
     </p>
   </section>
 
   <footer>
     <h2>Cardonior.</h2>
     <p>Your Global Gift Card Marketplace</p>
-    <p><a href="about.html">About Cardonior</a> ·
-       <a href="help.html">Help Centre</a></p>
-    <small>Development prototype</small>
+    <p>
+      <a href="about.html">About Cardonior</a> ·
+      <a href="help.html">Help Centre</a>
+    </p>
+    <small>© 2026 Cardonior</small>
   </footer>
 
 </main>
@@ -418,7 +522,16 @@
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
+  navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Shared balance visibility
   const BALANCE_VISIBILITY_KEY = "cardonior_balance_visible";
+  const balanceToggle = document.getElementById("balanceToggle");
 
   function isBalanceVisible() {
     return localStorage.getItem(BALANCE_VISIBILITY_KEY) !== "false";
@@ -433,31 +546,133 @@
         : balance.dataset.balanceMask;
     });
 
-    document.querySelectorAll("[data-balance-toggle]").forEach(button => {
-      const openEye = button.querySelector("[data-eye-open]");
-      const closedEye = button.querySelector("[data-eye-closed]");
+    balanceToggle.setAttribute(
+      "aria-label",
+      visible ? "Hide balance" : "Show balance"
+    );
 
-      openEye.hidden = !visible;
-      closedEye.hidden = visible;
+    balanceToggle.setAttribute("aria-pressed", String(!visible));
+    balanceToggle.title = visible ? "Hide balance" : "Show balance";
 
-      button.setAttribute("aria-label",
-        visible ? "Hide balance" : "Show balance");
-      button.setAttribute("aria-pressed", String(!visible));
-      button.title = visible ? "Hide balance" : "Show balance";
-    });
+    balanceToggle.innerHTML = visible
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.5 10.5 0 0112 5c6.5 0 10 7 10 7a16 16 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 005.8-1.8"/></svg>';
   }
 
-  document.querySelectorAll("[data-balance-toggle]").forEach(button => {
-    button.addEventListener("click", () => {
-      localStorage.setItem(
-        BALANCE_VISIBILITY_KEY,
-        String(!isBalanceVisible())
-      );
+  balanceToggle.addEventListener("click", () => {
+    localStorage.setItem(
+      BALANCE_VISIBILITY_KEY,
+      String(!isBalanceVisible())
+    );
+    updateBalanceVisibility();
+  });
+
+  window.addEventListener("storage", event => {
+    if (event.key === BALANCE_VISIBILITY_KEY) {
       updateBalanceVisibility();
-    });
+    }
   });
 
   updateBalanceVisibility();
+</script>
+
+<script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    authDomain: "cardonior-a7552.firebaseapp.com",
+    projectId: "cardonior-a7552",
+    storageBucket: "cardonior-a7552.firebasestorage.app",
+    messagingSenderId: "65699987413",
+    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+    measurementId: "G-PQ1GR8XCC9"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const authLoading = document.getElementById("authLoading");
+  const authError = document.getElementById("authError");
+  const authErrorMessage = document.getElementById("authErrorMessage");
+  const dashboardContent = document.getElementById("dashboardContent");
+  const logoutLink = document.getElementById("logoutLink");
+
+  function showError(message) {
+    authLoading.hidden = true;
+    dashboardContent.hidden = true;
+    authError.style.display = "block";
+    authErrorMessage.textContent = message;
+  }
+
+  onAuthStateChanged(auth, async user => {
+    if (!user) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    try {
+      await user.reload();
+
+      if (!user.emailVerified) {
+        await signOut(auth);
+        window.location.replace("login.html");
+        return;
+      }
+
+      const displayName = user.displayName || "Cardonior User";
+      const email = user.email || "";
+
+      document.getElementById("welcomeName").textContent = displayName;
+      document.getElementById("profileName").textContent = displayName;
+      document.getElementById("profileEmail").textContent = email;
+      document.getElementById("profileStatus").textContent = "Email verified";
+      document.getElementById("accountStatus").textContent = "Verified";
+
+      const avatar = document.getElementById("profileAvatar");
+
+      if (user.photoURL) {
+        const image = document.createElement("img");
+        image.src = user.photoURL;
+        image.alt = "Profile picture";
+        avatar.replaceChildren(image);
+      } else {
+        avatar.textContent = displayName.charAt(0).toUpperCase();
+      }
+
+      authLoading.hidden = true;
+      authError.style.display = "none";
+      dashboardContent.hidden = false;
+
+    } catch (error) {
+      console.error("Dashboard authentication error:", error);
+      showError("We couldn't verify your account. Please log in again.");
+    }
+  });
+
+  logoutLink.addEventListener("click", async event => {
+    event.preventDefault();
+
+    logoutLink.textContent = "Logging out...";
+    logoutLink.style.pointerEvents = "none";
+
+    try {
+      await signOut(auth);
+      window.location.replace("login.html");
+    } catch (error) {
+      console.error("Logout error:", error);
+      logoutLink.textContent = "Logout";
+      logoutLink.style.pointerEvents = "auto";
+      alert("Unable to log out. Please try again.");
+    }
+  });
 </script>
 
 </body>
