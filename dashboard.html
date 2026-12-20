@@ -64,7 +64,7 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      margin: 18px 0;
+      margin: 18px 0 0;
     }
 
     .wallet-amount {
@@ -73,12 +73,8 @@
     }
 
     .balance-toggle {
-      position: relative;
-      right: 0;
-      top: 0;
       width: 43px;
       height: 45px;
-      margin: 0;
       padding: 0;
       display: inline-flex;
       align-items: center;
@@ -102,26 +98,6 @@
     .balance-toggle:focus-visible {
       outline: 2px solid #65f5d5;
       border-radius: 4px;
-    }
-
-    .wallet-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .wallet-actions a {
-      padding: 11px 17px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      background: #20d6b1;
-      color: #08111f;
-    }
-
-    .wallet-actions a.secondary {
-      background: #263c58;
-      color: white;
     }
 
     .section-title { margin: 32px 0 16px; }
@@ -212,17 +188,21 @@
       font-size: 22px;
     }
 
+    /* Four main dashboard shortcuts */
     .quick-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 15px;
     }
 
     .action-card {
-      display: block;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       background: #111e30;
       border: 1px solid #263951;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 20px;
       text-decoration: none;
       color: white;
@@ -246,7 +226,10 @@
       margin-bottom: 14px;
     }
 
-    .action-card h3 { margin-bottom: 7px; }
+    .action-card h3 {
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
 
     .action-card p {
       color: #aebed1;
@@ -267,11 +250,6 @@
       line-height: 1.6;
     }
 
-    .activity-panel a {
-      color: #20d6b1;
-      text-decoration: none;
-    }
-
     .notice {
       background: #172b43;
       border: 1px solid #344861;
@@ -285,10 +263,6 @@
       line-height: 1.7;
       font-size: 13px;
       margin-top: 7px;
-    }
-
-    .logout-link {
-      color: #ff9c9c !important;
     }
 
     footer { margin-top: 35px; }
@@ -311,6 +285,11 @@
     @media(max-width:600px) {
       .wallet-panel { padding: 19px; }
       .profile-card { padding: 15px; }
+      .quick-grid { gap: 11px; }
+      .action-card {
+        min-height: 140px;
+        padding: 15px;
+      }
     }
   </style>
 </head>
@@ -319,23 +298,6 @@
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
-
-  <button class="menu" id="menuButton"
-    aria-label="Open navigation" aria-expanded="false">☰</button>
-
-  <nav id="navigation" class="navigation">
-    <a href="index.html">Home</a>
-    <a href="buy.html">Buy Gift Cards</a>
-    <a href="sell.html">Sell Gift Cards</a>
-    <a href="rates.html">Rates</a>
-    <a href="countries.html">Countries</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="wallet.html">Wallet</a>
-    <a href="transactions.html">Transactions</a>
-    <a href="profile.html">Profile</a>
-    <a href="help.html">Help</a>
-    <a href="login.html" id="logoutLink" class="logout-link">Logout</a>
-  </nav>
 </header>
 
 <div id="authLoading">
@@ -354,7 +316,7 @@
     <h1>Welcome, <span id="welcomeName">User</span>!</h1>
     <p>
       Welcome to your Cardonior account.
-      Explore your account, profile and gift-card marketplace sections.
+      Choose a service below to explore the gift-card marketplace.
     </p>
   </section>
 
@@ -392,13 +354,7 @@
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
           <circle cx="12" cy="12" r="3"/>
         </svg>
-
       </button>
-    </div>
-
-    <div class="wallet-actions">
-      <a href="wallet.html">View Wallet</a>
-      <a href="transactions.html" class="secondary">Transactions</a>
     </div>
   </section>
 
@@ -454,32 +410,8 @@
 
     <a href="countries.html" class="action-card">
       <div class="action-icon">🌍</div>
-      <h3>Supported Countries</h3>
-      <p>Explore Cardonior's supported countries.</p>
-    </a>
-
-    <a href="wallet.html" class="action-card">
-      <div class="action-icon">👛</div>
-      <h3>My Wallet</h3>
-      <p>View your wallet page.</p>
-    </a>
-
-    <a href="transactions.html" class="action-card">
-      <div class="action-icon">📜</div>
-      <h3>Transactions</h3>
-      <p>View your transaction history section.</p>
-    </a>
-
-    <a href="profile.html" class="action-card">
-      <div class="action-icon">👤</div>
-      <h3>My Profile</h3>
-      <p>View and manage your account profile.</p>
-    </a>
-
-    <a href="help.html" class="action-card">
-      <div class="action-icon">💬</div>
-      <h3>Help Centre</h3>
-      <p>Find information and support.</p>
+      <h3>Countries</h3>
+      <p>Explore supported countries.</p>
     </a>
 
   </section>
@@ -488,7 +420,6 @@
 
   <section class="activity-panel">
     <p>No transaction activity is available yet.</p>
-    <a href="transactions.html">View transaction history →</a>
   </section>
 
   <section class="notice">
@@ -514,21 +445,6 @@
 </main>
 
 <script>
-  const menuButton = document.getElementById("menuButton");
-  const navigation = document.getElementById("navigation");
-
-  menuButton.addEventListener("click", () => {
-    const isOpen = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navigation.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navigation.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
-  });
-
   // Shared balance visibility
   const BALANCE_VISIBILITY_KEY = "cardonior_balance_visible";
   const balanceToggle = document.getElementById("balanceToggle");
@@ -603,7 +519,6 @@
   const authError = document.getElementById("authError");
   const authErrorMessage = document.getElementById("authErrorMessage");
   const dashboardContent = document.getElementById("dashboardContent");
-  const logoutLink = document.getElementById("logoutLink");
 
   function showError(message) {
     authLoading.hidden = true;
@@ -637,10 +552,11 @@
       document.getElementById("accountStatus").textContent = "Verified";
 
       const avatar = document.getElementById("profileAvatar");
+      const savedPicture = localStorage.getItem("cardonior_profile_photo");
 
-      if (user.photoURL) {
+      if (savedPicture || user.photoURL) {
         const image = document.createElement("img");
-        image.src = user.photoURL;
+        image.src = savedPicture || user.photoURL;
         image.alt = "Profile picture";
         avatar.replaceChildren(image);
       } else {
@@ -654,23 +570,6 @@
     } catch (error) {
       console.error("Dashboard authentication error:", error);
       showError("We couldn't verify your account. Please log in again.");
-    }
-  });
-
-  logoutLink.addEventListener("click", async event => {
-    event.preventDefault();
-
-    logoutLink.textContent = "Logging out...";
-    logoutLink.style.pointerEvents = "none";
-
-    try {
-      await signOut(auth);
-      window.location.replace("login.html");
-    } catch (error) {
-      console.error("Logout error:", error);
-      logoutLink.textContent = "Logout";
-      logoutLink.style.pointerEvents = "auto";
-      alert("Unable to log out. Please try again.");
     }
   });
 </script>
