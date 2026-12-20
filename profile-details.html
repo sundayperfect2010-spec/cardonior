@@ -12,147 +12,156 @@
 * { box-sizing: border-box; }
 
 body {
+  margin: 0;
   background: #08111f;
   color: #fff;
+  font-family: Arial, sans-serif;
 }
 
-.details-main {
+.details-page {
   max-width: 650px;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 25px 18px 50px;
+  padding: 25px 20px 45px;
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: #172b43;
-  color: #20d6b1;
+  gap: 9px;
+  color: #19d6c3;
   text-decoration: none;
-  font-size: 25px;
-  margin-bottom: 25px;
+  font-size: 16px;
+  margin-bottom: 30px;
 }
 
-.details-heading h1 {
+.back-link svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+h1 {
   font-size: 29px;
-  margin-bottom: 8px;
-}
-
-.muted {
-  color: #94a3b8;
-  font-size: 13px;
-  line-height: 1.7;
+  margin: 0 0 28px;
+  color: #fff;
 }
 
 .details-card {
-  background: #101d30;
-  border: 1px solid #263951;
-  border-radius: 15px;
-  padding: 20px;
-  margin-top: 20px;
+  background: #101f30;
+  border: 1px solid rgba(25,214,195,.18);
+  border-radius: 14px;
+  padding: 23px;
+  margin-bottom: 20px;
 }
 
 .details-card h2 {
-  font-size: 18px;
-  margin-bottom: 8px;
+  font-size: 19px;
+  margin: 0 0 20px;
+  color: #19d6c3;
 }
 
-.photo-area {
+.picture-area {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin: 18px 0;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.photo-preview {
-  width: 85px;
-  height: 85px;
+.profile-preview {
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   overflow: hidden;
-  background: #203d5e;
-  border: 2px solid #20d6b1;
+  background: #16364a;
+  border: 3px solid #19d6c3;
   display: grid;
   place-items: center;
-  font-size: 30px;
-  flex-shrink: 0;
+  color: #19d6c3;
+  font-size: 35px;
+  font-weight: bold;
 }
 
-.photo-preview img {
+.profile-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+.change-picture {
+  display: inline-block;
+  padding: 12px 18px;
+  border: 1px solid #19d6c3;
+  border-radius: 8px;
+  color: #19d6c3;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.change-picture:hover {
+  background: rgba(25,214,195,.1);
+}
+
+input[type="file"] {
+  display: none;
+}
+
 .field {
-  margin-top: 17px;
+  margin-bottom: 20px;
 }
 
 .field label {
   display: block;
-  color: #b9c6d8;
-  font-size: 13px;
-  margin-bottom: 8px;
+  font-size: 14px;
+  color: #aab9c8;
+  margin-bottom: 9px;
 }
 
 .field input {
   width: 100%;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #344861;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #30475b;
   background: #08111f;
   color: #fff;
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
 }
 
 .field input:focus {
-  border-color: #20d6b1;
+  border-color: #19d6c3;
 }
 
 .field input[readonly] {
-  opacity: .7;
+  color: #aab9c8;
+  cursor: not-allowed;
 }
 
-.primary-button {
+.save-button {
   width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  border: 0;
-  border-radius: 9px;
-  background: #20d6b1;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #19d6c3;
   color: #08111f;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
 
-.secondary-button {
-  padding: 11px 15px;
-  border: 1px solid #20d6b1;
-  border-radius: 8px;
-  background: transparent;
-  color: #20d6b1;
-  cursor: pointer;
-  font-size: 13px;
+.save-button:hover {
+  background: #20d6b1;
 }
 
-.status-message {
-  display: none;
-  padding: 12px;
+#status {
   margin-top: 15px;
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.6;
-  background: #153c32;
-  color: #55d6a0;
-}
-
-.status-message.error {
-  background: #401e29;
-  color: #ffb1b1;
+  font-size: 14px;
+  text-align: center;
+  color: #19d6c3;
 }
 
 #authLoading, #authError {
@@ -160,26 +169,11 @@ body {
   padding: 70px 20px;
 }
 
-#authError {
-  display: none;
-  color: #ffb1b1;
-}
-
-#authError a {
-  color: #20d6b1;
-}
+#authLoading { color: #19d6c3; }
+#authError { display: none; color: #ff7777; }
+#authError a { color: #19d6c3; }
 
 [hidden] { display: none !important; }
-
-@media(max-width:480px) {
-  .details-main {
-    padding: 20px 16px 40px;
-  }
-
-  .details-card {
-    padding: 17px;
-  }
-}
 </style>
 </head>
 
@@ -192,31 +186,32 @@ body {
   <a href="login.html">Go to Login</a>
 </div>
 
-<main class="details-main" id="detailsContent" hidden>
+<main class="details-page" id="detailsContent" hidden>
 
-  <a href="profile.html" class="back-link" aria-label="Back to profile">←</a>
+  <a href="profile.html" class="back-link">
+    <svg viewBox="0 0 24 24">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    Back to Profile
+  </a>
 
-  <section class="details-heading">
-    <h1>Profile Details</h1>
-    <p class="muted">
-      Manage your profile picture and personal information.
-    </p>
-  </section>
+  <h1>Profile Details</h1>
 
   <section class="details-card">
     <h2>Profile Picture</h2>
-    <p class="muted">Choose a picture for your Cardonior profile.</p>
 
-    <div class="photo-area">
-      <div class="photo-preview" id="photoPreview">C</div>
+    <div class="picture-area">
+      <div class="profile-preview" id="picturePreview">C</div>
 
-      <div>
-        <input type="file" id="photoInput" accept="image/*" hidden>
+      <label for="pictureInput" class="change-picture">
+        Change Picture
+      </label>
 
-        <button class="secondary-button" type="button" id="choosePhoto">
-          Change Picture
-        </button>
-      </div>
+      <input
+        type="file"
+        id="pictureInput"
+        accept="image/*"
+      >
     </div>
   </section>
 
@@ -228,19 +223,25 @@ body {
       <input
         type="text"
         id="fullName"
-        placeholder="Enter your full name">
+        placeholder="Enter your full name"
+        maxlength="80"
+      >
     </div>
 
     <div class="field">
-      <label for="email">Email Address</label>
-      <input type="email" id="email" readonly>
+      <label for="emailAddress">Email Address</label>
+      <input
+        type="email"
+        id="emailAddress"
+        readonly
+      >
     </div>
 
-    <button class="primary-button" type="button" id="saveProfile">
+    <button class="save-button" id="saveButton">
       Save Changes
     </button>
 
-    <div class="status-message" id="profileMessage"></div>
+    <p id="status" role="status"></p>
   </section>
 
 </main>
@@ -272,19 +273,24 @@ const auth = getAuth(app);
 const loading = document.getElementById("authLoading");
 const errorBox = document.getElementById("authError");
 const content = document.getElementById("detailsContent");
+const pictureInput = document.getElementById("pictureInput");
+const preview = document.getElementById("picturePreview");
+const nameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("emailAddress");
+const saveButton = document.getElementById("saveButton");
+const status = document.getElementById("status");
 
 let currentUser = null;
-let selectedPhoto = null;
+let selectedPicture = null;
 
-function showMessage(message, isError = false) {
-  const box = document.getElementById("profileMessage");
-  box.textContent = message;
-  box.classList.toggle("error", isError);
-  box.style.display = "block";
+function showError(message) {
+  loading.hidden = true;
+  content.hidden = true;
+  errorBox.style.display = "block";
+  document.getElementById("authErrorMessage").textContent = message;
 }
 
-function showPhoto(imageData, name) {
-  const preview = document.getElementById("photoPreview");
+function showPicture(imageData, name) {
   preview.replaceChildren();
 
   if (imageData) {
@@ -314,127 +320,120 @@ onAuthStateChanged(auth, async user => {
 
     currentUser = auth.currentUser;
 
-    document.getElementById("fullName").value =
-      currentUser.displayName || "";
+    nameInput.value = currentUser.displayName || "";
+    emailInput.value = currentUser.email || "";
 
-    document.getElementById("email").value =
-      currentUser.email || "";
-
-    const savedPhoto =
-      localStorage.getItem("cardonior_profile_photo");
-
-    showPhoto(savedPhoto || currentUser.photoURL, currentUser.displayName);
+    const picture = localStorage.getItem("cardonior_profile_photo");
+    showPicture(picture || currentUser.photoURL, currentUser.displayName);
 
     loading.hidden = true;
-    errorBox.style.display = "none";
     content.hidden = false;
 
   } catch (error) {
     console.error(error);
-    loading.hidden = true;
-    errorBox.style.display = "block";
-
-    document.getElementById("authErrorMessage").textContent =
-      "Unable to verify your account. Please log in again.";
+    showError("Unable to verify your account. Please log in again.");
   }
 });
 
-document.getElementById("choosePhoto").addEventListener("click", () => {
-  document.getElementById("photoInput").click();
-});
-
-document.getElementById("photoInput").addEventListener("change", event => {
-  const file = event.target.files[0];
+pictureInput.addEventListener("change", () => {
+  const file = pictureInput.files[0];
 
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
-    showMessage("Please choose an image file.", true);
+    status.textContent = "Please select a valid image.";
+    pictureInput.value = "";
     return;
   }
 
   if (file.size > 8 * 1024 * 1024) {
-    showMessage("Please choose an image smaller than 8 MB.", true);
+    status.textContent = "Image must be smaller than 8MB.";
+    pictureInput.value = "";
     return;
   }
 
   const reader = new FileReader();
 
   reader.onload = () => {
-    const image = new Image();
+    const img = new Image();
 
-    image.onload = () => {
+    img.onload = () => {
       const canvas = document.createElement("canvas");
       const maxSize = 500;
 
-      let width = image.width;
-      let height = image.height;
+      let width = img.width;
+      let height = img.height;
 
       if (width > height && width > maxSize) {
-        height = Math.round(height * maxSize / width);
+        height *= maxSize / width;
         width = maxSize;
       } else if (height > maxSize) {
-        width = Math.round(width * maxSize / height);
+        width *= maxSize / height;
         height = maxSize;
       }
 
       canvas.width = width;
       canvas.height = height;
 
-      const context = canvas.getContext("2d");
-      context.drawImage(image, 0, 0, width, height);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
 
-      selectedPhoto = canvas.toDataURL("image/jpeg", 0.82);
-
-      showPhoto(
-        selectedPhoto,
-        document.getElementById("fullName").value
-      );
-
-      showMessage("Picture selected. Save Changes to apply it.");
+      selectedPicture = canvas.toDataURL("image/jpeg", 0.82);
+      showPicture(selectedPicture, nameInput.value);
+      status.textContent = "Picture selected. Save your changes.";
     };
 
-    image.onerror = () => {
-      showMessage("This image could not be opened.", true);
+    img.onerror = () => {
+      status.textContent = "Unable to load this image.";
     };
 
-    image.src = reader.result;
+    img.src = reader.result;
   };
 
   reader.readAsDataURL(file);
 });
 
-document.getElementById("saveProfile").addEventListener("click", async () => {
+saveButton.addEventListener("click", async () => {
   if (!currentUser) return;
 
-  const name = document.getElementById("fullName").value.trim();
+  const name = nameInput.value.trim();
 
   if (!name) {
-    showMessage("Please enter your full name.", true);
+    status.textContent = "Please enter your full name.";
+    nameInput.focus();
     return;
   }
 
-  try {
-    await updateProfile(currentUser, { displayName: name });
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+  status.textContent = "";
 
-    if (selectedPhoto) {
-      localStorage.setItem("cardonior_profile_photo", selectedPhoto);
+  try {
+    await updateProfile(currentUser, {
+      displayName: name
+    });
+
+    if (selectedPicture) {
+      localStorage.setItem("cardonior_profile_photo", selectedPicture);
     }
 
-    showPhoto(
-      selectedPhoto ||
+    showPicture(
+      selectedPicture ||
       localStorage.getItem("cardonior_profile_photo") ||
       currentUser.photoURL,
       name
     );
 
-    selectedPhoto = null;
-
-    showMessage("Your profile details have been saved.");
+    selectedPicture = null;
+    status.textContent = "Profile updated successfully.";
 
   } catch (error) {
     console.error(error);
-    showMessage("Unable to save your changes. Please try again.", true);
+    status.textContent = "Unable to save changes. Please try again.";
+
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "Save Changes";
   }
 });
 </script>
