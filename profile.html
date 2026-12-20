@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#08111f">
 <title>My Profile | Cardonior</title>
 <link rel="stylesheet" href="style.css">
 
@@ -12,23 +12,24 @@
 * { box-sizing: border-box; }
 
 body {
-  background: #fff;
-  color: #111;
+  background: #08111f;
+  color: #fff;
 }
 
 .profile-page {
   max-width: 650px;
   margin: 0 auto;
   min-height: 100vh;
-  background: #fff;
-  color: #111;
+  background: #08111f;
+  color: #fff;
   padding-bottom: 40px;
 }
 
 .profile-cover {
   height: 118px;
-  background: #c9c5fa;
+  background: linear-gradient(135deg, #102b40, #123d50);
   position: relative;
+  border-bottom: 1px solid rgba(25,214,195,.2);
 }
 
 .profile-avatar {
@@ -36,16 +37,16 @@ body {
   width: 186px;
   height: 186px;
   border-radius: 50%;
-  border: 4px solid #fff;
-  background: #eee;
+  border: 4px solid #08111f;
+  background: #123344;
   left: 50%;
   bottom: -66px;
   transform: translateX(-50%);
   overflow: hidden;
-  box-shadow: 0 5px 18px rgba(0,0,0,.16);
+  box-shadow: 0 5px 22px rgba(0,0,0,.4);
   display: grid;
   place-items: center;
-  color: #203d5e;
+  color: #19d6c3;
   font-size: 58px;
   font-weight: 700;
 }
@@ -63,7 +64,7 @@ body {
 
 .profile-identity h1 {
   font-size: 36px;
-  color: #111;
+  color: #fff;
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -78,18 +79,18 @@ body {
 }
 
 .email-label {
-  color: #888;
+  color: #9aabbc;
   flex-shrink: 0;
 }
 
 .email-value {
-  color: #111;
+  color: #fff;
   overflow-wrap: anywhere;
   text-align: right;
 }
 
 .profile-options {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid rgba(255,255,255,.12);
   padding: 0 30px;
 }
 
@@ -98,10 +99,11 @@ body {
   display: flex;
   align-items: center;
   gap: 24px;
-  border-bottom: 1px solid #ddd;
-  color: #111;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  color: #fff;
   text-decoration: none;
   font-size: 19px;
+  transition: color .2s ease;
 }
 
 .option-icon {
@@ -110,6 +112,7 @@ body {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  color: #19d6c3;
 }
 
 .option-icon svg {
@@ -123,7 +126,7 @@ body {
 }
 
 .profile-option:hover {
-  color: #159f8d;
+  color: #19d6c3;
 }
 
 #authLoading, #authError {
@@ -131,13 +134,17 @@ body {
   padding: 70px 20px;
 }
 
+#authLoading {
+  color: #19d6c3;
+}
+
 #authError {
   display: none;
-  color: #b42318;
+  color: #ff7777;
 }
 
 #authError a {
-  color: #159f8d;
+  color: #19d6c3;
 }
 
 [hidden] { display: none !important; }
