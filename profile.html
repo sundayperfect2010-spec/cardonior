@@ -9,251 +9,243 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-.page-heading{padding:32px 0 20px}
-
-.profile-hero{
-  background:linear-gradient(120deg,#123d49,#10233b 65%,#183c55);
-  border-radius:18px;
-  padding:25px;
-  margin:20px 0;
+.profile-main {
+  padding-bottom: 35px;
 }
 
-.profile-top{
-  display:flex;
-  align-items:center;
-  gap:17px;
+.page-heading {
+  padding: 32px 0 20px;
 }
 
-.avatar{
-  width:82px;
-  height:82px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#203d5e;
-  border:2px solid #20d6b1;
-  font-size:32px;
-  flex-shrink:0;
-  overflow:hidden;
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
+.profile-hero {
+  background: linear-gradient(120deg,#123d49,#10233b 65%,#183c55);
+  border: 1px solid #267f91;
+  border-radius: 18px;
+  padding: 25px;
+  margin: 20px 0;
 }
 
-.profile-hero p{margin-top:7px}
-
-.account-label{
-  display:inline-block;
-  background:#153c32;
-  color:#55d6a0;
-  padding:6px 11px;
-  border-radius:20px;
-  font-size:11px;
-  margin-top:14px;
+.profile-top {
+  display: flex;
+  align-items: center;
+  gap: 17px;
 }
 
-.profile-card{
-  background:#101d30;
-  border:1px solid #263951;
-  padding:21px;
-  border-radius:15px;
-  margin:18px 0;
+.avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #203d5e;
+  border: 2px solid #20d6b1;
+  font-size: 32px;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
-.profile-card h2{margin-bottom:7px}
-
-.muted{
-  color:#94a3b8;
-  font-size:13px;
-  line-height:1.6;
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.profile-form label{
-  display:block;
-  color:#b9c6d8;
-  font-size:13px;
-  margin:15px 0 7px;
+.profile-hero p {
+  margin-top: 7px;
 }
 
-.profile-form input{
-  width:100%;
-  padding:14px;
-  border-radius:9px;
-  border:1px solid #35445a;
-  background:#08111f;
-  color:white;
-  font-size:15px;
-  box-sizing:border-box;
+.account-label {
+  display: inline-block;
+  background: #153c32;
+  color: #55d6a0;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-top: 14px;
 }
 
-.profile-form input[readonly]{
-  opacity:.75;
-  cursor:not-allowed;
+.profile-card {
+  background: #101d30;
+  border: 1px solid #263951;
+  padding: 21px;
+  border-radius: 15px;
+  margin: 18px 0;
 }
 
-.profile-button{
-  width:100%;
-  padding:14px;
-  margin-top:20px;
-  border:0;
-  border-radius:9px;
-  background:#20d6b1;
-  color:#071810;
-  font-weight:bold;
-  cursor:pointer;
+.profile-card h2 {
+  margin-bottom: 7px;
 }
 
-.profile-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
+.profile-info {
+  display: grid;
+  gap: 15px;
+  margin-top: 20px;
 }
 
-.upload-button{
-  display:inline-block;
-  padding:10px 14px;
-  margin-top:12px;
-  border-radius:8px;
-  background:#263c58;
-  border:1px solid #456486;
-  color:white;
-  font-size:13px;
-  cursor:pointer;
+.info-item {
+  padding: 14px;
+  background: #08111f;
+  border: 1px solid #263951;
+  border-radius: 10px;
 }
 
-#photoInput{display:none}
-
-.profile-message{
-  margin-top:13px;
-  color:#20d6b1;
-  font-size:13px;
-  line-height:1.6;
+.info-item span {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-bottom: 6px;
 }
 
-.profile-links{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:17px;
+.info-item strong {
+  display: block;
+  color: white;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
-.profile-link{
-  display:block;
-  background:#08111f;
-  border:1px solid #263951;
-  border-radius:11px;
-  padding:15px;
-  color:white;
-  text-decoration:none;
-  transition:.2s;
+.profile-links {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+  margin-top: 20px;
 }
 
-.profile-link:hover{
-  border-color:#20d6b1;
-  transform:translateY(-2px);
+.profile-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 125px;
+  background: #08111f;
+  border: 1px solid #263951;
+  border-radius: 13px;
+  padding: 17px;
+  color: white;
+  text-decoration: none;
+  transition: .2s;
 }
 
-.profile-link strong{
-  display:block;
-  margin-bottom:5px;
+.profile-link:hover {
+  border-color: #20d6b1;
+  transform: translateY(-2px);
 }
 
-.profile-link small{color:#94a3b8}
-
-.logout-card{
-  background:#201b27;
-  border:1px solid #613c4a;
-  padding:21px;
-  border-radius:15px;
-  margin:28px 0 35px;
+.link-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #193c50;
+  border-radius: 11px;
+  font-size: 22px;
+  margin-bottom: 13px;
 }
 
-.logout-card h2{margin-bottom:7px}
-
-.logout-button{
-  display:block;
-  width:100%;
-  padding:14px;
-  margin-top:17px;
-  background:#a93648;
-  color:white;
-  border:0;
-  border-radius:9px;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
+.profile-link strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 6px;
 }
 
-.logout-button:disabled{
-  opacity:.6;
-  cursor:not-allowed;
+.profile-link small {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.profile-notice{
-  background:#172b43;
-  border:1px solid #344861;
-  color:#b9c6d8;
-  padding:16px;
-  border-radius:12px;
-  margin:20px 0;
-  font-size:13px;
-  line-height:1.7;
+.profile-notice {
+  background: #172b43;
+  border: 1px solid #344861;
+  color: #b9c6d8;
+  padding: 16px;
+  border-radius: 12px;
+  margin: 20px 0;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
-.profile-notice p{margin-top:6px}
-
-.profile-footer{
-  text-align:center;
-  padding:25px 15px;
-  margin-top:35px;
-  border-top:1px solid #263951;
-  color:#94a3b8;
+.profile-notice p {
+  margin-top: 6px;
 }
 
-.profile-footer h2{
-  color:white;
-  margin-bottom:7px;
+.profile-footer {
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 35px;
+  border-top: 1px solid #263951;
+  color: #94a3b8;
 }
 
-.profile-footer a{
-  color:#20d6b1;
-  text-decoration:none;
+.profile-footer h2 {
+  color: white;
+  margin-bottom: 7px;
 }
 
-.footer-creator{
-  color:#20d6b1;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-  margin:12px 0;
+.profile-footer a {
+  color: #20d6b1;
+  text-decoration: none;
 }
 
-#authLoading{
-  text-align:center;
-  padding:80px 15px;
-  color:#b9c6d8;
+.footer-creator {
+  color: #20d6b1;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  margin: 12px 0;
 }
 
-#authError{
-  display:none;
-  text-align:center;
-  padding:30px 15px;
-  color:#ffb1b1;
+#authLoading {
+  text-align: center;
+  padding: 80px 15px;
+  color: #b9c6d8;
 }
 
-#authError a{
-  color:#20d6b1;
+#authError {
+  display: none;
+  text-align: center;
+  padding: 30px 15px;
+  color: #ffb1b1;
 }
 
-[hidden]{display:none!important}
+#authError a {
+  color: #20d6b1;
+}
 
-@media(max-width:480px){
-  .profile-card{padding:16px}
-  .profile-links{grid-template-columns:1fr}
-  .profile-hero{padding:19px}
-  .profile-top{gap:13px}
+[hidden] {
+  display: none !important;
+}
+
+@media(max-width:480px) {
+  .profile-card {
+    padding: 16px;
+  }
+
+  .profile-links {
+    gap: 10px;
+  }
+
+  .profile-link {
+    min-height: 125px;
+    padding: 13px;
+  }
+
+  .profile-hero {
+    padding: 19px;
+  }
+
+  .profile-top {
+    gap: 13px;
+  }
+
+  .avatar {
+    width: 70px;
+    height: 70px;
+  }
 }
 </style>
 </head>
@@ -262,23 +254,6 @@
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
-
-  <button class="menu" id="menuButton"
-    aria-label="Open navigation" aria-expanded="false">☰</button>
-
-  <nav id="navigation" class="navigation">
-    <a href="index.html">Home</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="profile.html">Profile</a>
-    <a href="wallet.html">Wallet</a>
-    <a href="transactions.html">Transactions</a>
-    <a href="buy.html">Buy Gift Cards</a>
-    <a href="sell.html">Sell Gift Cards</a>
-    <a href="rates.html">Rates</a>
-    <a href="countries.html">Countries</a>
-    <a href="settings.html">Settings</a>
-    <a href="help.html">Help &amp; Support</a>
-  </nav>
 </header>
 
 <div id="authLoading">
@@ -292,12 +267,14 @@
   <p><a href="login.html">Go to Login</a></p>
 </div>
 
-<main class="container" id="profileContent" hidden>
+<main class="container profile-main" id="profileContent" hidden>
 
   <section class="page-heading">
-    <p class="tag">ACCOUNT SETTINGS</p>
+    <p class="tag">YOUR ACCOUNT</p>
     <h1>My Profile</h1>
-    <p class="muted">Manage your Cardonior account information.</p>
+    <p class="muted">
+      View your account information and access your account sections.
+    </p>
   </section>
 
   <section class="profile-hero">
@@ -313,136 +290,82 @@
 
     <span class="account-label">VERIFIED ACCOUNT</span>
 
-    <div>
-      <label class="upload-button" for="photoInput">
-        Change Profile Picture
-      </label>
-      <input type="file" id="photoInput"
-        accept="image/png,image/jpeg,image/webp">
-    </div>
-
-    <p class="muted" style="margin-top:10px">
-      Profile picture preview is saved on this browser.
-    </p>
   </section>
 
   <section class="profile-card">
     <h2>Profile Information</h2>
     <p class="muted">
-      Update your display name and country.
+      Your registered Cardonior account information.
     </p>
 
-    <form class="profile-form" id="profileForm">
+    <div class="profile-info">
 
-      <label for="fullName">Display Name</label>
-      <input type="text" id="fullName"
-        placeholder="Enter your display name"
-        maxlength="60" required>
+      <div class="info-item">
+        <span>Display Name</span>
+        <strong id="profileName">Loading...</strong>
+      </div>
 
-      <label for="email">Email Address</label>
-      <input type="email" id="email" readonly>
+      <div class="info-item">
+        <span>Email Address</span>
+        <strong id="profileEmail">Loading...</strong>
+      </div>
 
-      <label for="country">Country</label>
-      <input type="text" id="country"
-        placeholder="Enter your country"
-        maxlength="60">
+      <div class="info-item">
+        <span>Country</span>
+        <strong id="profileCountry">Not set</strong>
+      </div>
 
-      <button class="profile-button" type="submit"
-        id="saveButton">
-        Save Profile Changes
-      </button>
+    </div>
 
-    </form>
-
-    <p id="message" class="profile-message"
-      aria-live="polite"></p>
+    <p class="muted" style="margin-top:15px">
+      To edit your account information, open Settings.
+    </p>
   </section>
 
   <section class="profile-card">
-    <h2>Account Navigation</h2>
+
+    <h2>Account Sections</h2>
     <p class="muted">
-      Access all sections of your Cardonior account.
+      Choose a section to continue.
     </p>
 
     <div class="profile-links">
 
-      <a href="dashboard.html" class="profile-link">
-        <strong>📊 Dashboard</strong>
-        <small>View your account overview</small>
-      </a>
-
       <a href="wallet.html" class="profile-link">
-        <strong>👛 Wallet</strong>
-        <small>View your wallet page</small>
+        <div class="link-icon">👛</div>
+        <strong>Wallet</strong>
+        <small>View your wallet page.</small>
       </a>
 
       <a href="transactions.html" class="profile-link">
-        <strong>📋 Transactions</strong>
-        <small>View transaction history</small>
-      </a>
-
-      <a href="buy.html" class="profile-link">
-        <strong>🛍️ Buy Gift Cards</strong>
-        <small>Explore gift-card categories</small>
-      </a>
-
-      <a href="sell.html" class="profile-link">
-        <strong>💳 Sell Gift Cards</strong>
-        <small>Explore the selling section</small>
-      </a>
-
-      <a href="rates.html" class="profile-link">
-        <strong>📊 Gift Card Rates</strong>
-        <small>View rate information</small>
-      </a>
-
-      <a href="countries.html" class="profile-link">
-        <strong>🌍 Countries</strong>
-        <small>View supported countries</small>
+        <div class="link-icon">📋</div>
+        <strong>Transactions</strong>
+        <small>View your transaction history.</small>
       </a>
 
       <a href="settings.html" class="profile-link">
-        <strong>⚙️ Settings</strong>
-        <small>Account settings</small>
+        <div class="link-icon">⚙️</div>
+        <strong>Settings</strong>
+        <small>Edit your account and manage security.</small>
       </a>
 
       <a href="help.html" class="profile-link">
-        <strong>💬 Help &amp; Support</strong>
-        <small>Get assistance</small>
-      </a>
-
-      <a href="about.html" class="profile-link">
-        <strong>ℹ️ About Cardonior</strong>
-        <small>Learn about Cardonior</small>
+        <div class="link-icon">💬</div>
+        <strong>Help &amp; Support</strong>
+        <small>Find assistance and information.</small>
       </a>
 
     </div>
+
   </section>
 
   <section class="profile-notice">
     <strong>Account Information</strong>
     <p>
       Your login and verified email are managed by Firebase
-      Authentication. Your profile name is saved to your
-      Firebase account. Profile pictures and country preferences
-      are currently stored locally on this browser.
+      Authentication. Your profile picture and country preference
+      are stored locally on this browser.
     </p>
-  </section>
-
-  <section class="logout-card">
-    <h2>Sign Out</h2>
-    <p class="muted">
-      Sign out of your Cardonior account on this device.
-      You will need to log in again to access your account.
-    </p>
-
-    <button type="button" class="logout-button"
-      id="logoutButton">
-      Logout
-    </button>
-
-    <p id="logoutMessage" class="profile-message"
-      aria-live="polite"></p>
   </section>
 
   <footer class="profile-footer">
@@ -463,23 +386,6 @@
 
 </main>
 
-<script>
-const menuButton = document.getElementById("menuButton");
-const navigation = document.getElementById("navigation");
-
-menuButton.addEventListener("click", () => {
-  const isOpen = navigation.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-});
-
-navigation.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-  });
-});
-</script>
-
 <script type="module">
 import { initializeApp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -487,7 +393,6 @@ import { initializeApp }
 import {
   getAuth,
   onAuthStateChanged,
-  updateProfile,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -509,16 +414,6 @@ const authError = document.getElementById("authError");
 const authErrorMessage = document.getElementById("authErrorMessage");
 const profileContent = document.getElementById("profileContent");
 
-const nameInput = document.getElementById("fullName");
-const emailInput = document.getElementById("email");
-const countryInput = document.getElementById("country");
-const message = document.getElementById("message");
-const saveButton = document.getElementById("saveButton");
-const photoInput = document.getElementById("photoInput");
-const avatar = document.getElementById("avatar");
-
-let currentUser = null;
-
 function showError(text) {
   authLoading.hidden = true;
   profileContent.hidden = true;
@@ -526,7 +421,8 @@ function showError(text) {
   authErrorMessage.textContent = text;
 }
 
-function showProfilePicture(imageData) {
+function showProfilePicture(imageData, name) {
+  const avatar = document.getElementById("avatar");
   avatar.replaceChildren();
 
   if (imageData) {
@@ -535,9 +431,8 @@ function showProfilePicture(imageData) {
     image.alt = "Profile picture";
     avatar.appendChild(image);
   } else {
-    const initial = (nameInput.value.trim() || "C")
-      .charAt(0).toUpperCase();
-    avatar.textContent = initial;
+    avatar.textContent =
+      (name || "C").charAt(0).toUpperCase();
   }
 }
 
@@ -556,24 +451,29 @@ onAuthStateChanged(auth, async user => {
       return;
     }
 
-    currentUser = auth.currentUser;
+    const currentUser = auth.currentUser;
+    const displayName = currentUser.displayName || "Cardonior User";
+    const email = currentUser.email || "";
 
-    nameInput.value = currentUser.displayName || "";
-    emailInput.value = currentUser.email || "";
+    document.getElementById("welcomeName").textContent = displayName;
+    document.getElementById("accountEmail").textContent = email;
+    document.getElementById("profileName").textContent = displayName;
+    document.getElementById("profileEmail").textContent = email;
 
-    countryInput.value =
+    const country =
       localStorage.getItem("cardonior_country") || "";
 
-    document.getElementById("welcomeName").textContent =
-      currentUser.displayName || "Welcome to Cardonior";
+    document.getElementById("profileCountry").textContent =
+      country || "Not set";
 
-    document.getElementById("accountEmail").textContent =
-      currentUser.email || "";
-
+    // Use the same local profile-picture key as Settings.
     const savedPicture =
-      localStorage.getItem("cardonior_profile_picture");
+      localStorage.getItem("cardonior_profile_photo");
 
-    showProfilePicture(savedPicture);
+    showProfilePicture(
+      savedPicture || currentUser.photoURL,
+      displayName
+    );
 
     authLoading.hidden = true;
     authError.style.display = "none";
@@ -584,145 +484,6 @@ onAuthStateChanged(auth, async user => {
     showError("Unable to verify your account. Please log in again.");
   }
 });
-
-// Save profile information to Firebase
-document.getElementById("profileForm").addEventListener(
-  "submit", async event => {
-    event.preventDefault();
-
-    if (!currentUser) return;
-
-    const name = nameInput.value.trim();
-    const country = countryInput.value.trim();
-
-    if (!name) {
-      message.textContent = "Please enter your display name.";
-      return;
-    }
-
-    saveButton.disabled = true;
-    saveButton.textContent = "Saving...";
-    message.textContent = "";
-
-    try {
-      await updateProfile(currentUser, {
-        displayName: name
-      });
-
-      localStorage.setItem("cardonior_country", country);
-
-      document.getElementById("welcomeName").textContent = name;
-
-      showProfilePicture(
-        localStorage.getItem("cardonior_profile_picture")
-      );
-
-      message.textContent = "Your profile has been updated.";
-
-    } catch (error) {
-      console.error("Profile update error:", error);
-      message.textContent =
-        "Unable to save your profile. Please try again.";
-    } finally {
-      saveButton.disabled = false;
-      saveButton.textContent = "Save Profile Changes";
-    }
-  }
-);
-
-// Select and preview a profile picture.
-// The picture is stored only in this browser.
-photoInput.addEventListener("change", event => {
-  const file = event.target.files[0];
-
-  if (!file) return;
-
-  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    message.textContent = "Please choose a JPG, PNG or WebP image.";
-    photoInput.value = "";
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    message.textContent = "Please choose an image smaller than 5 MB.";
-    photoInput.value = "";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    const image = new Image();
-
-    image.onload = () => {
-      const canvas = document.createElement("canvas");
-      const maxSize = 400;
-
-      const scale = Math.min(
-        maxSize / image.width,
-        maxSize / image.height,
-        1
-      );
-
-      canvas.width = Math.round(image.width * scale);
-      canvas.height = Math.round(image.height * scale);
-
-      const context = canvas.getContext("2d");
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-      const imageData = canvas.toDataURL("image/jpeg", 0.75);
-
-      try {
-        localStorage.setItem(
-          "cardonior_profile_picture",
-          imageData
-        );
-
-        showProfilePicture(imageData);
-        message.textContent =
-          "Profile picture updated on this browser.";
-
-      } catch (error) {
-        message.textContent =
-          "Unable to save this picture in your browser.";
-      }
-    };
-
-    image.onerror = () => {
-      message.textContent = "Unable to open this image.";
-    };
-
-    image.src = reader.result;
-  };
-
-  reader.readAsDataURL(file);
-});
-
-// Real Firebase logout
-document.getElementById("logoutButton").addEventListener(
-  "click", async () => {
-    const button = document.getElementById("logoutButton");
-    const logoutMessage = document.getElementById("logoutMessage");
-
-    button.disabled = true;
-    button.textContent = "Logging out...";
-    logoutMessage.textContent = "";
-
-    try {
-      await signOut(auth);
-      window.location.replace("login.html");
-
-    } catch (error) {
-      console.error("Logout error:", error);
-
-      logoutMessage.textContent =
-        "Unable to log out. Please try again.";
-
-      button.disabled = false;
-      button.textContent = "Logout";
-    }
-  }
-);
 </script>
 
 </body>
