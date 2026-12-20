@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>Profile Details | Cardonior</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  background: #08111f;
+  color: #fff;
+}
+
+.details-main {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 25px 18px 50px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #172b43;
+  color: #20d6b1;
+  text-decoration: none;
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.details-heading h1 {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.details-card {
+  background: #101d30;
+  border: 1px solid #263951;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.details-card h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.photo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 18px 0;
+}
+
+.photo-preview {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #203d5e;
+  border: 2px solid #20d6b1;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.field {
+  margin-top: 17px;
+}
+
+.field label {
+  display: block;
+  color: #b9c6d8;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.field input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #344861;
+  background: #08111f;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: #20d6b1;
+}
+
+.field input[readonly] {
+  opacity: .7;
+}
+
+.primary-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #20d6b1;
+  color: #08111f;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary-button {
+  padding: 11px 15px;
+  border: 1px solid #20d6b1;
+  border-radius: 8px;
+  background: transparent;
+  color: #20d6b1;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.status-message {
+  display: none;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  background: #153c32;
+  color: #55d6a0;
+}
+
+.status-message.error {
+  background: #401e29;
+  color: #ffb1b1;
+}
+
+#authLoading, #authError {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+#authError {
+  display: none;
+  color: #ffb1b1;
+}
+
+#authError a {
+  color: #20d6b1;
+}
+
+[hidden] { display: none !important; }
+
+@media(max-width:480px) {
+  .details-main { padding: 20px 16px 40px; }
+  .details-card { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="authLoading">Checking your account...</div>
+
+<div id="authError">
+  <p id="authErrorMessage">Unable to verify your account.</p>
+  <a href="login.html">Go to Login</a>
+</div>
+
+<main class="details-main" id="detailsContent" hidden>
+
+  <a href="profile.html" class="back-link" aria-label="Back to profile">←</a>
+
+  <section class="details-heading">
+    <h1>Profile Details</h1>
+    <p class="muted">
+      Manage your personal information and account security.
+    </p>
+  </section>
+
+  <section class="details-card">
+    <h2>Profile Picture</h2>
+    <p class="muted">Choose a picture for your Cardonior profile.</p>
+
+    <div class="photo-area">
+      <div class="photo-preview" id="photoPreview">C</div>
+
+      <div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <button class="secondary-button" type="button" id="choosePhoto">
+          Change Picture
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="details-card">
+    <h2>Personal Information</h2>
+
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name">
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" readonly>
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <input type="text" id="country" placeholder="Enter your country">
+    </div>
+
+    <button class="primary-button" type="button" id="saveProfile">
+      Save Changes
+    </button>
+
+    <div class="status-message" id="profileMessage"></div>
+  </section>
+
+  <section class="details-card">
+    <h2>Password &amp; Security</h2>
+    <p class="muted">
+      Request a password-reset email to update your account password.
+    </p>
+
+    <button class="primary-button" type="button" id="resetPassword">
+      Reset Password
+    </button>
+
+    <div class="status-message" id="passwordMessage"></div>
+  </section>
+
+</main>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut,
+  updateProfile,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+  authDomain: "cardonior-a7552.firebaseapp.com",
+  projectId: "cardonior-a7552",
+  storageBucket: "cardonior-a7552.firebasestorage.app",
+  messagingSenderId: "65699987413",
+  appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+  measurementId: "G-PQ1GR8XCC9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const loading = document.getElementById("authLoading");
+const errorBox = document.getElementById("authError");
+const content = document.getElementById("detailsContent");
+
+let currentUser = null;
+let selectedPhoto = null;
+
+function showMessage(id, message, isError = false) {
+  const box = document.getElementById(id);
+  box.textContent = message;
+  box.classList.toggle("error", isError);
+  box.style.display = "block";
+}
+
+function showPhoto(imageData, name) {
+  const preview = document.getElementById("photoPreview");
+  preview.replaceChildren();
+
+  if (imageData) {
+    const img = document.createElement("img");
+    img.src = imageData;
+    img.alt = "Profile picture";
+    preview.appendChild(img);
+  } else {
+    preview.textContent = (name || "C").charAt(0).toUpperCase();
+  }
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  try {
+    await user.reload();
+
+    if (!auth.currentUser.emailVerified) {
+      await signOut(auth);
+      window.location.replace("login.html");
+      return;
+    }
+
+    currentUser = auth.currentUser;
+
+    document.getElementById("fullName").value =
+      currentUser.displayName || "";
+
+    document.getElementById("email").value =
+      currentUser.email || "";
+
+    document.getElementById("country").value =
+      localStorage.getItem("cardonior_country") || "";
+
+    const savedPhoto =
+      localStorage.getItem("cardonior_profile_photo");
+
+    showPhoto(savedPhoto || currentUser.photoURL, currentUser.displayName);
+
+    loading.hidden = true;
+    errorBox.style.display = "none";
+    content.hidden = false;
+
+  } catch (error) {
+    console.error(error);
+    loading.hidden = true;
+    errorBox.style.display = "block";
+    document.getElementById("authErrorMessage").textContent =
+      "Unable to verify your account. Please log in again.";
+  }
+});
+
+document.getElementById("choosePhoto").addEventListener("click", () => {
+  document.getElementById("photoInput").click();
+});
+
+document.getElementById("photoInput").addEventListener("change", event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    showMessage("profileMessage", "Please choose an image file.", true);
+    return;
+  }
+
+  if (file.size > 8 * 1024 * 1024) {
+    showMessage("profileMessage", "Please choose an image smaller than 8 MB.", true);
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const image = new Image();
+
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      const maxSize = 500;
+
+      let width = image.width;
+      let height = image.height;
+
+      if (width > height && width > maxSize) {
+        height = Math.round(height * maxSize / width);
+        width = maxSize;
+      } else if (height > maxSize) {
+        width = Math.round(width * maxSize / height);
+        height = maxSize;
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, width, height);
+
+      selectedPhoto = canvas.toDataURL("image/jpeg", 0.82);
+      showPhoto(selectedPhoto, document.getElementById("fullName").value);
+
+      showMessage(
+        "profileMessage",
+        "Picture selected. Save Changes to apply it."
+      );
+    };
+
+    image.onerror = () => {
+      showMessage("profileMessage", "This image could not be opened.", true);
+    };
+
+    image.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("saveProfile").addEventListener("click", async () => {
+  if (!currentUser) return;
+
+  const name = document.getElementById("fullName").value.trim();
+  const country = document.getElementById("country").value.trim();
+
+  if (!name) {
+    showMessage("profileMessage", "Please enter your full name.", true);
+    return;
+  }
+
+  try {
+    await updateProfile(currentUser, { displayName: name });
+
+    if (selectedPhoto) {
+      localStorage.setItem("cardonior_profile_photo", selectedPhoto);
+    }
+
+    if (country) {
+      localStorage.setItem("cardonior_country", country);
+    } else {
+      localStorage.removeItem("cardonior_country");
+    }
+
+    showPhoto(
+      selectedPhoto || localStorage.getItem("cardonior_profile_photo")
+        || currentUser.photoURL,
+      name
+    );
+
+    selectedPhoto = null;
+
+    showMessage("profileMessage", "Your profile details have been saved.");
+
+  } catch (error) {
+    console.error(error);
+    showMessage(
+      "profileMessage",
+      "Unable to save your changes. Please try again.",
+      true
+    );
+  }
+});
+
+document.getElementById("resetPassword").addEventListener("click", async () => {
+  if (!currentUser || !currentUser.email) return;
+
+  try {
+    await sendPasswordResetEmail(auth, currentUser.email);
+
+    showMessage(
+      "passwordMessage",
+      "Password reset instructions have been sent to your email."
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(
+      "passwordMessage",
+      "Unable to send the password reset email. Please try again.",
+      true
+    );
+  }
+});
+</script>
+
+</body>
+</html>
