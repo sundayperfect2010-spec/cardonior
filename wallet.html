@@ -43,6 +43,42 @@
   font-size:11px;
   margin-top:20px;
 }
+
+.balance-display{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.balance-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:27px;
+  height:27px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#aebed1;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.balance-toggle svg{
+  width:18px;
+  height:18px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.balance-toggle:focus-visible{
+  outline:2px solid #65f5d5;
+  border-radius:4px;
+}
+
 .wallet-section{margin:28px 0}
 .wallet-grid{
   display:grid;
@@ -86,6 +122,7 @@
 .info-row:last-child{border-bottom:0}
 .info-row span:first-child{color:#94a3b8}
 .info-row strong{text-align:right}
+.info-row .balance-display{justify-content:flex-end}
 .wallet-empty{
   text-align:center;
   padding:25px 10px;
@@ -143,7 +180,33 @@
 
 <section class="wallet-hero">
   <p class="wallet-label">AVAILABLE DEMONSTRATION BALANCE</p>
-  <div class="wallet-balance">₦0.00</div>
+
+  <div class="balance-display">
+    <div class="wallet-balance"
+      data-balance-value="₦0.00"
+      data-balance-mask="••••••">₦0.00</div>
+
+    <button type="button"
+      class="balance-toggle"
+      data-balance-toggle
+      aria-label="Hide balance"
+      aria-pressed="false"
+      title="Hide balance">
+
+      <svg data-eye-open viewBox="0 0 24 24">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+
+      <svg data-eye-closed viewBox="0 0 24 24" hidden>
+        <path d="m3 3 18 18"/>
+        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+        <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3 3.8"/>
+        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.3 0 2.5-.3 3.5-.7"/>
+      </svg>
+    </button>
+  </div>
+
   <p class="wallet-currency">Nigerian Naira · NGN</p>
   <span class="wallet-status">DEMO WALLET</span>
 </section>
@@ -185,7 +248,11 @@
 
   <div class="info-row">
     <span>Available balance</span>
-    <strong>₦0.00</strong>
+
+    <div class="balance-display">
+      <strong data-balance-value="₦0.00"
+        data-balance-mask="••••••">₦0.00</strong>
+    </div>
   </div>
 
   <div class="info-row">
@@ -241,6 +308,47 @@ menuButton.addEventListener("click",()=>{
   const isOpen=navigation.classList.toggle("open");
   menuButton.setAttribute("aria-expanded",String(isOpen));
 });
+
+const BALANCE_VISIBILITY_KEY="cardonior_balance_visible";
+
+function isBalanceVisible(){
+  return localStorage.getItem(BALANCE_VISIBILITY_KEY)!=="false";
+}
+
+function updateBalanceVisibility(){
+  const visible=isBalanceVisible();
+
+  document.querySelectorAll("[data-balance-value]").forEach(balance=>{
+    balance.textContent=visible
+      ? balance.dataset.balanceValue
+      : balance.dataset.balanceMask;
+  });
+
+  document.querySelectorAll("[data-balance-toggle]").forEach(button=>{
+    const openEye=button.querySelector("[data-eye-open]");
+    const closedEye=button.querySelector("[data-eye-closed]");
+
+    openEye.hidden=!visible;
+    closedEye.hidden=visible;
+
+    button.setAttribute("aria-label",
+      visible?"Hide balance":"Show balance");
+    button.setAttribute("aria-pressed",String(!visible));
+    button.title=visible?"Hide balance":"Show balance";
+  });
+}
+
+document.querySelectorAll("[data-balance-toggle]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    localStorage.setItem(
+      BALANCE_VISIBILITY_KEY,
+      String(!isBalanceVisible())
+    );
+    updateBalanceVisibility();
+  });
+});
+
+updateBalanceVisibility();
 </script>
 
 </body>
