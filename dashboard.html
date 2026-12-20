@@ -28,7 +28,7 @@
       display: none !important;
     }
 
-    /* MENU SIDEBAR */
+    /* MENU */
 
     .sidebar-backdrop {
       position: fixed;
@@ -69,7 +69,8 @@
       margin: 8px 0 55px;
     }
 
-    .brand span {
+    .brand span,
+    .footer-brand span {
       color: #20d6d1;
     }
 
@@ -176,10 +177,33 @@
       gap: 12px;
       text-decoration: none;
       font-weight: bold;
+      min-width: 0;
     }
 
     .top-profile-name {
       overflow-wrap: anywhere;
+    }
+
+    .top-avatar {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+      border: 2px solid #20d6d1;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #173957;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .top-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .top-arrow {
@@ -445,88 +469,39 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-width: 260px;
+      min-width: 290px;
       padding: 15px;
     }
 
     .gift-card {
-      width: 105px;
-      height: 145px;
+      width: 112px;
+      height: 150px;
+      flex-shrink: 0;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      font-weight: bold;
-      font-size: 15px;
-      padding: 8px;
+      overflow: hidden;
       box-shadow: 0 8px 20px rgba(0,0,0,.4);
-      position: relative;
+    }
+
+    .gift-card svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .gift-card.google {
-      background: linear-gradient(145deg,#13d8dd,#0873b8);
       transform: rotate(-9deg);
-      color: white;
     }
 
     .gift-card.amazon {
-      background: linear-gradient(145deg,#18212c,#02060c);
-      font-size: 17px;
       transform: rotate(1deg);
       z-index: 1;
-      color: white;
     }
 
     .gift-card.playstation {
-      background: linear-gradient(145deg,#245dca,#072a79);
       transform: rotate(9deg);
-      color: white;
-    }
-
-    .gift-card .card-symbol {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
-
-    .gift-card small {
-      font-size: 10px;
-      font-weight: normal;
-      margin-top: 7px;
-    }
-
-    /* SETTINGS */
-
-    .settings-panel {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .settings-information {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .settings-icon {
-      font-size: 37px;
-      color: #20d6d1;
-    }
-
-    .settings-information h2 {
-      margin: 0 0 7px;
-      font-size: 20px;
-    }
-
-    .settings-information p {
-      margin: 0;
-      color: #b9cde1;
-      font-size: 14px;
-      line-height: 1.5;
     }
 
     /* FOOTER */
@@ -548,11 +523,6 @@
       font-weight: bold;
     }
 
-    .footer-brand span,
-    .footer-powered strong {
-      color: #20d6d1;
-    }
-
     .dashboard-footer p {
       color: #9fb5cc;
       font-size: 13px;
@@ -562,6 +532,10 @@
     .footer-powered {
       color: #b9cde1;
       font-size: 14px;
+    }
+
+    .footer-powered strong {
+      color: #20d6d1;
     }
 
     /* AUTHENTICATION */
@@ -609,6 +583,13 @@
 
       .top-profile {
         font-size: 13px;
+        gap: 8px;
+      }
+
+      .top-avatar {
+        width: 37px;
+        height: 37px;
+        font-size: 14px;
       }
 
       .dashboard-main {
@@ -664,16 +645,12 @@
 
       .gift-card-art {
         min-width: 100%;
+        gap: 5px;
       }
 
       .gift-card {
         width: 88px;
         height: 120px;
-        font-size: 12px;
-      }
-
-      .gift-card .card-symbol {
-        font-size: 25px;
       }
 
       .marketplace-buttons {
@@ -684,20 +661,12 @@
         width: 100%;
       }
 
-      .settings-panel .outline-button {
-        width: 100%;
-      }
-
       .dashboard-footer {
         padding: 22px 16px;
       }
     }
 
     @media(max-width:380px) {
-      .welcome-banner {
-        align-items: center;
-      }
-
       .welcome-text h1 {
         font-size: 17px;
       }
@@ -711,7 +680,12 @@
       }
 
       .top-profile {
-        gap: 7px;
+        gap: 6px;
+      }
+
+      .gift-card {
+        width: 78px;
+        height: 108px;
       }
     }
   </style>
@@ -729,8 +703,6 @@
 </div>
 
 <div class="dashboard-layout" id="dashboardContent" hidden>
-
-  <!-- MENU BACKDROP -->
 
   <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
@@ -786,8 +758,6 @@
 
   <div class="main-area">
 
-    <!-- TOP HEADER -->
-
     <header class="topbar">
 
       <button
@@ -803,9 +773,16 @@
         <span></span>
       </button>
 
+      <!-- PROFILE LINK -->
+
       <a href="profile.html" class="top-profile">
+
+        <div class="top-avatar" id="topAvatar">C</div>
+
         <span class="top-profile-name" id="topProfileName">Member</span>
+
         <span class="top-arrow">⌄</span>
+
       </a>
 
     </header>
@@ -824,7 +801,7 @@
           </p>
         </div>
 
-        <!-- GLOBE ARTWORK -->
+        <!-- GLOBE ILLUSTRATION -->
 
         <div class="globe-art" aria-hidden="true">
           <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
@@ -865,11 +842,6 @@
             <ellipse cx="150" cy="120" rx="137" ry="34"
               transform="rotate(-25 150 120)"
               fill="none" stroke="url(#globeLine)" stroke-width="3"/>
-
-            <ellipse cx="150" cy="120" rx="137" ry="34"
-              transform="rotate(-25 150 120)"
-              fill="none" stroke="#c7f7ff" stroke-opacity=".5"
-              stroke-width="1"/>
 
             <circle cx="272" cy="62" r="4" fill="#7ceaff"/>
             <circle cx="35" cy="178" r="3" fill="#20d6d1"/>
@@ -981,52 +953,73 @@
 
         </div>
 
-        <!-- GIFT CARD ARTWORK -->
+        <!-- GOOGLE PLAY, AMAZON AND PLAYSTATION CARD ARTWORK -->
 
-        <div class="gift-card-art" aria-label="Gift card artwork">
+        <div class="gift-card-art" aria-label="Gift card illustrations">
 
           <div class="gift-card google">
-            <span class="card-symbol">▶</span>
-            Google
-            <small>PLAY</small>
+            <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="googleBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#18dce0"/>
+                  <stop offset="1" stop-color="#0871bc"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="160" rx="12" fill="url(#googleBg)"/>
+              <path d="M40 38L40 82L79 60Z" fill="#fff"/>
+              <path d="M40 38L59 58L79 60Z" fill="#fbbc04"/>
+              <path d="M40 82L59 62L79 60Z" fill="#34a853"/>
+              <path d="M40 38L59 58L40 82Z" fill="#4285f4"/>
+              <text x="60" y="111" text-anchor="middle"
+                font-size="13" font-weight="bold" fill="white">Google</text>
+              <text x="60" y="128" text-anchor="middle"
+                font-size="13" font-weight="bold" fill="white">Play</text>
+            </svg>
           </div>
 
           <div class="gift-card amazon">
-            <span class="card-symbol">a</span>
-            amazon
-            <small>GIFT CARD</small>
+            <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="amazonBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#202a38"/>
+                  <stop offset="1" stop-color="#02060c"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="160" rx="12" fill="url(#amazonBg)"/>
+              <text x="60" y="77" text-anchor="middle"
+                font-size="23" font-weight="bold" fill="white">amazon</text>
+              <path d="M28 86Q60 109 92 86"
+                fill="none" stroke="#ffae36" stroke-width="4"
+                stroke-linecap="round"/>
+              <path d="M84 82L94 86L86 93"
+                fill="none" stroke="#ffae36" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="60" y="126" text-anchor="middle"
+                font-size="10" letter-spacing="2" fill="#dce7f3">GIFT CARD</text>
+            </svg>
           </div>
 
           <div class="gift-card playstation">
-            <span class="card-symbol">P</span>
-            PLAY
-            <small>STATION</small>
+            <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="psBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#3478ed"/>
+                  <stop offset="1" stop-color="#07266e"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="160" rx="12" fill="url(#psBg)"/>
+              <path d="M48 31L69 38C78 41 82 47 82 57V88L64 82V51C64 47 62 44 58 43L48 40Z"
+                fill="white"/>
+              <path d="M48 42L48 98L36 94V45Z" fill="#d9eaff"/>
+              <path d="M48 98L77 108C82 110 87 107 87 103C87 100 84 98 80 96L65 90"
+                fill="none" stroke="white" stroke-width="5"
+                stroke-linecap="round"/>
+              <text x="60" y="129" text-anchor="middle"
+                font-size="11" font-weight="bold" fill="white">PLAYSTATION</text>
+            </svg>
           </div>
 
         </div>
-
-      </section>
-
-      <!-- ACCOUNT SETTINGS -->
-
-      <section class="panel settings-panel">
-
-        <div class="settings-information">
-
-          <div class="settings-icon">⚙</div>
-
-          <div>
-            <h2>Account Settings</h2>
-            <p>
-              Manage your account settings and preferences.
-            </p>
-          </div>
-
-        </div>
-
-        <a href="settings.html" class="outline-button">
-          Go to Settings →
-        </a>
 
       </section>
 
@@ -1177,6 +1170,24 @@
     authErrorMessage.textContent = message;
   }
 
+  // PROFILE PICTURE IN TOP RIGHT ONLY
+
+  function setTopAvatar(element, picture, name) {
+    if (picture) {
+      const image = document.createElement("img");
+      image.src = picture;
+      image.alt = "Profile picture";
+
+      image.onerror = () => {
+        element.textContent = name.charAt(0).toUpperCase();
+      };
+
+      element.replaceChildren(image);
+    } else {
+      element.textContent = name.charAt(0).toUpperCase();
+    }
+  }
+
   onAuthStateChanged(auth, async user => {
 
     if (!user) {
@@ -1195,11 +1206,23 @@
 
       const displayName = user.displayName || "Cardonior User";
 
+      const savedPicture = localStorage.getItem(
+        "cardonior_profile_photo"
+      );
+
+      const picture = savedPicture || user.photoURL || "";
+
       document.getElementById("welcomeName").textContent =
         displayName + "!";
 
       document.getElementById("topProfileName").textContent =
         displayName;
+
+      setTopAvatar(
+        document.getElementById("topAvatar"),
+        picture,
+        displayName
+      );
 
       authLoading.hidden = true;
       authError.style.display = "none";
