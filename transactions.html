@@ -9,100 +9,126 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-.page-heading{padding:32px 0 20px}
+*{box-sizing:border-box}
 
-.transaction-hero{
-  background:linear-gradient(120deg,#123d49,#10233b 65%,#183c55);
-  border-radius:18px;
-  padding:25px;
-  margin:20px 0;
-}
-.transaction-hero p{margin-top:8px}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
-  margin:22px 0;
-}
-.stat{
-  background:#101d30;
-  border:1px solid #263951;
-  border-radius:14px;
-  padding:18px;
-}
-.stat p{color:#94a3b8;font-size:13px}
-.stat h2{font-size:27px;margin-top:8px;color:#20d6b1}
-
-.transaction-panel{
-  background:#101d30;
-  border:1px solid #263951;
-  border-radius:15px;
-  padding:20px;
-  margin:20px 0;
-}
-.transaction-panel h2{margin-bottom:8px}
-.transaction-panel>p{font-size:13px;color:#94a3b8}
-
-.filters{
-  display:grid;
-  gap:13px;
-  margin-top:17px;
-}
-.filters label{
-  display:block;
-  color:#b9c6d8;
-  font-size:13px;
-  margin-bottom:6px;
-}
-.filters input,.filters select{
-  width:100%;
-  padding:13px;
+body{
   background:#08111f;
-  color:white;
-  border:1px solid #35445a;
-  border-radius:9px;
-  font-size:14px;
+  color:#fff;
 }
 
-.empty{
+.page-heading{
+  padding:32px 0 20px;
+}
+
+.transaction-tabs{
+  display:flex;
+  gap:0;
+  border-bottom:1px solid #263951;
+  margin:20px 0 25px;
+  overflow-x:auto;
+}
+
+.transaction-tab{
+  flex:1;
+  min-width:100px;
+  padding:17px 12px;
+  border:0;
+  border-bottom:3px solid transparent;
+  background:transparent;
+  color:#94a3b8;
+  font-size:15px;
+  font-weight:500;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.2s;
+}
+
+.transaction-tab.active{
+  color:#20d6d1;
+  border-bottom-color:#20d6d1;
+  font-weight:700;
+}
+
+.transaction-tab:focus-visible{
+  outline:2px solid #20d6d1;
+  outline-offset:-3px;
+}
+
+.feature-card{
+  max-width:600px;
+  margin:25px auto 50px;
+  padding:40px 24px;
   text-align:center;
   background:#101d30;
   border:1px solid #263951;
-  border-radius:15px;
-  padding:38px 18px;
-  margin:20px 0;
+  border-radius:19px;
 }
-.empty-icon{font-size:38px;margin-bottom:12px}
-.empty p{color:#94a3b8;margin:10px 0 18px;font-size:13px}
-.empty a{color:#20d6b1;font-weight:bold}
 
-.transaction-notice{
+.feature-icon{
+  width:75px;
+  height:75px;
+  margin:0 auto 22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:20px;
+  color:#20d6d1;
+  background:rgba(32,214,209,.12);
+}
+
+.feature-icon svg{
+  width:37px;
+  height:37px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.feature-card h2{
+  font-size:23px;
+  margin-bottom:13px;
+}
+
+.feature-card p{
+  color:#94a3b8;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.feature-status{
+  display:inline-block;
+  margin-top:22px;
+  padding:9px 15px;
+  border-radius:20px;
+  color:#f4d28b;
   background:#302719;
   border:1px solid #765d2c;
-  color:#f4d28b;
-  padding:16px;
-  border-radius:12px;
-  margin:22px 0;
-  font-size:13px;
-}
-.transaction-notice p{margin-top:7px;line-height:1.6}
-
-.filter-status{
-  color:#20d6b1;
   font-size:12px;
-  margin-top:12px;
 }
 
-@media(min-width:650px){
-  .stats{grid-template-columns:repeat(4,1fr)}
-  .filters{grid-template-columns:2fr 1fr 1fr;align-items:end}
+.auth-message{
+  max-width:600px;
+  margin:20px auto;
+  padding:25px;
+  background:#101d30;
+  border:1px solid #263951;
+  border-radius:15px;
+  text-align:center;
+  color:#cbd5e1;
+  line-height:1.7;
 }
+
 @media(max-width:480px){
-  .transaction-hero{padding:20px}
-  .stat{padding:14px}
-  .stat h2{font-size:23px}
-  .transaction-panel{padding:16px}
+  .feature-card{
+    padding:32px 20px;
+  }
+
+  .transaction-tab{
+    font-size:14px;
+    padding:15px 8px;
+  }
 }
 </style>
 </head>
@@ -130,96 +156,110 @@
 
 <main class="container">
 
-<section class="page-heading">
-  <p class="tag">MY ACCOUNT</p>
-  <h1>Transaction History</h1>
-  <p>View and keep track of your transaction activity.</p>
-</section>
+  <section class="page-heading">
+    <p class="tag">MY ACCOUNT</p>
+    <h1>Transactions</h1>
+    <p class="muted">Manage and view your transaction activities.</p>
+  </section>
 
-<section class="transaction-hero">
-  <p class="muted">TRANSACTION OVERVIEW</p>
-  <h2>Your Activity</h2>
-  <p>All your transaction records will be displayed here.</p>
-</section>
+  <div class="transaction-tabs" role="tablist"
+    aria-label="Transaction categories">
 
-<section class="stats">
-  <div class="stat">
-    <p>Total Transactions</p>
-    <h2>0</h2>
+    <button class="transaction-tab active"
+      id="incomeTab"
+      type="button"
+      role="tab"
+      aria-selected="true"
+      aria-controls="incomePanel">
+      Income
+    </button>
+
+    <button class="transaction-tab"
+      id="withdrawalTab"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls="withdrawalPanel">
+      Withdrawal
+    </button>
+
+    <button class="transaction-tab"
+      id="depositTab"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      aria-controls="depositPanel">
+      Deposit
+    </button>
+
   </div>
 
-  <div class="stat">
-    <p>Completed</p>
-    <h2>0</h2>
-  </div>
+  <!-- INCOME SECTION -->
+  <section class="feature-card"
+    id="incomePanel"
+    role="tabpanel"
+    aria-labelledby="incomeTab">
 
-  <div class="stat">
-    <p>Pending</p>
-    <h2>0</h2>
-  </div>
-
-  <div class="stat">
-    <p>Cancelled</p>
-    <h2>0</h2>
-  </div>
-</section>
-
-<section class="transaction-panel">
-  <h2>Find Transactions</h2>
-  <p>Search and filter your transaction history.</p>
-
-  <div class="filters">
-    <div>
-      <label for="search">Search</label>
-      <input type="search" id="search"
-        placeholder="Search transactions...">
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3v18"/>
+        <path d="m7 8 5-5 5 5"/>
+        <path d="M4 14h16"/>
+      </svg>
     </div>
 
-    <div>
-      <label for="type">Transaction Type</label>
-      <select id="type">
-        <option value="all">All types</option>
-        <option value="buy">Buy Gift Card</option>
-        <option value="sell">Sell Gift Card</option>
-      </select>
+    <h2>Not Available Yet</h2>
+    <p>This feature is currently in development.</p>
+
+    <span class="feature-status">Coming Soon</span>
+
+  </section>
+
+  <!-- WITHDRAWAL SECTION -->
+  <section class="feature-card"
+    id="withdrawalPanel"
+    role="tabpanel"
+    aria-labelledby="withdrawalTab"
+    hidden>
+
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21V9"/>
+        <path d="m7 14 5-5 5 5"/>
+        <path d="M4 5h16"/>
+      </svg>
     </div>
 
-    <div>
-      <label for="status">Transaction Status</label>
-      <select id="status">
-        <option value="all">All statuses</option>
-        <option value="completed">Completed</option>
-        <option value="pending">Pending</option>
-        <option value="cancelled">Cancelled</option>
-      </select>
+    <h2>Not Available Yet</h2>
+    <p>This feature is currently in development.</p>
+
+    <span class="feature-status">Coming Soon</span>
+
+  </section>
+
+  <!-- DEPOSIT SECTION -->
+  <section class="feature-card"
+    id="depositPanel"
+    role="tabpanel"
+    aria-labelledby="depositTab"
+    hidden>
+
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 10h18"/>
+        <path d="M7 15h4"/>
+      </svg>
     </div>
-  </div>
 
-  <p class="filter-status" id="filterMessage" aria-live="polite">
-    Showing all available records.
-  </p>
-</section>
+    <h2>Not Available Yet</h2>
+    <p>This feature is currently in development.</p>
 
-<section class="empty">
-  <div class="empty-icon">📭</div>
-  <h2 id="emptyTitle">No Transactions Yet</h2>
+    <span class="feature-status">Coming Soon</span>
 
-  <p id="emptyText">
-    Your transaction history is currently empty.
-    There are no transaction records to display.
-  </p>
+  </section>
 
-  <a href="buy.html">Explore Gift Cards →</a>
-</section>
-
-<section class="transaction-notice">
-  <strong>Transaction Information</strong>
-  <p>
-    Transaction history is not connected to a transaction service yet.
-    No purchases, sales, payments, transfers or payouts are processed
-    through this page.
-  </p>
-</section>
+  <div class="auth-message" id="authMessage" hidden></div>
 
 </main>
 
@@ -231,9 +271,105 @@
     <a href="help.html">Help Centre</a>
   </p>
   <p>© 2026 Cardonior</p>
+  <p>Powered by TWENTY TWO LABS</p>
 </footer>
 
-<script>
+<script type="module">
+import {initializeApp}
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  reload
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+  authDomain:"cardonior-a7552.firebaseapp.com",
+  projectId:"cardonior-a7552",
+  storageBucket:"cardonior-a7552.firebasestorage.app",
+  messagingSenderId:"65699987413",
+  appId:"1:65699987413:web:f5682ca243be8bf57c075c",
+  measurementId:"G-PQ1GR8XCC9"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+const tabs=[
+  {
+    button:document.getElementById("incomeTab"),
+    panel:document.getElementById("incomePanel")
+  },
+  {
+    button:document.getElementById("withdrawalTab"),
+    panel:document.getElementById("withdrawalPanel")
+  },
+  {
+    button:document.getElementById("depositTab"),
+    panel:document.getElementById("depositPanel")
+  }
+];
+
+function showTab(selectedIndex){
+  tabs.forEach((tab,index)=>{
+    const active=index===selectedIndex;
+
+    tab.button.classList.toggle("active",active);
+    tab.button.setAttribute("aria-selected",String(active));
+    tab.button.tabIndex=active?0:-1;
+    tab.panel.hidden=!active;
+  });
+}
+
+tabs.forEach((tab,index)=>{
+  tab.button.addEventListener("click",()=>{
+    showTab(index);
+  });
+
+  tab.button.addEventListener("keydown",(event)=>{
+    if(event.key==="ArrowRight" || event.key==="ArrowLeft"){
+      event.preventDefault();
+
+      const direction=event.key==="ArrowRight"?1:-1;
+      const nextIndex=(index+direction+tabs.length)%tabs.length;
+
+      showTab(nextIndex);
+      tabs[nextIndex].button.focus();
+    }
+  });
+});
+
+showTab(0);
+
+const authMessage=document.getElementById("authMessage");
+
+onAuthStateChanged(auth,async(user)=>{
+  if(!user){
+    window.location.replace("login.html");
+    return;
+  }
+
+  try{
+    await reload(user);
+
+    if(!auth.currentUser?.emailVerified){
+      authMessage.textContent=
+        "Please verify your email address before accessing this page.";
+      authMessage.hidden=false;
+      return;
+    }
+
+    authMessage.hidden=true;
+
+  }catch(error){
+    authMessage.textContent=
+      "We couldn't verify your account. Please refresh the page and try again.";
+    authMessage.hidden=false;
+  }
+});
+
 const menuButton=document.getElementById("menuButton");
 const navigation=document.getElementById("navigation");
 
@@ -241,34 +377,6 @@ menuButton.addEventListener("click",()=>{
   const isOpen=navigation.classList.toggle("open");
   menuButton.setAttribute("aria-expanded",String(isOpen));
 });
-
-const search=document.getElementById("search");
-const type=document.getElementById("type");
-const status=document.getElementById("status");
-
-function filterTransactions(){
-  const hasFilters=
-    search.value.trim()!=="" ||
-    type.value!=="all" ||
-    status.value!=="all";
-
-  document.getElementById("emptyTitle").textContent=
-    hasFilters?"No Matching Transactions":"No Transactions Yet";
-
-  document.getElementById("emptyText").textContent=
-    hasFilters
-    ?"No transaction records match your selected search and filters."
-    :"Your transaction history is currently empty. There are no transaction records to display.";
-
-  document.getElementById("filterMessage").textContent=
-    hasFilters
-    ?"No records match your current filters."
-    :"Showing all available records.";
-}
-
-search.addEventListener("input",filterTransactions);
-type.addEventListener("change",filterTransactions);
-status.addEventListener("change",filterTransactions);
 </script>
 
 </body>
