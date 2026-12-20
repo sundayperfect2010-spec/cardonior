@@ -92,7 +92,7 @@
 </head>
 
 <body>
-  <div id="loading">Loading...</div>
+  <div id="loading">Checking your account...</div>
 
   <main class="scan-page" id="scanContent">
     <a href="dashboard.html" class="back-link">
@@ -119,13 +119,12 @@
 
     import {
       getAuth,
-      onAuthStateChanged,
-      signOut
+      onAuthStateChanged
     } from
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAJrJT7Wu98X5XHdsKFEQmKDKhf0Rja6A",
+      apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
       authDomain: "cardonior-a7552.firebaseapp.com",
       projectId: "cardonior-a7552",
       storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -146,8 +145,7 @@
       try {
         await user.reload();
 
-        if (!auth.currentUser.emailVerified) {
-          await signOut(auth);
+        if (!auth.currentUser?.emailVerified) {
           window.location.replace("login.html");
           return;
         }
@@ -157,7 +155,8 @@
 
       } catch (error) {
         console.error("Authentication check failed:", error);
-        window.location.replace("login.html");
+        document.getElementById("loading").textContent =
+          "Unable to verify your account. Please refresh the page.";
       }
     });
   </script>
