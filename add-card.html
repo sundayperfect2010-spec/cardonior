@@ -10,19 +10,13 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{background:#08111f;color:#fff}
 
 .loading-screen{
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:#08111f;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:15px;
+  position:fixed;inset:0;z-index:9999;
+  background:#08111f;display:flex;
+  align-items:center;justify-content:center;
+  flex-direction:column;gap:15px;
 }
 .loader{
   width:38px;height:38px;
@@ -36,143 +30,66 @@ body{background:#08111f;color:#fff}
 
 .page-heading{padding:30px 0 20px}
 
-.add-card-container{
-  max-width:650px;
-  margin:15px auto 45px;
-}
-
-.card-panel{
+.feature-card{
+  max-width:600px;
+  margin:20px auto 50px;
+  padding:35px 24px;
+  text-align:center;
   background:#101d30;
   border:1px solid #263951;
   border-radius:19px;
-  padding:25px;
 }
-
-.card-illustration{
-  background:linear-gradient(130deg,#123d49,#126b70 60%,#10233b);
-  border:1px solid #28556a;
-  border-radius:17px;
-  padding:24px;
-  min-height:185px;
-  position:relative;
-  overflow:hidden;
-  margin-bottom:25px;
-}
-.card-illustration:after{
-  content:"";
-  position:absolute;
-  width:190px;height:190px;
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:50%;
-  right:-65px;bottom:-120px;
-  box-shadow:0 0 0 25px rgba(255,255,255,.025),
-             0 0 0 50px rgba(255,255,255,.02);
-}
-.card-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:relative;
-  z-index:1;
-}
-.card-chip{
-  width:43px;height:32px;
-  border:1px solid rgba(255,255,255,.8);
-  border-radius:7px;
-  display:flex;
-  align-items:center;
+.feature-icon{
+  width:75px;height:75px;
+  margin:0 auto 22px;
+  display:flex;align-items:center;
   justify-content:center;
-}
-.card-chip svg{
-  width:25px;height:25px;
-  fill:none;stroke:#fff;stroke-width:1.5;
-}
-.card-bottom{
-  position:relative;
-  z-index:1;
-  margin-top:53px;
-}
-.card-bottom strong{font-size:16px}
-.card-bottom p{
-  font-size:12px;
-  color:#c6e1df;
-  margin-top:7px;
-}
-
-.section-title{
-  font-size:19px;
-  margin-bottom:9px;
-}
-.section-description{
-  color:#94a3b8;
-  font-size:13px;
-  line-height:1.7;
-  margin-bottom:20px;
-}
-
-.security-note{
-  background:#102b35;
-  border:1px solid #24515a;
-  border-radius:13px;
-  padding:16px;
-  display:flex;
-  gap:12px;
-  margin:20px 0;
-}
-.security-icon{
+  border-radius:20px;
   color:#20d6d1;
-  font-size:22px;
-  flex-shrink:0;
+  background:rgba(32,214,209,.12);
 }
-.security-note strong{
-  display:block;
-  font-size:13px;
-  margin-bottom:5px;
+.feature-icon svg{
+  width:37px;height:37px;
+  fill:none;stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
-.security-note p{
-  color:#a9c5d1;
-  font-size:12px;
-  line-height:1.6;
+.feature-card h2{
+  font-size:23px;
+  margin-bottom:13px;
 }
-
-.provider-status{
-  background:#101d30;
-  border:1px solid #263951;
-  border-radius:13px;
-  padding:17px;
-  margin-top:18px;
-}
-.provider-status strong{
-  display:block;
-  font-size:14px;
-  margin-bottom:7px;
-}
-.provider-status p{
+.feature-card p{
   color:#94a3b8;
-  font-size:12px;
-  line-height:1.6;
+  font-size:14px;
+  line-height:1.8;
 }
-
+.feature-status{
+  display:inline-block;
+  margin-top:22px;
+  padding:9px 15px;
+  border-radius:20px;
+  color:#f4d28b;
+  background:#302719;
+  border:1px solid #765d2c;
+  font-size:12px;
+}
 .back-link{
   display:inline-block;
+  margin-top:25px;
   color:#20d6d1;
   text-decoration:none;
   font-size:14px;
-  margin-top:22px;
 }
-.back-link:hover{text-decoration:underline}
-
 .auth-message{
+  max-width:600px;
+  margin:20px auto;
+  padding:25px;
+  background:#101d30;
+  border-radius:15px;
   text-align:center;
-  padding:35px 20px;
   color:#cbd5e1;
   line-height:1.7;
-}
-.auth-message a{color:#20d6d1}
-
-@media(max-width:480px){
-  .card-panel{padding:18px}
-  .card-illustration{padding:20px}
 }
 </style>
 </head>
@@ -186,7 +103,6 @@ body{background:#08111f;color:#fff}
 
 <header class="header">
   <a href="index.html" class="logo">Cardonior<span>.</span></a>
-
   <button class="menu" id="menuButton"
     aria-label="Open navigation" aria-expanded="false">☰</button>
 
@@ -205,65 +121,31 @@ body{background:#08111f;color:#fff}
 
 <main class="container">
   <section class="page-heading">
-    <p class="tag">PAYMENT METHODS</p>
+    <p class="tag">MY WALLET</p>
     <h1>Add Bank Card</h1>
     <p class="muted">Manage your saved payment methods.</p>
   </section>
 
-  <div class="add-card-container">
-    <section class="card-panel" id="cardContent" hidden>
+  <section class="feature-card" id="featureContent" hidden>
+    <div class="feature-icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <path d="M2 9h20"/>
+        <path d="M12 13v5M9.5 15.5h5"/>
+      </svg>
+    </div>
 
-      <div class="card-illustration">
-        <div class="card-top">
-          <strong>Cardonior</strong>
-          <span class="card-chip">
-            <svg viewBox="0 0 24 24">
-              <rect x="2" y="4" width="20" height="16" rx="3"/>
-              <path d="M2 9h20M8 4v16M16 4v16M8 12h8"/>
-            </svg>
-          </span>
-        </div>
+    <h2>Not Available Yet</h2>
+    <p>This feature is currently in development.</p>
 
-        <div class="card-bottom">
-          <strong>Secure Payment Card</strong>
-          <p>Connect a payment method to your account.</p>
-        </div>
-      </div>
+    <span class="feature-status">Coming Soon</span>
 
-      <h2 class="section-title">Add a payment card</h2>
-      <p class="section-description">
-        Cardonior will use a secure payment provider to handle
-        card registration. Your full card details should only
-        be entered on the provider's secure payment page.
-      </p>
+    <br>
+    <a href="wallet.html" class="back-link">← Back to My Wallet</a>
+  </section>
 
-      <div class="security-note">
-        <span class="security-icon">✓</span>
-        <div>
-          <strong>Payment security</strong>
-          <p>
-            Card numbers and security codes should not be entered
-            into ordinary Cardonior website forms or stored in
-            website files.
-          </p>
-        </div>
-      </div>
-
-      <div class="provider-status">
-        <strong>Secure card connection</strong>
-        <p>
-          A payment-provider connection is required before you
-          can register a bank card. No card details are collected
-          on this page.
-        </p>
-      </div>
-
-      <a href="wallet.html" class="back-link">← Back to My Wallet</a>
-    </section>
-
-    <section class="card-panel auth-message" id="authMessage">
-      Checking your account…
-    </section>
+  <div class="auth-message" id="authMessage">
+    Verifying your account…
   </div>
 </main>
 
@@ -275,30 +157,28 @@ body{background:#08111f;color:#fff}
 </footer>
 
 <script type="module">
-import { initializeApp }
+import {initializeApp}
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-  getAuth,
-  onAuthStateChanged,
-  reload
+  getAuth,onAuthStateChanged,reload
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
-  authDomain: "cardonior-a7552.firebaseapp.com",
-  projectId: "cardonior-a7552",
-  storageBucket: "cardonior-a7552.firebasestorage.app",
-  messagingSenderId: "65699987413",
-  appId: "1:65699987413:web:f5682ca243be8bf57c075c",
-  measurementId: "G-PQ1GR8XCC9"
+const firebaseConfig={
+  apiKey:"AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+  authDomain:"cardonior-a7552.firebaseapp.com",
+  projectId:"cardonior-a7552",
+  storageBucket:"cardonior-a7552.firebasestorage.app",
+  messagingSenderId:"65699987413",
+  appId:"1:65699987413:web:f5682ca243be8bf57c075c",
+  measurementId:"G-PQ1GR8XCC9"
 };
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 
 const loadingScreen=document.getElementById("loadingScreen");
-const cardContent=document.getElementById("cardContent");
+const featureContent=document.getElementById("featureContent");
 const authMessage=document.getElementById("authMessage");
 
 function finishLoading(){
@@ -321,7 +201,7 @@ onAuthStateChanged(auth,async(user)=>{
       return;
     }
 
-    cardContent.hidden=false;
+    featureContent.hidden=false;
     authMessage.hidden=true;
     finishLoading();
 
