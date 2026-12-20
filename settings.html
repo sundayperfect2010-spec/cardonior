@@ -88,6 +88,14 @@ footer{
 }
 footer span{color:#20c7d9}
 
+#authLoading{
+  text-align:center;padding:70px 15px;color:#b9c9df;
+}
+#authError{
+  display:none;text-align:center;padding:30px 15px;color:#ffb4bb;
+}
+#authError a{color:#20c7d9}
+
 @media(max-width:600px){
   header{padding:0 5%}
   .container{margin:25px auto}
@@ -104,7 +112,14 @@ footer span{color:#20c7d9}
   <a href="index.html" class="home-link">Home</a>
 </header>
 
-<main class="container">
+<div id="authLoading">Checking your account...</div>
+
+<div id="authError">
+  <p id="authErrorMessage">Unable to verify your account.</p>
+  <p style="margin-top:12px"><a href="login.html">Go to Login</a></p>
+</div>
+
+<main class="container" id="settingsContent" hidden>
 
   <div class="heading">
     <h1>Account Settings</h1>
@@ -169,7 +184,7 @@ footer span{color:#20c7d9}
   </section>
 
   <section class="settings-card">
-    <h2>Password & Security</h2>
+    <h2>Password &amp; Security</h2>
     <p class="description">Request a password reset link using your registered email address.</p>
 
     <div class="security-row">
@@ -206,7 +221,7 @@ import {
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAJrJT7Wu98X5XHdsKFEQmKDKhf0Rja6A",
+  apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
   authDomain: "cardonior-a7552.firebaseapp.com",
   projectId: "cardonior-a7552",
   storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -217,6 +232,11 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
+const authLoading = document.getElementById("authLoading");
+const authError = document.getElementById("authError");
+const authErrorMessage = document.getElementById("authErrorMessage");
+const settingsContent = document.getElementById("settingsContent");
 
 const fullName = document.getElementById("fullName");
 const email = document.getElementById("email");
@@ -229,8 +249,15 @@ const securityMessage = document.getElementById("securityMessage");
 let currentUser = null;
 let accountReady = false;
 
+function showError(message) {
+  authLoading.hidden = true;
+  settingsContent.hidden = true;
+  authErrorMessage.textContent = message;
+  authError.style.display = "block";
+}
+
 function showAvatar(photo) {
-  avatar.innerHTML = "";
+  avatar.replaceChildren();
 
   if (photo) {
     const img = document.createElement("img");
@@ -243,6 +270,7 @@ function showAvatar(photo) {
   }
 }
 
+// Check the signed-in account without signing the user out
 onAuthStateChanged(auth, async (user) => {
   accountReady = false;
 
@@ -255,9 +283,13 @@ onAuthStateChanged(auth, async (user) => {
     await user.reload();
     currentUser = auth.currentUser;
 
-    if (!currentUser || !currentUser.emailVerified) {
-      await signOut(auth);
-      window.location.replace("login.html");
+    if (!currentUser) {
+      showError("Your account session could not be verified. Please log in again.");
+      return;
+    }
+
+    if (!currentUser.emailVerified) {
+      showError("Please verify your email address before accessing Settings.");
       return;
     }
 
@@ -265,12 +297,16 @@ onAuthStateChanged(auth, async (user) => {
     email.value = currentUser.email || "";
     country.value = localStorage.getItem("cardonior_country") || "";
 
-    showAvatar(localStorage.getItem("cardonior_profile_photo"));
+    showAvatar(localStorage.getItem("cardonior_profile_photo") || currentUser.photoURL);
+
     accountReady = true;
+    authLoading.hidden = true;
+    authError.style.display = "none";
+    settingsContent.hidden = false;
 
   } catch (error) {
-    console.error(error);
-    window.location.replace("login.html");
+    console.error("Settings account check:", error);
+    showError("Unable to load your account settings. Please refresh and try again.");
   }
 });
 
@@ -278,7 +314,10 @@ onAuthStateChanged(auth, async (user) => {
 document.getElementById("settingsForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (!accountReady || !currentUser) return;
+  if (!accountReady || !currentUser) {
+    saveMessage.textContent = "Your account is still loading. Please wait.";
+    return;
+  }
 
   const name = fullName.value.trim();
 
@@ -303,7 +342,7 @@ document.getElementById("settingsForm").addEventListener("submit", async (event)
     showAvatar(localStorage.getItem("cardonior_profile_photo"));
 
   } catch (error) {
-    console.error(error);
+    console.error("Profile update error:", error);
     saveMessage.textContent = "Unable to save your changes. Please try again.";
   } finally {
     saveBtn.disabled = false;
@@ -344,7 +383,10 @@ photoInput.addEventListener("change", () => {
 
 // Password reset
 document.getElementById("resetPasswordBtn").addEventListener("click", async () => {
-  if (!accountReady || !currentUser || !currentUser.email) return;
+  if (!accountReady || !currentUser || !currentUser.email) {
+    securityMessage.textContent = "Your account is not ready. Please wait.";
+    return;
+  }
 
   const button = document.getElementById("resetPasswordBtn");
   button.disabled = true;
@@ -354,19 +396,18 @@ document.getElementById("resetPasswordBtn").addEventListener("click", async () =
     await sendPasswordResetEmail(auth, currentUser.email);
     securityMessage.textContent = "Password reset email requested. Check your inbox.";
   } catch (error) {
-    console.error(error);
+    console.error("Password reset error:", error);
     securityMessage.textContent = "Unable to send the reset email. Please try again later.";
   } finally {
     button.disabled = false;
   }
 });
 
-// Logout
+// Logout — only runs when the Logout button is clicked
 document.getElementById("logoutBtn").addEventListener("click", async () => {
-  const button = document.getElementById("logoutBtn");
-
   if (!currentUser) return;
 
+  const button = document.getElementById("logoutBtn");
   button.disabled = true;
   button.textContent = "Logging out...";
 
@@ -374,7 +415,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     await signOut(auth);
     window.location.replace("login.html");
   } catch (error) {
-    console.error(error);
+    console.error("Logout error:", error);
     button.disabled = false;
     button.textContent = "Log Out of Account";
     alert("Unable to log out. Please try again.");
