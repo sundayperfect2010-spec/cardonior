@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
   <title>Home | Cardonior</title>
-  <meta name="description" content="Discover gift card services, popular brands and supported markets with Cardonior.">
+  <meta name="description" content="Discover Cardonior, explore popular gift card brands, supported countries and marketplace information.">
 
   <style>
     * {
@@ -22,7 +22,7 @@
       background: #08111f;
       color: #fff;
       line-height: 1.6;
-      padding-bottom: 85px;
+      padding-bottom: 75px;
     }
 
     a {
@@ -135,22 +135,13 @@
       color: #19d6c3;
     }
 
-    .greeting {
-      min-width: 0;
+    .brand-name {
       flex: 1;
+      font-size: 19px;
+      font-weight: 800;
     }
 
-    .greeting small {
-      display: block;
-      color: #91a3b8;
-      font-size: 11px;
-    }
-
-    .greeting h2 {
-      font-size: 16px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
+    .brand-name span { color: #19d6c3; }
 
     .header-actions {
       display: flex;
@@ -174,181 +165,99 @@
       color: #06131d;
     }
 
-    /* MAIN */
+    /* HERO */
 
-    main { padding-bottom: 25px; }
-
-    .welcome-section {
-      padding: 34px 0 22px;
+    .hero {
+      padding: 65px 0 55px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(25,214,195,.13), transparent 35%),
+        linear-gradient(135deg, #08111f, #10283b);
     }
 
-    .welcome-heading {
-      margin-bottom: 20px;
+    .hero-content {
+      max-width: 760px;
     }
 
-    .welcome-heading small {
+    .hero-tag {
       color: #19d6c3;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    .welcome-heading h1 {
-      font-size: clamp(25px, 5vw, 34px);
-      line-height: 1.25;
-      margin-top: 5px;
+    .hero h1 {
+      font-size: clamp(34px, 7vw, 57px);
+      line-height: 1.15;
+      margin: 17px 0;
     }
 
-    .welcome-heading p {
-      color: #9eafc2;
-      font-size: 13px;
-      margin-top: 6px;
+    .hero h1 span { color: #19d6c3; }
+
+    .hero p {
+      color: #a7b8ca;
+      font-size: 15px;
+      max-width: 600px;
+      line-height: 1.8;
     }
 
-    /* BALANCE PANEL */
-
-    .balance-panel {
-      background:
-        radial-gradient(circle at 90% 10%, rgba(25,214,195,.18), transparent 40%),
-        linear-gradient(135deg, #122b40, #101f31);
-      border: 1px solid rgba(25,214,195,.22);
-      border-radius: 17px;
-      padding: 23px;
-      box-shadow: 0 18px 40px rgba(0,0,0,.18);
-    }
-
-    .balance-top {
+    .hero-actions {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .balance-label {
-      color: #bdc9d8;
-      font-size: 13px;
-    }
-
-    .eye-button {
-      border: 0;
-      background: rgba(255,255,255,.08);
-      color: #19d6c3;
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 18px;
-    }
-
-    .balance-amount {
-      font-size: clamp(25px, 6vw, 35px);
-      font-weight: 800;
-      margin: 12px 0 12px;
-      letter-spacing: -.7px;
-    }
-
-    .balance-note {
-      color: #91a3b8;
-      font-size: 11px;
-      margin-bottom: 19px;
-    }
-
-    .balance-links {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      flex-wrap: wrap;
       gap: 12px;
-      border-top: 1px solid rgba(255,255,255,.12);
-      padding-top: 17px;
+      margin-top: 27px;
     }
 
-    .balance-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 8px;
-      background: rgba(255,255,255,.07);
+    .primary-button,
+    .secondary-button {
+      display: inline-block;
+      padding: 13px 20px;
       border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
       transition: .2s;
     }
 
-    .balance-link:hover {
-      background: rgba(25,214,195,.14);
+    .primary-button {
+      background: #19d6c3;
+      color: #06131d;
+    }
+
+    .primary-button:hover {
+      background: #12bda9;
+      transform: translateY(-2px);
+    }
+
+    .secondary-button {
+      border: 1px solid #36516a;
+      color: #fff;
+    }
+
+    .secondary-button:hover {
+      border-color: #19d6c3;
       color: #19d6c3;
     }
 
-    .balance-link span {
-      color: #19d6c3;
-      font-size: 17px;
+    /* SECTION HEADINGS */
+
+    .section-heading {
+      margin-bottom: 22px;
     }
 
-    /* QUICK SHORTCUTS */
-
-    .shortcut-section {
-      padding: 28px 0 10px;
-    }
-
-    .section-title {
-      font-size: 18px;
-      margin-bottom: 17px;
-    }
-
-    .shortcut-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .shortcut {
-      background: #101f31;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 13px;
-      padding: 15px 5px;
-      text-align: center;
-    }
-
-    .shortcut-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 9px;
-      border-radius: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .section-heading h2 {
       font-size: 23px;
     }
 
-    .coupon-icon { background: #3b285b; }
-    .insider-icon { background: #173e55; }
-    .scan-icon { background: #174d43; }
-    .ranking-icon { background: #59401e; }
-
-    .shortcut h3 {
-      font-size: 11px;
-      font-weight: 700;
+    .section-heading p {
+      color: #91a3b8;
+      font-size: 13px;
+      margin-top: 5px;
     }
 
     /* SERVICES */
 
     .services-section {
-      padding: 34px 0;
-    }
-
-    .services-heading {
-      margin-bottom: 19px;
-    }
-
-    .services-heading h2 {
-      font-size: 21px;
-    }
-
-    .services-heading p {
-      color: #91a3b8;
-      font-size: 13px;
-      margin-top: 4px;
+      padding: 45px 0;
     }
 
     .service-grid {
@@ -362,64 +271,43 @@
       background: #101f31;
       border: 1px solid rgba(255,255,255,.07);
       border-radius: 14px;
-      padding: 19px;
-      transition: .25s;
+      padding: 21px;
+      transition: .2s;
     }
 
     .service-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(25,214,195,.4);
+      border-color: rgba(25,214,195,.5);
+      transform: translateY(-3px);
     }
 
     .service-icon {
-      width: 43px;
-      height: 43px;
+      width: 45px;
+      height: 45px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 12px;
       background: rgba(25,214,195,.12);
       color: #19d6c3;
-      font-size: 21px;
+      border-radius: 12px;
+      font-size: 22px;
       margin-bottom: 13px;
     }
 
     .service-card h3 {
-      font-size: 14px;
+      font-size: 15px;
       margin-bottom: 5px;
     }
 
     .service-card p {
       color: #91a3b8;
-      font-size: 11px;
+      font-size: 12px;
     }
 
-    .service-arrow {
-      display: block;
-      color: #19d6c3;
-      text-align: right;
-      margin-top: 9px;
-    }
-
-    /* GIFT CARD BRANDS */
+    /* POPULAR BRANDS */
 
     .gift-section {
-      padding: 30px 0 45px;
+      padding: 40px 0;
       border-top: 1px solid rgba(255,255,255,.06);
-    }
-
-    .gift-heading {
-      margin-bottom: 20px;
-    }
-
-    .gift-heading h2 {
-      font-size: 21px;
-    }
-
-    .gift-heading p {
-      color: #91a3b8;
-      font-size: 13px;
-      margin-top: 4px;
     }
 
     .gift-grid {
@@ -450,9 +338,7 @@
       object-fit: contain;
     }
 
-    .gift-info {
-      padding: 11px;
-    }
+    .gift-info { padding: 11px; }
 
     .gift-info h3 { font-size: 12px; }
 
@@ -461,50 +347,103 @@
       font-size: 10px;
     }
 
-    /* MORE INFORMATION */
+    /* COUNTRIES */
 
-    .more-section {
-      padding: 25px 0 45px;
+    .countries-section {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,.06);
     }
 
-    .more-panel {
-      padding: 25px;
-      text-align: center;
-      background: #0d1a2a;
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .country-item {
+      background: #101f31;
       border: 1px solid rgba(255,255,255,.07);
-      border-radius: 15px;
-    }
-
-    .more-panel h2 {
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    .more-panel h2 span { color: #19d6c3; }
-
-    .more-panel p {
-      color: #9eafc2;
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .more-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .more-links a {
-      padding: 10px 15px;
-      border: 1px solid #294158;
-      border-radius: 8px;
+      border-radius: 10px;
+      padding: 13px 8px;
+      text-align: center;
       font-size: 12px;
     }
 
-    .more-links a:hover {
+    .country-item span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .country-more {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* INFORMATION */
+
+    .information-section {
+      padding: 35px 0;
+    }
+
+    .information-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .information-card {
+      background: #101f31;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 14px;
+      padding: 23px;
+    }
+
+    .information-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .information-card p {
+      color: #91a3b8;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    .information-card a {
       color: #19d6c3;
-      border-color: #19d6c3;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* JOIN SECTION */
+
+    .join-section {
+      padding: 35px 0 50px;
+    }
+
+    .join-panel {
+      padding: 35px 22px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(25,214,195,.13), transparent 40%),
+        #101f31;
+      border: 1px solid rgba(25,214,195,.2);
+      border-radius: 16px;
+    }
+
+    .join-panel h2 {
+      font-size: 24px;
+      margin-bottom: 9px;
+    }
+
+    .join-panel h2 span { color: #19d6c3; }
+
+    .join-panel p {
+      color: #a7b8ca;
+      font-size: 13px;
+      max-width: 500px;
+      margin: 0 auto 20px;
     }
 
     /* FOOTER */
@@ -539,6 +478,18 @@
       margin: 25px auto 15px;
       border-radius: 8px;
     }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #a7b8ca;
+    }
+
+    .footer-links a:hover { color: #19d6c3; }
 
     .footer-bottom {
       border-top: 1px solid rgba(255,255,255,.08);
@@ -575,7 +526,7 @@
 
     .bottom-nav a.active { color: #19d6c3; }
 
-    .bottom-nav .nav-icon {
+    .nav-icon {
       font-size: 20px;
       line-height: 1.2;
     }
@@ -590,25 +541,11 @@
         font-size: 10px;
       }
 
-      .greeting h2 { font-size: 14px; }
+      .brand-name { font-size: 16px; }
 
-      .welcome-section { padding-top: 27px; }
+      .hero { padding: 48px 0 42px; }
 
-      .balance-panel { padding: 19px; }
-
-      .shortcut-grid { gap: 8px; }
-
-      .shortcut {
-        padding: 12px 3px;
-      }
-
-      .shortcut-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 20px;
-      }
-
-      .shortcut h3 { font-size: 10px; }
+      .hero p { font-size: 13px; }
 
       .service-grid { gap: 11px; }
 
@@ -622,12 +559,14 @@
 
       .gift-info h3 { font-size: 11px; }
 
-      .more-panel { padding: 21px 15px; }
+      .country-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .information-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 360px) {
       .header-actions a { padding: 7px; }
-      .shortcut h3 { font-size: 9px; }
+      .brand-name { font-size: 14px; }
       .gift-image { height: 82px; }
     }
   </style>
@@ -635,7 +574,7 @@
 
 <body>
 
-  <!-- HOME PAGE LOADING -->
+  <!-- LOADING SCREEN -->
 
   <div class="loading-screen" id="loadingScreen">
     <div class="loader"></div>
@@ -661,9 +600,8 @@
         </div>
       </div>
 
-      <div class="greeting">
-        <small>Welcome to Cardonior</small>
-        <h2 id="greetingName">Hello there</h2>
+      <div class="brand-name">
+        Cardonior<span>.</span>
       </div>
 
       <div class="header-actions" id="headerActions">
@@ -676,125 +614,72 @@
 
   <main>
 
-    <!-- WELCOME -->
+    <!-- PUBLIC HERO -->
 
-    <section class="welcome-section">
+    <section class="hero">
       <div class="container">
 
-        <div class="welcome-heading">
-          <small>Your marketplace</small>
-          <h1>Welcome to Cardonior</h1>
-          <p>Discover gift cards, explore popular brands and access our marketplace services.</p>
-        </div>
+        <div class="hero-content">
+          <div class="hero-tag">Welcome to Cardonior</div>
 
-        <!-- BALANCE -->
+          <h1>
+            Discover a World of
+            <span>Gift Cards.</span>
+          </h1>
 
-        <div class="balance-panel">
+          <p>
+            Explore popular gift card brands, discover supported
+            countries and learn more about the Cardonior marketplace.
+          </p>
 
-          <div class="balance-top">
-            <div class="balance-label">Wallet Balance</div>
-
-            <button
-              class="eye-button"
-              id="balanceToggle"
-              type="button"
-              aria-label="Hide wallet balance"
-            >◉</button>
-          </div>
-
-          <div class="balance-amount" id="balanceAmount">Not available</div>
-
-          <div class="balance-note">
-            Your account balance will appear here when wallet services are available.
-          </div>
-
-          <div class="balance-links">
-            <a href="transactions.html" class="balance-link">
-              <span>↔</span> Transactions
+          <div class="hero-actions">
+            <a href="signup.html" class="primary-button">
+              Create an Account
             </a>
 
-            <a href="wallet.html" class="balance-link">
-              <span>▣</span> My Wallet
+            <a href="about.html" class="secondary-button">
+              Learn About Us
             </a>
           </div>
-
         </div>
 
       </div>
     </section>
 
-    <!-- FOUR SHORTCUTS -->
-
-    <section class="shortcut-section">
-      <div class="container">
-
-        <h2 class="section-title">Quick Access</h2>
-
-        <div class="shortcut-grid">
-
-          <div class="shortcut">
-            <div class="shortcut-icon coupon-icon">🎟️</div>
-            <h3>Coupon</h3>
-          </div>
-
-          <div class="shortcut">
-            <div class="shortcut-icon insider-icon">💡</div>
-            <h3>Insider</h3>
-          </div>
-
-          <div class="shortcut">
-            <div class="shortcut-icon scan-icon">▦</div>
-            <h3>Scan</h3>
-          </div>
-
-          <div class="shortcut">
-            <div class="shortcut-icon ranking-icon">🏆</div>
-            <h3>Ranking</h3>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- GIFT CARD SERVICES -->
+    <!-- PUBLIC SERVICES INFORMATION -->
 
     <section class="services-section">
       <div class="container">
 
-        <div class="services-heading">
-          <h2>Gift Card Services</h2>
-          <p>Access Cardonior's gift card marketplace services.</p>
+        <div class="section-heading">
+          <h2>Explore Cardonior</h2>
+          <p>Discover our marketplace categories and information.</p>
         </div>
 
         <div class="service-grid">
 
-          <a href="buy.html" class="service-card">
-            <div class="service-icon">🛍️</div>
-            <h3>Buy Gift Cards</h3>
-            <p>Browse gift card categories and available options.</p>
-            <span class="service-arrow">→</span>
-          </a>
-
-          <a href="sell.html" class="service-card">
-            <div class="service-icon">🎁</div>
-            <h3>Sell Gift Cards</h3>
-            <p>Explore gift card categories and selling information.</p>
-            <span class="service-arrow">→</span>
-          </a>
-
           <a href="rates.html" class="service-card">
             <div class="service-icon">📊</div>
             <h3>Card Rates</h3>
-            <p>View gift card rate information and rate updates.</p>
-            <span class="service-arrow">→</span>
+            <p>Explore gift card rate information and published updates.</p>
           </a>
 
           <a href="countries.html" class="service-card">
             <div class="service-icon">🌍</div>
             <h3>Country Marketplace</h3>
-            <p>Discover supported countries and regional options.</p>
-            <span class="service-arrow">→</span>
+            <p>Discover the countries included in our supported-market selection.</p>
+          </a>
+
+          <a href="about.html" class="service-card">
+            <div class="service-icon">🏢</div>
+            <h3>About Cardonior</h3>
+            <p>Learn about Cardonior and our marketplace vision.</p>
+          </a>
+
+          <a href="help.html" class="service-card">
+            <div class="service-icon">💬</div>
+            <h3>Help & Support</h3>
+            <p>Find information and assistance about the platform.</p>
           </a>
 
         </div>
@@ -802,14 +687,14 @@
       </div>
     </section>
 
-    <!-- GIFT CARD BRANDS -->
+    <!-- POPULAR BRANDS -->
 
     <section class="gift-section">
       <div class="container">
 
-        <div class="gift-heading">
+        <div class="section-heading">
           <h2>Popular Gift Card Brands</h2>
-          <p>Explore gift card brands across shopping, gaming and entertainment.</p>
+          <p>Explore brands across shopping, gaming and entertainment.</p>
         </div>
 
         <div class="gift-grid">
@@ -819,8 +704,7 @@
               <img
                 src="https://applegiftcard.apple.com/mdsa/assets/storage/blobs/images/6376862f2009b90007a794b7/en-us-large%401x.png"
                 alt="Apple Gift Card"
-                loading="lazy"
-              >
+                loading="lazy">
             </div>
             <div class="gift-info">
               <h3>Apple</h3>
@@ -833,8 +717,7 @@
               <img
                 src="https://gameline.ph/cdn/shop/products/amazon-usd-50_1024x1024.png?v=1651024009"
                 alt="Amazon Gift Card"
-                loading="lazy"
-              >
+                loading="lazy">
             </div>
             <div class="gift-info">
               <h3>Amazon</h3>
@@ -847,8 +730,7 @@
               <img
                 src="https://i5.walmartimages.com/seo/Google-Play-50_e1745d3c-a423-4070-9a74-938e76fb72c0_1.d15f6442424adb90242e6225873a8ae3.jpeg"
                 alt="Google Play Gift Card"
-                loading="lazy"
-              >
+                loading="lazy">
             </div>
             <div class="gift-info">
               <h3>Google Play</h3>
@@ -861,8 +743,7 @@
               <img
                 src="https://www.jbhifi.co.nz/cdn/shop/files/282943-Product-0-I-638917023651142189_grande.jpg"
                 alt="Steam Gift Card"
-                loading="lazy"
-              >
+                loading="lazy">
             </div>
             <div class="gift-info">
               <h3>Steam</h3>
@@ -875,8 +756,7 @@
               <img
                 src="https://www.kroger.com/product/images/large/front/0079936633629"
                 alt="Xbox Gift Card"
-                loading="lazy"
-              >
+                loading="lazy">
             </div>
             <div class="gift-info">
               <h3>Xbox</h3>
@@ -889,8 +769,7 @@
               <img
                 src="https://i5.walmartimages.com/seo/Sony-PlayStation-Store-75-Prepaid-Gaming-Card-PlayStation_2e059686-c191-4540-855d-750b3e29782e.f69951c180ac33bf911eb95b15e39653.jpeg?odnBg=FFFFFF&odnHeight=576&odnWidth=576"
                 alt="PlayStation Gift Card"
-                loading="lazy"
-              >
+                loading="lazy">
             </div>
             <div class="gift-info">
               <h3>PlayStation</h3>
@@ -903,24 +782,91 @@
       </div>
     </section>
 
-    <!-- MORE INFORMATION -->
+    <!-- SUPPORTED COUNTRIES -->
 
-    <section class="more-section">
+    <section class="countries-section">
       <div class="container">
 
-        <div class="more-panel">
-          <h2>Explore <span>Cardonior</span></h2>
+        <div class="section-heading">
+          <h2>Our Selected Countries</h2>
+          <p>Explore the 14 countries in Cardonior's initial country selection.</p>
+        </div>
+
+        <div class="country-grid">
+
+          <div class="country-item"><span>🇺🇸</span>United States</div>
+          <div class="country-item"><span>🇬🇧</span>United Kingdom</div>
+          <div class="country-item"><span>🇨🇦</span>Canada</div>
+          <div class="country-item"><span>🇦🇺</span>Australia</div>
+          <div class="country-item"><span>🇩🇪</span>Germany</div>
+          <div class="country-item"><span>🇫🇷</span>France</div>
+          <div class="country-item"><span>🇸🇬</span>Singapore</div>
+          <div class="country-item"><span>🇯🇵</span>Japan</div>
+          <div class="country-item"><span>🇮🇹</span>Italy</div>
+          <div class="country-item"><span>🇪🇸</span>Spain</div>
+          <div class="country-item"><span>🇹🇼</span>Taiwan</div>
+          <div class="country-item"><span>🇧🇷</span>Brazil</div>
+          <div class="country-item"><span>🇲🇽</span>Mexico</div>
+          <div class="country-item"><span>🇵🇭</span>Philippines</div>
+
+        </div>
+
+        <div class="country-more">
+          <a href="countries.html" class="secondary-button">
+            Explore All Countries
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PUBLIC INFORMATION -->
+
+    <section class="information-section">
+      <div class="container">
+
+        <div class="information-grid">
+
+          <div class="information-card">
+            <h3>Learn About Cardonior</h3>
+            <p>
+              Discover our vision, marketplace concept and the services
+              we aim to provide.
+            </p>
+            <a href="about.html">About Cardonior →</a>
+          </div>
+
+          <div class="information-card">
+            <h3>Need Assistance?</h3>
+            <p>
+              Find useful information and get help with questions
+              about Cardonior.
+            </p>
+            <a href="help.html">Visit Help & Support →</a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- JOIN CARDONIOR -->
+
+    <section class="join-section">
+      <div class="container">
+
+        <div class="join-panel">
+          <h2>Discover <span>Cardonior</span></h2>
 
           <p>
-            Learn more about our marketplace, explore our services
-            and find assistance whenever you need it.
+            Create your Cardonior account to access the members'
+            area and explore available account features.
           </p>
 
-          <div class="more-links">
-            <a href="help.html">Help & Support</a>
-            <a href="about.html">About Cardonior</a>
-            <a href="rates.html">Explore Rates</a>
-          </div>
+          <a href="signup.html" class="primary-button">
+            Join Cardonior
+          </a>
+
         </div>
 
       </div>
@@ -939,7 +885,7 @@
 
       <p class="footer-description">
         Your destination for discovering gift card brands,
-        marketplace services and supported markets.
+        marketplace information and supported countries.
       </p>
 
       <img
@@ -947,8 +893,17 @@
         alt="TWENTY2 brand logo"
         class="twenty2-logo"
         loading="lazy"
-        onerror="this.style.display='none'"
-      >
+        onerror="this.style.display='none'">
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="help.html">Help & Support</a>
+        <a href="rates.html">Card Rates</a>
+        <a href="countries.html">Countries</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Join</a>
+      </div>
 
       <div class="footer-bottom">
         <p>© 2026 TWENTY2. All Rights Reserved.</p>
@@ -958,7 +913,7 @@
     </div>
   </footer>
 
-  <!-- BOTTOM NAVIGATION -->
+  <!-- PUBLIC BOTTOM NAVIGATION -->
 
   <nav class="bottom-nav" aria-label="Main navigation">
 
@@ -969,17 +924,17 @@
 
     <a href="countries.html">
       <span class="nav-icon">🌍</span>
-      <span>Country Marketplace</span>
+      <span>Countries</span>
     </a>
 
-    <a href="profile.html" id="userNavigation">
+    <a href="login.html">
       <span class="nav-icon">♙</span>
-      <span>User</span>
+      <span>Login</span>
     </a>
 
   </nav>
 
-  <!-- FIREBASE AUTHENTICATION -->
+  <!-- FIREBASE AUTHENTICATION CHECK -->
 
   <script type="module">
     import { initializeApp }
@@ -1000,54 +955,49 @@
       measurementId: "G-PQ1GR8XCC9"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
     const loadingScreen = document.getElementById("loadingScreen");
-    const greetingName = document.getElementById("greetingName");
-    const headerActions = document.getElementById("headerActions");
-    const userNavigation = document.getElementById("userNavigation");
 
-    onAuthStateChanged(
-      auth,
-      (user) => {
-        if (user && user.emailVerified) {
-          const fullName = user.displayName?.trim();
+    function hideLoadingScreen() {
+      loadingScreen.classList.add("hidden");
+    }
 
-          greetingName.textContent = fullName
-            ? `Hello, ${fullName}`
-            : "Hello there";
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
 
-          headerActions.style.display = "none";
-          userNavigation.href = "profile.html";
+      onAuthStateChanged(
+        auth,
+        (user) => {
+          if (user && user.emailVerified) {
+            window.location.replace("dashboard.html");
+            return;
+          }
 
-        } else {
-          greetingName.textContent = "Hello there";
-
-          headerActions.style.display = "flex";
-          userNavigation.href = "login.html";
+          hideLoadingScreen();
+        },
+        (error) => {
+          console.error("Authentication check failed:", error);
+          hideLoadingScreen();
         }
+      );
 
-        loadingScreen.classList.add("hidden");
-      },
-      (error) => {
-        console.error("Authentication check failed:", error);
+    } catch (error) {
+      console.error("Firebase initialization failed:", error);
+      hideLoadingScreen();
+    }
 
-        greetingName.textContent = "Hello there";
-        headerActions.style.display = "flex";
-        userNavigation.href = "login.html";
-        loadingScreen.classList.add("hidden");
-      }
-    );
-
-    // MENU: HOME ONLY
+    // MENU
 
     const menuButton = document.getElementById("menuButton");
     const menuPanel = document.getElementById("menuPanel");
 
     menuButton.addEventListener("click", () => {
       const isOpen = menuPanel.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
     });
 
     document.addEventListener("click", (event) => {
@@ -1055,50 +1005,6 @@
         menuPanel.classList.remove("open");
         menuButton.setAttribute("aria-expanded", "false");
       }
-    });
-
-    // WALLET BALANCE VISIBILITY
-
-    const balanceToggle = document.getElementById("balanceToggle");
-    const balanceAmount = document.getElementById("balanceAmount");
-
-    let balanceVisible = true;
-
-    try {
-      balanceVisible =
-        localStorage.getItem("cardonior_balance_visible") !== "false";
-    } catch (error) {
-      balanceVisible = true;
-    }
-
-    function updateBalanceVisibility() {
-      balanceAmount.textContent = balanceVisible
-        ? "Not available"
-        : "••••••";
-
-      balanceToggle.textContent = balanceVisible ? "◉" : "◎";
-
-      balanceToggle.setAttribute(
-        "aria-label",
-        balanceVisible ? "Hide wallet balance" : "Show wallet balance"
-      );
-    }
-
-    updateBalanceVisibility();
-
-    balanceToggle.addEventListener("click", () => {
-      balanceVisible = !balanceVisible;
-
-      try {
-        localStorage.setItem(
-          "cardonior_balance_visible",
-          String(balanceVisible)
-        );
-      } catch (error) {
-        // The visibility toggle still works if storage is unavailable.
-      }
-
-      updateBalanceVisibility();
     });
   </script>
 
