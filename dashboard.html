@@ -81,9 +81,7 @@
       font-size:14px; font-weight:600; transition:.2s;
     }
     .cardonior-nav-panel a:hover { color:#20d6d1; background:#102e4d; }
-    .cardonior-nav-panel a svg {
-      width:19px; height:19px; flex-shrink:0;
-    }
+    .cardonior-nav-panel a svg { width:19px; height:19px; flex-shrink:0; }
 
     .nav-section-label {
       padding:0 11px; margin:0 0 12px; color:#66839e;
@@ -334,6 +332,7 @@
       width:19px; height:19px; border:2px solid #28516d;
       border-top-color:#20d6d1; border-radius:50%;
       animation:loadingSpin .7s linear infinite;
+      flex-shrink:0;
     }
 
     @media(max-width:850px) {
@@ -698,7 +697,7 @@
 
     <div class="logout-progress" id="logoutProgress" hidden role="status" aria-live="polite">
       <span class="logout-spinner" aria-hidden="true"></span>
-      <span>Connecting to Firebase and signing you out...</span>
+      <span id="logoutProgressMessage">Connecting to Firebase and signing you out...</span>
     </div>
 
     <div class="logout-modal-actions">
@@ -839,11 +838,13 @@
   const confirmLogoutButton = document.getElementById("confirmLogoutButton");
   const logoutModalError = document.getElementById("logoutModalError");
   const logoutProgress = document.getElementById("logoutProgress");
+  const logoutProgressMessage = document.getElementById("logoutProgressMessage");
 
   let authCheckStarted = false;
   let authCheckFinished = false;
   let authCheckTimer;
   let logoutInProgress = false;
+  let logoutCompleted = false;
 
   function showError(message) {
     authLoading.hidden = true;
@@ -870,7 +871,7 @@
     clearTimeout(authCheckTimer);
 
     authCheckTimer = setTimeout(() => {
-      if (!authCheckFinished) {
+      if (!authCheckFinished && !logoutInProgress) {
         authCheckFinished = true;
         showError(
           "Account verification is taking too long. Check your internet connection and try again."
@@ -881,6 +882,8 @@
 
   async function verifyAndShowDashboard(user) {
     if (!user) {
+      if (logoutInProgress || logoutCompleted) return;
+
       authCheckFinished = true;
       window.location.replace("login.html");
       return;
@@ -894,7 +897,7 @@
         })
       ]);
 
-      if (authCheckFinished) return;
+      if (authCheckFinished || logoutInProgress || logoutCompleted) return;
 
       const currentUser = auth.currentUser;
 
@@ -907,7 +910,10 @@
       if (!currentUser.emailVerified) {
         authCheckFinished = true;
         await signOut(auth);
-        window.location.replace("login.html");
+
+        if (!logoutInProgress && !logoutCompleted) {
+          window.location.replace("login.html");
+        }
         return;
       }
 
@@ -934,7 +940,7 @@
     } catch (error) {
       console.error("Dashboard authentication error:", error);
 
-      if (authCheckFinished) return;
+      if (authCheckFinished || logoutInProgress || logoutCompleted) return;
 
       authCheckFinished = true;
       clearTimeout(authCheckTimer);
@@ -950,12 +956,19 @@
   startAuthTimeout();
 
   onAuthStateChanged(auth, user => {
+    // Important: Firebase fires this listener after signOut().
+    // Wait for the logout handler to finish its loading state and redirect.
+    if (logoutInProgress || logoutCompleted) return;
+
     if (authCheckStarted) return;
+
     authCheckStarted = true;
     verifyAndShowDashboard(user);
   });
 
   retryAuthButton.addEventListener("click", () => {
+    if (logoutInProgress || logoutCompleted) return;
+
     authCheckFinished = false;
     authCheckStarted = false;
     authLoading.hidden = false;
@@ -971,20 +984,24 @@
   });
 
   function openLogoutModal() {
-    if (logoutInProgress) return;
+    if (logoutInProgress || logoutCompleted) return;
 
     logoutModal.hidden = false;
     logoutModalError.hidden = true;
     logoutProgress.hidden = true;
+    logoutProgressMessage.textContent =
+      "Connecting to Firebase and signing you out...";
+
     cancelLogoutButton.disabled = false;
     confirmLogoutButton.disabled = false;
     logoutButton.disabled = false;
+
     confirmLogoutButton.textContent = "Yes, Log Out";
     cancelLogoutButton.focus();
   }
 
   function closeLogoutModal() {
-    if (logoutInProgress) return;
+    if (logoutInProgress || logoutCompleted) return;
 
     logoutModal.hidden = true;
     logoutButton.focus();
@@ -1000,14 +1017,21 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !logoutModal.hidden && !logoutInProgress) {
+    if (
+      event.key === "Escape" &&
+      !logoutModal.hidden &&
+      !logoutInProgress &&
+      !logoutCompleted
+    ) {
       closeLogoutModal();
     }
   });
 
   confirmLogoutButton.addEventListener("click", async () => {
-    if (logoutInProgress) return;
+    if (logoutInProgress || logoutCompleted) return;
 
+    // Set this flag before calling Firebase so its auth listener
+    // cannot redirect the page prematurely.
     logoutInProgress = true;
 
     confirmLogoutButton.disabled = true;
@@ -1018,12 +1042,22 @@
     logoutProgress.hidden = false;
     logoutModalError.hidden = true;
 
+    logoutProgressMessage.textContent =
+      "Connecting to Firebase and signing you out...";
+
     try {
-      // Wait for Firebase to complete sign-out before redirecting.
+      // Firebase must finish signing out before the redirect.
       await signOut(auth);
 
-      logoutProgress.querySelector("span:last-child").textContent =
-        "Signed out successfully. Redirecting to Login...";
+      logoutCompleted = true;
+
+      logoutProgressMessage.textContent =
+        "You have been signed out successfully. Redirecting to Login...";
+
+      confirmLogoutButton.textContent = "Logged Out";
+
+      // Give the success message a moment to appear.
+      await new Promise(resolve => setTimeout(resolve, 900));
 
       window.location.replace("login.html");
 
@@ -1031,15 +1065,18 @@
       console.error("Logout error:", error);
 
       logoutInProgress = false;
+      logoutCompleted = false;
 
       confirmLogoutButton.disabled = false;
       cancelLogoutButton.disabled = false;
       logoutButton.disabled = false;
+
       confirmLogoutButton.textContent = "Yes, Log Out";
       logoutProgress.hidden = true;
 
       logoutModalError.textContent =
         "We couldn't log you out. Please check your connection and try again.";
+
       logoutModalError.hidden = false;
     }
   });
