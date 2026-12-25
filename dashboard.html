@@ -1,981 +1,523 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
-  <title>Dashboard | Cardonior</title>
-  <link rel="stylesheet" href="style.css">
-
+  <title>Sell Card | Cardonior</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin:0; background:#08111f; color:#f4f8ff; font-family:Arial,sans-serif; }
-    a { color:inherit; }
-    [hidden] { display:none !important; }
-
-    #authLoading {
-      min-height:100vh; display:flex; flex-direction:column;
-      align-items:center; justify-content:center; gap:17px;
-      padding:25px; background:#08111f; color:#d7e3f4; text-align:center;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .loading-logo { font-size:25px; font-weight:800; letter-spacing:2px; }
-    .loading-logo span { color:#20d6d1; }
-    .loading-spinner {
-      width:43px; height:43px; border:3px solid #173957;
-      border-top-color:#20d6d1; border-radius:50%;
-      animation:loadingSpin .8s linear infinite;
+    body {
+      min-height: 100vh;
+      background: #08111f;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
     }
-    @keyframes loadingSpin { to { transform:rotate(360deg); } }
-    .loading-message { font-size:15px; font-weight:600; margin:0; }
-    .loading-submessage { color:#829bb5; font-size:13px; margin:0; }
-
-    /* SIDEBAR */
-    .sidebar-backdrop {
-      position:fixed; inset:0; background:rgba(0,0,0,.72);
-      backdrop-filter:blur(3px); z-index:998;
+    .page {
+      max-width: 850px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: 125px;
     }
-    .sidebar {
-      position:fixed; top:0; left:0; bottom:0; width:280px;
-      background:linear-gradient(180deg,#07182b,#030c18);
-      border-right:1px solid #173957; padding:25px 17px 20px;
-      display:flex; flex-direction:column; z-index:999;
-      transform:translateX(-105%); transition:transform .28s ease;
-      box-shadow:15px 0 45px rgba(0,0,0,.4); overflow-y:auto;
+    .top-bar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid #1e3045;
     }
-    .sidebar.open { transform:translateX(0); }
-    .sidebar-header {
-      padding:8px 9px 23px; border-bottom:1px solid rgba(80,130,170,.17);
-      margin-bottom:20px;
+    .back-button {
+      position: absolute;
+      left: 22px;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #20d6b1;
+      text-decoration: none;
+      border: 1px solid #30445e;
+      border-radius: 12px;
     }
-    .brand {
-      display:inline-block; text-decoration:none; color:#fff;
-      font-size:26px; font-weight:800; letter-spacing:1.5px;
+    .back-button svg {
+      width: 23px;
+      height: 23px;
     }
-    .brand span,.footer-brand span { color:#20d6d1; }
-    .sidebar-caption {
-      margin:8px 0 0; color:#7894b0; font-size:11px;
-      font-weight:700; letter-spacing:1.8px; text-transform:uppercase;
+    .top-bar h1 {
+      font-size: 21px;
+      font-weight: 750;
     }
-
-    /* NEW CARDONIOR NAVIGATION BUTTON */
-    .cardonior-nav-toggle {
-      width:100%; min-height:49px; display:flex; align-items:center;
-      justify-content:space-between; gap:10px; padding:12px 13px;
-      margin:0 0 20px; border:1px solid #087fbd; border-radius:12px;
-      background:linear-gradient(110deg,#102e4d,#07172b);
-      color:#20d6d1; font-size:14px; font-weight:700; cursor:pointer;
-      transition:.2s;
+    .settlement {
+      padding: 28px 22px 25px;
+      border-bottom: 1px solid #1e3045;
     }
-    .cardonior-nav-toggle:hover {
-      border-color:#20d6d1; background:#102b45;
+    .settlement-label {
+      color: #aebed0;
+      font-size: 16px;
+      margin-bottom: 4px;
     }
-    .cardonior-nav-toggle-label {
-      display:flex; align-items:center; gap:11px;
+    .settlement-amount {
+      color: #20d6b1;
+      font-size: 42px;
+      line-height: 1.2;
+      font-weight: 800;
     }
-    .cardonior-nav-toggle svg { width:21px; height:21px; }
-    .cardonior-nav-chevron { transition:transform .2s; }
-    .cardonior-nav-toggle[aria-expanded="true"] .cardonior-nav-chevron {
-      transform:rotate(90deg);
+    .form-area {
+      padding: 26px 22px 30px;
     }
-
-    .cardonior-nav-panel {
-      margin:-9px 0 20px; padding:12px;
-      border:1px solid #087fbd; border-radius:13px;
-      background:linear-gradient(145deg,#102b49,#061426);
-      box-shadow:0 8px 25px rgba(0,0,0,.25);
+    .field {
+      min-width: 0;
+      margin-bottom: 25px;
     }
-    .cardonior-nav-heading {
-      margin:2px 8px 10px; color:#20d6d1;
-      font-size:11px; font-weight:700; letter-spacing:1.3px;
-      text-transform:uppercase;
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
     }
-    .cardonior-nav-panel a {
-      display:flex; align-items:center; gap:12px;
-      min-height:43px; padding:10px 11px; margin:3px 0;
-      border-radius:9px; color:#c5d7e9; text-decoration:none;
-      font-size:14px; font-weight:600; transition:.2s;
+    .field label {
+      display: block;
+      color: #f1f5f9;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 11px;
     }
-    .cardonior-nav-panel a:hover {
-      color:#20d6d1; background:#102e4d;
+    .field select,
+    .field input[type="number"],
+    .field input[type="text"] {
+      width: 100%;
+      height: 57px;
+      padding: 0 15px;
+      border: 1px solid #30445e;
+      border-radius: 12px;
+      background: #101d30;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
     }
-    .cardonior-nav-panel a svg {
-      width:19px; height:19px; flex-shrink:0;
+    .field select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%2320d6b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      background-size: 20px;
     }
-
-    .nav-section-label {
-      padding:0 11px; margin:0 0 12px; color:#66839e;
-      font-size:10px; font-weight:700; letter-spacing:1.7px;
-      text-transform:uppercase;
+    .field select:focus,
+    .field input:focus {
+      border-color: #20d6b1;
+      box-shadow: 0 0 0 2px rgba(32, 214, 177, 0.1);
     }
-    .side-nav { display:flex; flex-direction:column; gap:7px; }
-    .side-nav a {
-      display:flex; align-items:center; gap:14px; min-height:49px;
-      padding:12px 13px; border:1px solid transparent;
-      border-radius:12px; color:#b9cce0; text-decoration:none;
-      font-size:14px; font-weight:600; transition:.2s;
+    .field input::placeholder {
+      color: #8295aa;
     }
-    .side-nav a:hover {
-      background:#102b45; border-color:#173957; color:#20d6d1;
+    .field select option {
+      background: #101d30;
+      color: #fff;
     }
-    .side-nav a.active {
-      background:linear-gradient(110deg,rgba(8,125,220,.25),rgba(8,116,233,.12));
-      border-color:rgba(32,214,209,.32); color:#20d6d1;
-      box-shadow:inset 3px 0 #20d6d1;
+    .balance-field {
+      margin-bottom: 26px;
     }
-    .nav-icon {
-      width:22px; height:22px; flex-shrink:0;
-      display:flex; align-items:center; justify-content:center;
+    .balance-field input {
+      height: 62px !important;
+      font-size: 16px !important;
     }
-    .nav-icon svg { width:21px; height:21px; display:block; }
-    .sidebar-bottom {
-      margin-top:auto; padding-top:22px;
-      border-top:1px solid rgba(80,130,170,.17);
+    .extra-options {
+      display: none;
+      animation: appear 0.25s ease;
     }
-    .logout-button {
-      display:flex; align-items:center; justify-content:center; gap:11px;
-      width:100%; min-height:48px; padding:13px;
-      background:rgba(255,85,100,.07);
-      border:1px solid rgba(255,100,115,.23); border-radius:12px;
-      color:#ff929d; font-size:14px; font-weight:700; cursor:pointer;
-      transition:.2s;
+    .extra-options.visible {
+      display: block;
     }
-    .logout-button:hover {
-      background:rgba(255,85,100,.14); border-color:#ff6878;
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    .logout-button:disabled { opacity:.6; cursor:wait; }
-    .logout-button svg { width:19px; height:19px; }
-
-    /* MAIN AREA */
-    .main-area { width:100%; min-width:0; }
-    .topbar {
-      height:85px; padding:0 30px; border-bottom:1px solid #173957;
-      display:flex; align-items:center; justify-content:space-between;
-      gap:18px; background:#061222;
+    .option-section {
+      margin-bottom: 25px;
     }
-    .menu-button {
-      width:45px; height:45px; flex-shrink:0;
-      display:flex; align-items:center; justify-content:center;
-      flex-direction:column; gap:6px; border:1px solid #173957;
-      border-radius:12px; background:#0a1c31; cursor:pointer;
+    .option-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 750;
+      color: #f1f5f9;
+      margin-bottom: 12px;
     }
-    .menu-button:hover { border-color:#20d6d1; }
-    .menu-button span {
-      display:block; width:21px; height:2px;
-      border-radius:3px; background:#20d6d1;
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    .topbar-actions {
-      display:flex; align-items:center; gap:12px; min-width:0;
+    .choice-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
     }
-    .help-button,.notification-button {
-      width:42px; height:42px; flex-shrink:0;
-      display:flex; align-items:center; justify-content:center;
-      position:relative; border:1px solid #173957;
-      border-radius:12px; background:#0a1c31; color:#20d6d1;
-      text-decoration:none; transition:.2s;
+    .choice-button {
+      min-width: 125px;
+      min-height: 53px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #30445e;
+      border-radius: 12px;
+      background: #101d30;
+      color: #c4d1df;
+      font-size: 15px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
-    .help-button:hover,.notification-button:hover {
-      border-color:#20d6d1; background:#102b45;
+    .choice-input:checked + .choice-button {
+      color: #06151b;
+      background: #20d6b1;
+      border-color: #20d6b1;
     }
-    .help-button svg,.notification-button svg {
-      width:22px; height:22px;
+    .choice-input:focus-visible + .choice-button {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
     }
-    .top-profile {
-      display:flex; align-items:center; gap:12px;
-      text-decoration:none; font-weight:bold; min-width:0;
+    .code-field {
+      margin-top: 23px;
     }
-    .top-profile-info {
-      display:flex; flex-direction:column; align-items:flex-start;
-      gap:4px; min-width:0;
+    .code-field input {
+      height: 60px !important;
     }
-    .top-profile-name { overflow-wrap:anywhere; }
-    .rank-label { color:#20d6d1; font-size:11px; font-weight:600; }
-    .top-avatar {
-      width:45px; height:45px; flex-shrink:0;
-      border:2px solid #20d6d1; border-radius:50%; overflow:hidden;
-      display:flex; align-items:center; justify-content:center;
-      background:#173957; color:white; font-size:17px; font-weight:bold;
+    .optional {
+      color: #8295aa;
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 5px;
     }
-    .top-avatar img { width:100%; height:100%; object-fit:cover; }
-
-    .dashboard-main { max-width:1500px; margin:auto; padding:24px 28px 35px; }
-
-    /* WELCOME */
-    .welcome-banner {
-      min-height:220px; padding:30px; border:1px solid #087cc4;
-      border-radius:19px;
-      background:radial-gradient(circle at 90% 40%,#0758a7 0%,transparent 35%),
-      linear-gradient(120deg,#082c55,#03182f 70%,#034b79);
-      display:flex; align-items:center; justify-content:space-between;
-      gap:25px; overflow:hidden; position:relative;
+    .upload-section {
+      margin-top: 27px;
     }
-    .welcome-text { position:relative; z-index:2; min-width:0; }
-    .welcome-text h1 { margin:0 0 7px; font-size:clamp(24px,4vw,35px); }
-    .welcome-text h2 {
-      margin:0 0 12px; font-size:clamp(27px,4vw,42px);
-      color:#20d6d1; overflow-wrap:anywhere;
+    .upload-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 750;
+      margin-bottom: 13px;
     }
-    .welcome-text p { color:#d2e6f7; line-height:1.6; margin:0; }
-    .globe-art {
-      width:min(35%,300px); min-width:170px; flex-shrink:0;
-      position:relative; z-index:1;
-      filter:drop-shadow(0 0 18px rgba(0,180,255,.35));
+    .upload-button {
+      width: 145px;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101d30;
+      border: 1px dashed #456077;
+      border-radius: 15px;
+      cursor: pointer;
+      overflow: hidden;
     }
-    .globe-art svg { display:block; width:100%; height:auto; }
-
-    /* PANELS */
-    .panel {
-      margin-top:22px; padding:23px; border-radius:18px;
-      background:linear-gradient(130deg,#102b49,#07172b);
-      border:1px solid #17466e; box-shadow:0 8px 25px rgba(0,0,0,.12);
+    .upload-button:hover {
+      border-color: #20d6b1;
     }
-    .panel-heading {
-      display:flex; align-items:center; justify-content:space-between;
-      gap:12px; margin-bottom:18px;
+    .upload-button svg {
+      width: 38px;
+      height: 38px;
+      color: #20d6b1;
     }
-    .panel-heading h2 { margin:0; font-size:21px; }
-    .panel-heading a {
-      color:#20d6d1; text-decoration:none; font-size:14px; font-weight:bold;
+    .upload-button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
     }
-
-    /* SHORTCUTS */
-    .quick-shortcuts {
-      display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
-      margin-top:22px; padding:22px 12px;
-      border:1px solid #17466e; border-radius:18px;
-      background:linear-gradient(130deg,#102b49,#07172b);
+    #cardImage {
+      display: none;
     }
-    .quick-shortcut {
-      display:flex; flex-direction:column; align-items:center;
-      justify-content:center; gap:12px; min-width:0; padding:12px 4px;
-      color:#f4f8ff; text-align:center; text-decoration:none;
-      transition:color .2s,transform .2s;
+    .bottom-action {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 15px 22px max(20px, env(safe-area-inset-bottom));
+      background: rgba(8, 17, 31, 0.97);
+      border-top: 1px solid #1e3045;
+      z-index: 10;
     }
-    .shortcut-icon {
-      width:76px; height:76px; overflow:hidden;
-      display:flex; align-items:center; justify-content:center;
-      border-radius:16px; border:1px solid #244568;
-      background:linear-gradient(145deg,#142d49,#07172b);
-      box-shadow:0 5px 16px rgba(0,0,0,.3);
+    .bottom-inner {
+      max-width: 806px;
+      margin: 0 auto;
     }
-    .shortcut-icon svg { display:block; width:43px; height:43px; }
-    .quick-shortcut span { font-size:15px; font-weight:600; }
-    .quick-shortcut:hover { color:#20d6d1; transform:translateY(-3px); }
-
-    /* WALLET */
-    .wallet-panel {
-      display:flex; align-items:center; justify-content:space-between;
-      gap:18px; flex-wrap:wrap; border-color:#087fbd;
-      background:linear-gradient(120deg,#103b63,#07172c);
+    .sell-button {
+      width: 100%;
+      height: 59px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(100deg, #20d6b1, #12b99d);
+      color: #06151b;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .wallet-information { display:flex; align-items:center; gap:22px; }
-    .wallet-icon {
-      width:85px; height:85px; flex-shrink:0;
-      display:flex; align-items:center; justify-content:center;
-      border-radius:20px; background:linear-gradient(145deg,#14518a,#092849);
-      border:1px solid #2676b5; box-shadow:inset 0 0 18px rgba(32,214,209,.12);
-    }
-    .wallet-icon svg { width:48px; height:48px; display:block; }
-    .wallet-information p { color:#b9cde1; margin:0 0 8px; }
-    .wallet-amount-row { display:flex; align-items:center; gap:8px; }
-    .wallet-amount { margin:0; font-size:clamp(29px,5vw,40px); }
-    .balance-toggle {
-      width:40px; height:40px; display:inline-flex;
-      align-items:center; justify-content:center; background:transparent;
-      color:#b9cde1; border:none; border-radius:50%; padding:7px;
-      cursor:pointer; transition:color .2s,background .2s;
-    }
-    .balance-toggle:hover { color:#20d6d1; background:rgba(32,214,209,.1); }
-    .balance-toggle svg { width:23px; height:23px; display:block; }
-    .primary-button,.outline-button {
-      display:inline-flex; align-items:center; justify-content:center;
-      gap:9px; padding:15px 25px; border-radius:30px;
-      text-decoration:none; font-weight:bold; font-size:14px; transition:.2s;
-    }
-    .primary-button {
-      color:#041526; background:linear-gradient(110deg,#20d6d1,#08b7ed);
-      border:none;
-    }
-    .outline-button { color:#20d6d1; border:1px solid #20d6d1; background:transparent; }
-    .primary-button:hover,.outline-button:hover {
-      transform:translateY(-2px); box-shadow:0 0 15px rgba(32,214,209,.2);
-    }
-
-    /* TRANSACTIONS */
-    .activity-panel { overflow:hidden; }
-    .activity-icon { color:#20d6d1; margin-right:8px; }
-    .empty-activity {
-      text-align:center; padding:28px 12px; color:#b9cde1;
-      line-height:1.7; background:#0a1c31; border-radius:12px;
-    }
-    .empty-activity span { display:block; font-size:30px; margin-bottom:9px; }
-
-    /* MARKETPLACE */
-    .marketplace-panel {
-      display:flex; align-items:center; justify-content:space-between;
-      gap:25px; flex-wrap:wrap; background:linear-gradient(115deg,#102e4d,#06172b);
-    }
-    .marketplace-content { flex:1; min-width:220px; }
-    .marketplace-content h2 { margin:0 0 9px; }
-    .marketplace-content p { color:#b9cde1; line-height:1.6; margin:0; }
-    .marketplace-buttons { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
-
-    /* GIFT CARD PICTURES */
-    .gift-card-art {
-      display:flex; align-items:center; justify-content:center;
-      gap:9px; min-width:310px; padding:22px 15px; perspective:1000px;
-    }
-    .gift-card {
-      width:116px; height:158px; flex-shrink:0; overflow:hidden;
-      position:relative; border-radius:13px; background:#fff;
-      border:1px solid rgba(255,255,255,.22);
-      box-shadow:0 14px 28px rgba(0,0,0,.4);
-      transition:transform .3s ease,box-shadow .3s ease;
-    }
-    .gift-card img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
-    .gift-card.google { transform:rotate(-8deg) translateY(5px); z-index:1; }
-    .gift-card.apple {
-      width:124px; height:170px; transform:translateY(-5px) scale(1.04);
-      z-index:3; box-shadow:0 20px 38px rgba(0,0,0,.5);
-    }
-    .gift-card.steam { transform:rotate(8deg) translateY(5px); z-index:1; }
-    .gift-card-art:hover .gift-card.google { transform:rotate(-5deg) translateY(0); }
-    .gift-card-art:hover .gift-card.apple { transform:translateY(-9px) scale(1.07); }
-    .gift-card-art:hover .gift-card.steam { transform:rotate(5deg) translateY(0); }
-
-    /* FOOTER */
-    .dashboard-footer {
-      margin-top:0; padding:25px 30px; border-top:1px solid #173957;
-      background:#030e1c; display:flex; justify-content:space-between;
-      align-items:center; gap:15px; flex-wrap:wrap;
-    }
-    .footer-brand { font-size:22px; font-weight:bold; }
-    .dashboard-footer p { color:#9fb5cc; font-size:13px; margin:7px 0 0; }
-    .footer-powered { color:#b9cde1; font-size:14px; }
-    .footer-powered strong { color:#20d6d1; }
-
-    #authError {
-      display:none; min-height:100vh; text-align:center;
-      padding:100px 20px; color:#ffb1b1;
-    }
-    #authError a { color:#20d6d1; }
-
-    @media(max-width:850px) {
-      .dashboard-main { padding:20px 17px 30px; }
-      .globe-art { width:30%; min-width:145px; }
-    }
-    @media(max-width:650px) {
-      .sidebar { width:min(285px,85vw); }
-      .topbar { height:65px; padding:0 17px; }
-      .menu-button { width:41px; height:41px; }
-      .topbar-actions { gap:8px; }
-      .help-button,.notification-button { width:37px; height:37px; }
-      .top-profile { font-size:13px; gap:8px; }
-      .top-avatar { width:37px; height:37px; font-size:14px; }
-      .rank-label { font-size:10px; }
-      .dashboard-main { padding:16px 13px 25px; }
-      .welcome-banner { padding:22px 16px; gap:8px; min-height:170px; }
-      .welcome-text h1 { font-size:19px; }
-      .welcome-text h2 { font-size:23px; }
-      .welcome-text p { font-size:12px; }
-      .globe-art { width:32%; min-width:100px; margin-right:-12px; }
-      .panel { padding:17px; margin-top:16px; }
-      .quick-shortcuts { margin-top:16px; padding:17px 6px; gap:4px; }
-      .shortcut-icon { width:48px; height:48px; }
-      .shortcut-icon svg { width:29px; height:29px; }
-      .quick-shortcut { gap:10px; padding:10px 2px; }
-      .quick-shortcut span { font-size:13px; }
-      .wallet-icon { width:65px; height:65px; }
-      .wallet-information { gap:13px; }
-      .wallet-panel .primary-button { width:100%; }
-      .gift-card-art { min-width:100%; gap:7px; padding:20px 4px; }
-      .gift-card { width:88px; height:120px; }
-      .gift-card.apple { width:96px; height:132px; }
-      .marketplace-buttons { flex-direction:column; }
-      .marketplace-buttons a { width:100%; }
-      .dashboard-footer { padding:22px 16px; }
-    }
-    @media(max-width:380px) {
-      .welcome-text h1 { font-size:17px; }
-      .welcome-text h2 { font-size:19px; }
-      .globe-art { min-width:85px; }
-      .top-profile { gap:6px; }
-      .top-profile-name { max-width:115px; }
-      .quick-shortcuts { gap:2px; padding:15px 3px; }
-      .shortcut-icon { width:39px; height:39px; }
-      .shortcut-icon svg { width:25px; height:25px; }
-      .quick-shortcut span { font-size:11px; }
-      .gift-card-art { gap:5px; }
-      .gift-card { width:78px; height:108px; }
-      .gift-card.apple { width:86px; height:119px; }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after {
-        animation-duration:.01ms !important;
-        transition-duration:.01ms !important;
+    @media (max-width: 380px) {
+      .form-area {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .settlement {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .field-row {
+        gap: 10px;
+      }
+      .field select {
+        padding-left: 10px;
+        font-size: 13px;
+      }
+      .choice-button {
+        min-width: 110px;
+        padding: 0 17px;
+      }
+      .bottom-action {
+        padding-left: 16px;
+        padding-right: 16px;
       }
     }
   </style>
 </head>
-
 <body>
-
-<div id="authLoading" role="status" aria-live="polite">
-  <div class="loading-logo">CARD<span>ONIOR</span></div>
-  <div class="loading-spinner" aria-hidden="true"></div>
-  <p class="loading-message">Loading your Dashboard...</p>
-  <p class="loading-submessage">Please wait.</p>
-</div>
-
-<div id="authError">
-  <p id="authErrorMessage">Unable to verify your account.</p>
-  <p><a href="login.html">Go to Login</a></p>
-</div>
-
-<div class="dashboard-layout" id="dashboardContent" hidden>
-
-  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
-
-  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-
-    <div class="sidebar-header">
-      <a href="dashboard.html" class="brand">
-        CARD<span>ONIOR</span>
-      </a>
-      <p class="sidebar-caption">Member navigation</p>
-    </div>
-
-    <!-- NEW SECOND NAVIGATION MENU -->
-    <button
-      type="button"
-      class="cardonior-nav-toggle"
-      id="cardoniorNavToggle"
-      aria-expanded="false"
-      aria-controls="cardoniorNavPanel">
-
-      <span class="cardonior-nav-toggle-label">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        Cardonior Navigation
-      </span>
-
-      <svg class="cardonior-nav-chevron" viewBox="0 0 24 24"
-           fill="none" stroke="currentColor" stroke-width="2.5"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="m9 18 6-6-6-6"/>
+<div class="page">
+  <header class="top-bar">
+    <a href="dashboard.html" class="back-button"
+       aria-label="Back to Dashboard">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6"/>
       </svg>
-    </button>
+    </a>
+    <h1>Sell Card</h1>
+  </header>
 
-    <nav class="cardonior-nav-panel" id="cardoniorNavPanel" hidden
-         aria-label="Cardonior navigation links">
+  <section class="settlement">
+    <div class="settlement-label">Settlement Amount</div>
+    <div class="settlement-amount">₦ 0</div>
+  </section>
 
-      <p class="cardonior-nav-heading">Cardonior Navigation</p>
+  <main class="form-area">
+    <form id="sellForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="" selected disabled>Category</option>
+            <option value="Amazon">Amazon</option>
+            <option value="Apple (iTunes)">Apple (iTunes)</option>
+            <option value="Google Play">Google Play</option>
+            <option value="Steam">Steam</option>
+            <option value="PlayStation">PlayStation</option>
+            <option value="Xbox">Xbox</option>
+            <option value="Sephora">Sephora</option>
+            <option value="Walmart">Walmart</option>
+          </select>
+        </div>
 
-      <a href="dashboard.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/>
-        </svg>
-        Home
-      </a>
-
-      <a href="rates.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/>
-        </svg>
-        Rates
-      </a>
-
-      <a href="countries.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
-        </svg>
-        Countries
-      </a>
-
-      <a href="dashboard.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <rect x="3" y="3" width="8" height="8" rx="1"/>
-          <rect x="13" y="3" width="8" height="5" rx="1"/>
-          <rect x="13" y="10" width="8" height="11" rx="1"/>
-          <rect x="3" y="13" width="8" height="8" rx="1"/>
-        </svg>
-        Dashboard
-      </a>
-
-      <a href="help.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/>
-          <path d="M12 17.5h.01"/>
-        </svg>
-        Help
-      </a>
-
-      <a href="about.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 11v5M12 7h.01"/>
-        </svg>
-        About Cardonior
-      </a>
-
-    </nav>
-
-    <p class="nav-section-label">Main menu</p>
-
-    <nav class="side-nav">
-
-      <a href="dashboard.html" class="active" aria-current="page">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="8" height="8" rx="2"/>
-            <rect x="13" y="3" width="8" height="5" rx="2"/>
-            <rect x="13" y="10" width="8" height="11" rx="2"/>
-            <rect x="3" y="13" width="8" height="8" rx="2"/>
-          </svg>
-        </span>
-        Dashboard
-      </a>
-
-      <a href="profile.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21c0-4.2 3.3-7 8-7s8 2.8 8 7"/>
-          </svg>
-        </span>
-        Profile
-      </a>
-
-      <a href="wallet.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="15" rx="3"/>
-            <path d="M3 9h18M15 14h6"/>
-            <circle cx="15" cy="14" r=".7" fill="currentColor"/>
-            <path d="M6 5V4a2 2 0 0 1 2-2h11"/>
-          </svg>
-        </span>
-        Wallet
-      </a>
-
-      <a href="transactions.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/>
-            <path d="M3 3v5h5M12 7v5l3 2"/>
-          </svg>
-        </span>
-        Transactions
-      </a>
-
-      <a href="buy.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"/>
-            <circle cx="10" cy="21" r="1"/>
-            <circle cx="18" cy="21" r="1"/>
-          </svg>
-        </span>
-        Marketplace
-      </a>
-
-      <a href="settings.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/>
-          </svg>
-        </span>
-        Settings
-      </a>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-      <button type="button" class="logout-button" id="logoutButton">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
-        </svg>
-        Log Out
-      </button>
-    </div>
-
-  </aside>
-
-  <div class="main-area">
-
-    <header class="topbar">
-
-      <button type="button" class="menu-button" id="menuButton"
-        aria-label="Open menu" aria-expanded="false"
-        aria-controls="sidebar" title="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="topbar-actions">
-
-        <!-- NEW HELP ICON BEFORE NOTIFICATIONS -->
-        <a href="help.html" class="help-button"
-           aria-label="Help and support" title="Help and support">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-               aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/>
-            <path d="M12 17.5h.01"/>
-          </svg>
-        </a>
-
-        <a href="notification.html" class="notification-button"
-           aria-label="Notifications" title="Notifications">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round"
-               stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-            <path d="M10 21h4"/>
-          </svg>
-        </a>
-
-        <a href="profile.html" class="top-profile">
-          <div class="top-avatar" id="topAvatar">C</div>
-          <div class="top-profile-info">
-            <span class="top-profile-name" id="topProfileName">Member</span>
-            <span class="rank-label">Rank: Not assigned yet</span>
-          </div>
-        </a>
-
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" required disabled>
+            <option value="" selected disabled>Country</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Germany</option>
+            <option>France</option>
+            <option>Singapore</option>
+            <option>Japan</option>
+            <option>Italy</option>
+            <option>Spain</option>
+            <option>Taiwan</option>
+            <option>Brazil</option>
+            <option>Mexico</option>
+            <option>Philippines</option>
+          </select>
+        </div>
       </div>
-    </header>
 
-    <main class="dashboard-main">
+      <div class="field balance-field">
+        <label for="balance">Balance</label>
+        <input
+          type="number"
+          id="balance"
+          placeholder="Please enter the card balance"
+          min="0.01"
+          step="0.01"
+          required
+        >
+      </div>
 
-      <section class="welcome-banner">
-        <div class="welcome-text">
-          <h1>Welcome back,</h1>
-          <h2 id="welcomeName">Member!</h2>
-          <p>Here's what's happening with your Cardonior account.</p>
-        </div>
-
-        <div class="globe-art" aria-hidden="true">
-          <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="globeFill" cx="35%" cy="30%">
-                <stop offset="0%" stop-color="#39d9ff"/>
-                <stop offset="55%" stop-color="#0878d8"/>
-                <stop offset="100%" stop-color="#031b55"/>
-              </radialGradient>
-              <linearGradient id="globeLine" x1="0" y1="0" x2="1" y2="1">
-                <stop stop-color="#20d6d1"/>
-                <stop offset="1" stop-color="#168bff"/>
-              </linearGradient>
-              <clipPath id="globeClip">
-                <circle cx="150" cy="120" r="88"/>
-              </clipPath>
-            </defs>
-            <circle cx="150" cy="120" r="91" fill="url(#globeFill)"
-              stroke="#1ebeff" stroke-width="2"/>
-            <g clip-path="url(#globeClip)" fill="none"
-              stroke="#65d9ff" stroke-opacity=".55">
-              <ellipse cx="150" cy="120" rx="42" ry="88"/>
-              <ellipse cx="150" cy="120" rx="72" ry="88"/>
-              <ellipse cx="150" cy="120" rx="88" ry="35"/>
-              <ellipse cx="150" cy="120" rx="88" ry="65"/>
-              <path d="M55 120H245M65 80H235M65 160H235"/>
-            </g>
-            <g fill="#36baff" opacity=".85">
-              <path d="M116 65l18-10 13 7 4 14-13 9-7 16-14-4-8-16z"/>
-              <path d="M165 95l18-7 20 11-4 17-15 7-9 20-12-8 3-18-12-10z"/>
-              <path d="M105 137l17-4 13 12-5 19-15 8-12-15z"/>
-              <path d="M182 153l15-8 16 8-6 18-19 9-9-13z"/>
-            </g>
-            <ellipse cx="150" cy="120" rx="137" ry="34"
-              transform="rotate(-25 150 120)" fill="none"
-              stroke="url(#globeLine)" stroke-width="3"/>
-            <circle cx="272" cy="62" r="4" fill="#7ceaff"/>
-            <circle cx="35" cy="178" r="3" fill="#20d6d1"/>
-          </svg>
-        </div>
-      </section>
-
-      <section class="quick-shortcuts" aria-label="Quick shortcuts">
-
-        <a href="coupon.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#f5c542"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 9h24v10a7 7 0 0 0 0 14v10H20V33a7 7 0 0 0 0-14V9Z"/>
-              <path d="M28 17h8M28 25h8M28 33h8"/>
-              <path d="m25 49 7 6 7-6"/>
-            </svg>
-          </div>
-          <span>Coupon</span>
-        </a>
-
-        <a href="insider.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#b58aff"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="32" cy="20" r="10"/>
-              <path d="M13 53c1-12 8-19 19-19s18 7 19 19M22 49h20"/>
-            </svg>
-          </div>
-          <span>Insider</span>
-        </a>
-
-        <a href="scan.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#ff626f"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M32 7 52 15v15c0 13-8 22-20 28C20 52 12 43 12 30V15L32 7Z"/>
-              <path d="M32 20v15"/>
-              <circle cx="32" cy="43" r="1.8" fill="#ff626f" stroke="none"/>
-            </svg>
-          </div>
-          <span>Scan</span>
-        </a>
-
-        <a href="ranking.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#f5c542"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M25 10h14v9a7 7 0 0 1-14 0v-9Z"/>
-              <path d="M25 14H15v5a10 10 0 0 0 10 10M39 14h10v5a10 10 0 0 1-10 10"/>
-              <path d="M32 26v12M23 39h18M27 39v7h10v-7M14 53h36"/>
-              <path d="M12 45h12v8H12zM26 45h12v8H26zM40 45h12v8H40z"/>
-            </svg>
-          </div>
-          <span>Ranking</span>
-        </a>
-
-      </section>
-
-      <section class="panel wallet-panel">
-        <div class="wallet-information">
-          <div class="wallet-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#62baff"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="8" y="15" width="48" height="36" rx="7"/>
-              <path d="M8 23h48M40 32h16v12H40a6 6 0 0 1 0-12Z"/>
-              <circle cx="43" cy="38" r="1.5" fill="#62baff" stroke="none"/>
-            </svg>
-          </div>
-
-          <div>
-            <p>Wallet Balance</p>
-            <div class="wallet-amount-row">
-              <h2 class="wallet-amount" data-balance-value="₦0.00"
-                  data-balance-mask="••••••">₦0.00</h2>
-              <button type="button" class="balance-toggle" id="balanceToggle"
-                aria-label="Hide balance" aria-pressed="false" title="Hide balance">
-                <svg id="balanceEyeIcon" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true">
-                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
-              </button>
+      <div class="extra-options" id="extraOptions">
+        <section class="option-section">
+          <span class="option-title">Type</span>
+          <div class="choice-row">
+            <div>
+              <input class="choice-input" type="radio"
+                name="cardType" id="physical" value="Physical">
+              <label class="choice-button" for="physical">
+                Physical
+              </label>
+            </div>
+            <div>
+              <input class="choice-input" type="radio"
+                name="cardType" id="codeType" value="Code">
+              <label class="choice-button" for="codeType">
+                Code
+              </label>
             </div>
           </div>
-        </div>
+        </section>
 
-        <a href="wallet.html" class="primary-button">My Wallet &nbsp; →</a>
-      </section>
-
-      <section class="panel activity-panel">
-        <div class="panel-heading">
-          <h2><span class="activity-icon">◷</span>Recent Transactions</h2>
-          <a href="transactions.html">View All →</a>
-        </div>
-        <div class="empty-activity">
-          <span>◷</span>
-          No transaction activity is available yet.
-        </div>
-      </section>
-
-      <section class="panel marketplace-panel">
-        <div class="marketplace-content">
-          <h2>🛒 &nbsp; Marketplace</h2>
-          <p>Explore Cardonior's gift-card marketplace.</p>
-          <div class="marketplace-buttons">
-            <a href="buy.html" class="primary-button">🛒 &nbsp; Buy Gift Cards →</a>
-            <a href="sell.html" class="outline-button">◈ &nbsp; Sell Gift Cards →</a>
+        <section class="option-section">
+          <span class="option-title">Speed</span>
+          <div class="choice-row">
+            <div>
+              <input class="choice-input" type="radio"
+                name="speed" id="fast" value="Fast" checked>
+              <label class="choice-button" for="fast">
+                Fast
+              </label>
+            </div>
           </div>
+        </section>
+
+        <div class="field code-field">
+          <label for="cardCode">
+            Code <span class="optional">Optional</span>
+          </label>
+          <input
+            type="text"
+            id="cardCode"
+            placeholder="Please enter the Code optional"
+            autocomplete="off"
+          >
         </div>
 
-        <div class="gift-card-art"
-             aria-label="Apple, Google Play and Steam gift card pictures">
-          <div class="gift-card google">
-            <img src="https://media.shopmyexchange.com/is/image/aafes/3722706_0002%3A2000-full-web?fmt=jpg&hei=1134&wid=1134"
-              alt="Google Play gift card" loading="lazy" decoding="async">
-          </div>
-          <div class="gift-card apple">
-            <img src="https://m.media-amazon.com/images/I/51eDjXbjMpL._AC_US1400_.jpg"
-              alt="Apple gift card" loading="lazy" decoding="async">
-          </div>
-          <div class="gift-card steam">
-            <img src="https://titan.com.pa/cdn/shop/files/tarjeta-digital-steam-de-100-steam-30224382-7226298.jpg?v=1773202749&width=1946"
-              alt="Steam gift card" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <footer class="dashboard-footer">
-      <div>
-        <div class="footer-brand">CARD<span>ONIOR</span></div>
-        <p>Trade · Buy · Sell · Globally</p>
+        <section class="upload-section">
+          <label class="upload-title" for="cardImage">
+            Upload card image
+          </label>
+          <label for="cardImage" class="upload-button">
+            <svg id="cameraIcon" viewBox="0 0 24 24"
+                 fill="currentColor" aria-hidden="true">
+              <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            </svg>
+            <img id="imagePreview" alt="Selected card image">
+          </label>
+          <input type="file" id="cardImage"
+            accept="image/jpeg,image/png,image/webp">
+        </section>
       </div>
-      <div class="footer-powered">
-        Powered by <strong>TWENTY TWO LABS</strong>
-      </div>
-    </footer>
+    </form>
+  </main>
 
+  <div class="bottom-action">
+    <div class="bottom-inner">
+      <button type="button" class="sell-button" id="sellButton">
+        Sell
+      </button>
+    </div>
   </div>
 </div>
 
 <script>
-  // EXISTING SIDEBAR MENU
-  const menuButton = document.getElementById("menuButton");
-  const sidebar = document.getElementById("sidebar");
-  const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+  const category = document.getElementById("category");
+  const country = document.getElementById("country");
+  const extraOptions = document.getElementById("extraOptions");
+  const balance = document.getElementById("balance");
+  const cardImage = document.getElementById("cardImage");
+  const imagePreview = document.getElementById("imagePreview");
+  const cameraIcon = document.getElementById("cameraIcon");
+  const sellButton = document.getElementById("sellButton");
 
-  function openMenu() {
-    sidebar.classList.add("open");
-    sidebarBackdrop.hidden = false;
-    menuButton.setAttribute("aria-expanded", "true");
-    menuButton.setAttribute("aria-label", "Close menu");
-    menuButton.title = "Close menu";
-  }
+  category.addEventListener("change", function() {
+    const selected = Boolean(category.value);
+    country.disabled = !selected;
+    extraOptions.classList.toggle("visible", selected);
 
-  function closeMenu() {
-    sidebar.classList.remove("open");
-    sidebarBackdrop.hidden = true;
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open menu");
-    menuButton.title = "Open menu";
-  }
-
-  menuButton.addEventListener("click", () => {
-    sidebar.classList.contains("open") ? closeMenu() : openMenu();
-  });
-
-  sidebarBackdrop.addEventListener("click", closeMenu);
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeMenu();
-      closeCardoniorNavigation();
+    if (!selected) {
+      country.value = "";
     }
   });
 
-  // NEW CARDONIOR NAVIGATION EXPANDER
-  const cardoniorNavToggle = document.getElementById("cardoniorNavToggle");
-  const cardoniorNavPanel = document.getElementById("cardoniorNavPanel");
+  cardImage.addEventListener("change", function() {
+    const file = cardImage.files[0];
+    if (!file) return;
 
-  function openCardoniorNavigation() {
-    cardoniorNavPanel.hidden = false;
-    cardoniorNavToggle.setAttribute("aria-expanded", "true");
-  }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      alert("Please select a JPG, PNG or WEBP image.");
+      cardImage.value = "";
+      return;
+    }
 
-  function closeCardoniorNavigation() {
-    cardoniorNavPanel.hidden = true;
-    cardoniorNavToggle.setAttribute("aria-expanded", "false");
-  }
+    if (file.size > 5 * 1024 * 1024) {
+      alert("Please select an image smaller than 5MB.");
+      cardImage.value = "";
+      return;
+    }
 
-  cardoniorNavToggle.addEventListener("click", () => {
-    if (cardoniorNavPanel.hidden) {
-      openCardoniorNavigation();
-    } else {
-      closeCardoniorNavigation();
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      imagePreview.src = event.target.result;
+      imagePreview.style.display = "block";
+      cameraIcon.style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  sellButton.addEventListener("click", function() {
+    const form = document.getElementById("sellForm");
+
+    if (!form.reportValidity()) return;
+    if (!category.value || !country.value) return;
+
+    if (Number(balance.value) <= 0) {
+      balance.setCustomValidity("Enter a valid card balance.");
+      balance.reportValidity();
+      balance.setCustomValidity("");
+      return;
+    }
+
+    if (!document.querySelector('input[name="cardType"]:checked')) {
+      alert("Please select Physical or Code.");
+      return;
     }
   });
-
-  // BALANCE VISIBILITY
-  const BALANCE_VISIBILITY_KEY = "cardonior_balance_visible";
-  const balanceToggle = document.getElementById("balanceToggle");
-  const balanceEyeIcon = document.getElementById("balanceEyeIcon");
-
-  const eyeIcon = `
-    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-    <circle cx="12" cy="12" r="3"/>
-  `;
-
-  const eyeOffIcon = `
-    <path d="M3 3l18 18"/>
-    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-    <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
-    <path d="M6.6 6.6C3.6 8.5 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
-  `;
-
-  function isBalanceVisible() {
-    return localStorage.getItem(BALANCE_VISIBILITY_KEY) !== "false";
-  }
-
-  function updateBalanceVisibility() {
-    const visible = isBalanceVisible();
-
-    document.querySelectorAll("[data-balance-value]").forEach(balance => {
-      balance.textContent = visible
-        ? balance.dataset.balanceValue
-        : balance.dataset.balanceMask;
-    });
-
-    balanceEyeIcon.innerHTML = visible ? eyeIcon : eyeOffIcon;
-    balanceToggle.setAttribute("aria-label", visible ? "Hide balance" : "Show balance");
-    balanceToggle.setAttribute("aria-pressed", String(!visible));
-    balanceToggle.title = visible ? "Hide balance" : "Show balance";
-  }
-
-  balanceToggle.addEventListener("click", () => {
-    localStorage.setItem(BALANCE_VISIBILITY_KEY, String(!isBalanceVisible()));
-    updateBalanceVisibility();
-  });
-
-  window.addEventListener("storage", event => {
-    if (event.key === BALANCE_VISIBILITY_KEY) updateBalanceVisibility();
-  });
-
-  updateBalanceVisibility();
 </script>
 
 <script type="module">
-  import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    initializeApp,
+    getApps
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
   import {
-    getAuth,
-    onAuthStateChanged,
-    signOut
+    getAuth
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+  // EXACT FIREBASE CONFIGURATION FROM DASHBOARD
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5ZxHdsKFEQmKDKhf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -984,92 +526,44 @@
     measurementId: "G-PQ1GR8XCC9"
   };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-
-  const authLoading = document.getElementById("authLoading");
-  const authError = document.getElementById("authError");
-  const authErrorMessage = document.getElementById("authErrorMessage");
-  const dashboardContent = document.getElementById("dashboardContent");
-  const logoutButton = document.getElementById("logoutButton");
-
-  function showError(message) {
-    authLoading.hidden = true;
-    dashboardContent.hidden = true;
-    authError.style.display = "block";
-    authErrorMessage.textContent = message;
-  }
-
-  function setTopAvatar(element, picture, name) {
-    if (picture) {
-      const image = document.createElement("img");
-      image.src = picture;
-      image.alt = "Profile picture";
-      image.onerror = () => {
-        element.textContent = name.charAt(0).toUpperCase();
-      };
-      element.replaceChildren(image);
-    } else {
-      element.textContent = name.charAt(0).toUpperCase();
-    }
-  }
-
-  onAuthStateChanged(auth, async user => {
-    if (!user) {
-      window.location.replace("login.html");
-      return;
-    }
-
+  async function checkMemberAccess() {
     try {
-      await user.reload();
+      const app = getApps().length
+        ? getApps()[0]
+        : initializeApp(firebaseConfig);
 
-      if (!auth.currentUser || !auth.currentUser.emailVerified) {
-        await signOut(auth);
+      const auth = getAuth(app);
+
+      // Wait until Firebase restores the saved login session.
+      await auth.authStateReady();
+
+      const user = auth.currentUser;
+
+      if (!user) {
         window.location.replace("login.html");
         return;
       }
 
+      await user.reload();
+
       const currentUser = auth.currentUser;
-      const displayName = currentUser.displayName || "Cardonior User";
 
-      const savedPicture = localStorage.getItem("cardonior_profile_photo");
-      const picture = savedPicture || currentUser.photoURL || "";
+      if (!currentUser) {
+        window.location.replace("login.html");
+        return;
+      }
 
-      document.getElementById("welcomeName").textContent = displayName + "!";
-      document.getElementById("topProfileName").textContent = displayName;
-
-      setTopAvatar(
-        document.getElementById("topAvatar"),
-        picture,
-        displayName
-      );
-
-      authLoading.hidden = true;
-      authError.style.display = "none";
-      dashboardContent.hidden = false;
+      if (!currentUser.emailVerified) {
+        window.location.replace("login.html");
+        return;
+      }
 
     } catch (error) {
-      console.error("Dashboard authentication error:", error);
-      showError("We couldn't verify your account. Please log in again.");
+      console.error("Sell authentication check:", error);
     }
-  });
+  }
 
-  // LOG OUT
-  logoutButton.addEventListener("click", async () => {
-    logoutButton.disabled = true;
-    logoutButton.textContent = "Please wait...";
-
-    try {
-      await signOut(auth);
-      window.location.replace("login.html");
-    } catch (error) {
-      console.error("Logout error:", error);
-      logoutButton.disabled = false;
-      logoutButton.textContent = "Log Out";
-      alert("Unable to log out. Please try again.");
-    }
-  });
+  checkMemberAccess();
 </script>
-
 </body>
 </html>
