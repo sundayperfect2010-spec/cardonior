@@ -592,9 +592,11 @@
           "This website domain is not yet authorized in Firebase."
       };
 
+      const errorCode = error.code || "unknown";
+
       message.textContent =
-        messages[error.code] ||
-        "Unable to log in. Please try again.";
+        (messages[errorCode] || "Unable to log in. Please try again.") +
+        " (Error code: " + errorCode + ")";
 
     } finally {
       authFlowInProgress = false;
