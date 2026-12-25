@@ -360,6 +360,96 @@
     }
     #authError a { color:#20d6d1; }
 
+    /* LOGOUT CONFIRMATION WINDOW */
+    .logout-modal {
+      position:fixed;
+      inset:0;
+      z-index:10000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background:rgba(0,8,18,.82);
+      backdrop-filter:blur(7px);
+    }
+    .logout-dialog {
+      width:100%;
+      max-width:410px;
+      padding:30px 25px;
+      border:1px solid #245477;
+      border-radius:20px;
+      background:linear-gradient(145deg,#102b49,#061426);
+      box-shadow:0 25px 70px rgba(0,0,0,.55);
+      text-align:center;
+    }
+    .logout-modal-icon {
+      width:65px;
+      height:65px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 20px;
+      border-radius:18px;
+      color:#ff929d;
+      background:rgba(255,85,100,.12);
+      border:1px solid rgba(255,100,115,.3);
+    }
+    .logout-modal-icon svg {
+      width:30px;
+      height:30px;
+    }
+    .logout-dialog h2 {
+      margin:0 0 12px;
+      color:#f4f8ff;
+      font-size:23px;
+    }
+    .logout-dialog p {
+      margin:0;
+      color:#b9cde1;
+      font-size:14px;
+      line-height:1.7;
+    }
+    .logout-modal-actions {
+      display:flex;
+      gap:12px;
+      margin-top:26px;
+    }
+    .logout-modal-actions button {
+      flex:1;
+      min-height:48px;
+      padding:12px;
+      border-radius:11px;
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .logout-cancel {
+      background:#1a3450;
+      border:1px solid #456486;
+      color:#e1edfa;
+    }
+    .logout-confirm {
+      background:linear-gradient(110deg,#ed596b,#c93650);
+      border:1px solid #ff7181;
+      color:white;
+    }
+    .logout-modal-actions button:disabled {
+      opacity:.6;
+      cursor:wait;
+    }
+    .logout-cancel:hover {
+      background:#254563;
+    }
+    .logout-confirm:hover {
+      filter:brightness(1.12);
+    }
+    .logout-modal-error {
+      color:#ff929d !important;
+      margin-top:15px !important;
+      font-size:13px !important;
+    }
+
     @media(max-width:850px) {
       .dashboard-main { padding:20px 17px 30px; }
       .globe-art { width:30%; min-width:145px; }
@@ -394,6 +484,10 @@
       .marketplace-buttons { flex-direction:column; }
       .marketplace-buttons a { width:100%; }
       .dashboard-footer { padding:22px 16px; }
+    }
+    @media(max-width:420px) {
+      .logout-dialog { padding:26px 19px; }
+      .logout-modal-actions { flex-direction:column-reverse; }
     }
     @media(max-width:380px) {
       .welcome-text h1 { font-size:17px; }
@@ -857,6 +951,50 @@
   </div>
 </div>
 
+<!-- LOGOUT CONFIRMATION WINDOW -->
+<div class="logout-modal" id="logoutModal" hidden>
+  <section class="logout-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="logoutTitle"
+    aria-describedby="logoutDescription">
+
+    <div class="logout-modal-icon">
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="M10 17l5-5-5-5M15 12H3"/>
+        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+      </svg>
+    </div>
+
+    <h2 id="logoutTitle">Log Out?</h2>
+
+    <p id="logoutDescription">
+      Are you sure you want to log out of your Cardonior account?
+      You will need to enter your email address and password
+      the next time you log in.
+    </p>
+
+    <div class="logout-modal-actions">
+      <button type="button" class="logout-cancel"
+        id="cancelLogoutButton">
+        Cancel
+      </button>
+
+      <button type="button" class="logout-confirm"
+        id="confirmLogoutButton">
+        Yes, Log Out
+      </button>
+    </div>
+
+    <p class="logout-modal-error" id="logoutModalError"
+      role="alert" hidden></p>
+
+  </section>
+</div>
+
 <script>
   // SIDEBAR MENU
   const menuButton = document.getElementById("menuButton");
@@ -973,7 +1111,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKhf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKDkf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -990,6 +1128,11 @@
   const authErrorMessage = document.getElementById("authErrorMessage");
   const dashboardContent = document.getElementById("dashboardContent");
   const logoutButton = document.getElementById("logoutButton");
+
+  const logoutModal = document.getElementById("logoutModal");
+  const cancelLogoutButton = document.getElementById("cancelLogoutButton");
+  const confirmLogoutButton = document.getElementById("confirmLogoutButton");
+  const logoutModalError = document.getElementById("logoutModalError");
 
   function showError(message) {
     authLoading.hidden = true;
@@ -1054,19 +1197,66 @@
     }
   });
 
-  // LOG OUT
-  logoutButton.addEventListener("click", async () => {
+  // LOGOUT CONFIRMATION
+  function openLogoutModal() {
+    logoutModal.hidden = false;
+    logoutModalError.hidden = true;
+    cancelLogoutButton.disabled = false;
+    confirmLogoutButton.disabled = false;
+    confirmLogoutButton.textContent = "Yes, Log Out";
+    cancelLogoutButton.focus();
+  }
+
+  function closeLogoutModal() {
+    logoutModal.hidden = true;
+    logoutButton.focus();
+  }
+
+  logoutButton.addEventListener("click", openLogoutModal);
+
+  cancelLogoutButton.addEventListener("click", closeLogoutModal);
+
+  logoutModal.addEventListener("click", event => {
+    if (event.target === logoutModal) {
+      closeLogoutModal();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !logoutModal.hidden) {
+      closeLogoutModal();
+    }
+  });
+
+  // CONFIRM LOGOUT
+  confirmLogoutButton.addEventListener("click", async () => {
+    confirmLogoutButton.disabled = true;
+    cancelLogoutButton.disabled = true;
     logoutButton.disabled = true;
-    logoutButton.textContent = "Please wait...";
+
+    confirmLogoutButton.textContent = "Signing Out...";
+    logoutModalError.hidden = true;
 
     try {
       await signOut(auth);
+
+      // Firebase session is ended.
+      // The member must manually log in next time.
       window.location.replace("login.html");
+
     } catch (error) {
       console.error("Logout error:", error);
+
+      confirmLogoutButton.disabled = false;
+      cancelLogoutButton.disabled = false;
       logoutButton.disabled = false;
-      logoutButton.textContent = "Log Out";
-      alert("Unable to log out. Please try again.");
+
+      confirmLogoutButton.textContent = "Yes, Log Out";
+
+      logoutModalError.textContent =
+        "We couldn't log you out. Please check your connection and try again.";
+
+      logoutModalError.hidden = false;
     }
   });
 </script>
