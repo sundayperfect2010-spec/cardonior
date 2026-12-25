@@ -30,7 +30,6 @@
     .loading-message { font-size:15px; font-weight:600; margin:0; }
     .loading-submessage { color:#829bb5; font-size:13px; margin:0; }
 
-    /* SIDEBAR */
     .sidebar-backdrop {
       position:fixed; inset:0; background:rgba(0,0,0,.72);
       backdrop-filter:blur(3px); z-index:998;
@@ -58,7 +57,6 @@
       font-weight:700; letter-spacing:1.8px; text-transform:uppercase;
     }
 
-    /* CARDONIOR NAVIGATION */
     .cardonior-nav-toggle {
       width:100%; min-height:49px; display:flex; align-items:center;
       justify-content:space-between; gap:10px; padding:12px 13px;
@@ -67,18 +65,13 @@
       color:#20d6d1; font-size:14px; font-weight:700; cursor:pointer;
       transition:.2s;
     }
-    .cardonior-nav-toggle:hover {
-      border-color:#20d6d1; background:#102b45;
-    }
-    .cardonior-nav-toggle-label {
-      display:flex; align-items:center; gap:11px;
-    }
+    .cardonior-nav-toggle:hover { border-color:#20d6d1; background:#102b45; }
+    .cardonior-nav-toggle-label { display:flex; align-items:center; gap:11px; }
     .cardonior-nav-toggle svg { width:21px; height:21px; }
     .cardonior-nav-chevron { transition:transform .2s; }
     .cardonior-nav-toggle[aria-expanded="true"] .cardonior-nav-chevron {
       transform:rotate(90deg);
     }
-
     .cardonior-nav-panel {
       margin:-9px 0 20px; padding:12px;
       border:1px solid #087fbd; border-radius:13px;
@@ -96,12 +89,8 @@
       border-radius:9px; color:#c5d7e9; text-decoration:none;
       font-size:14px; font-weight:600; transition:.2s;
     }
-    .cardonior-nav-panel a:hover {
-      color:#20d6d1; background:#102e4d;
-    }
-    .cardonior-nav-panel a svg {
-      width:19px; height:19px; flex-shrink:0;
-    }
+    .cardonior-nav-panel a:hover { color:#20d6d1; background:#102e4d; }
+    .cardonior-nav-panel a svg { width:19px; height:19px; flex-shrink:0; }
 
     .nav-section-label {
       padding:0 11px; margin:0 0 12px; color:#66839e;
@@ -115,9 +104,7 @@
       border-radius:12px; color:#b9cce0; text-decoration:none;
       font-size:14px; font-weight:600; transition:.2s;
     }
-    .side-nav a:hover {
-      background:#102b45; border-color:#173957; color:#20d6d1;
-    }
+    .side-nav a:hover { background:#102b45; border-color:#173957; color:#20d6d1; }
     .side-nav a.active {
       background:linear-gradient(110deg,rgba(8,125,220,.25),rgba(8,116,233,.12));
       border-color:rgba(32,214,209,.32); color:#20d6d1;
@@ -140,13 +127,10 @@
       color:#ff929d; font-size:14px; font-weight:700; cursor:pointer;
       transition:.2s;
     }
-    .logout-button:hover {
-      background:rgba(255,85,100,.14); border-color:#ff6878;
-    }
+    .logout-button:hover { background:rgba(255,85,100,.14); border-color:#ff6878; }
     .logout-button:disabled { opacity:.6; cursor:wait; }
     .logout-button svg { width:19px; height:19px; }
 
-    /* MAIN AREA */
     .main-area { width:100%; min-width:0; }
     .topbar {
       height:85px; padding:0 30px; border-bottom:1px solid #173957;
@@ -164,9 +148,7 @@
       display:block; width:21px; height:2px;
       border-radius:3px; background:#20d6d1;
     }
-    .topbar-actions {
-      display:flex; align-items:center; gap:12px; min-width:0;
-    }
+    .topbar-actions { display:flex; align-items:center; gap:12px; min-width:0; }
     .help-button,.notification-button {
       width:42px; height:42px; flex-shrink:0;
       display:flex; align-items:center; justify-content:center;
@@ -174,20 +156,10 @@
       border-radius:12px; background:#0a1c31; color:#20d6d1;
       text-decoration:none; transition:.2s;
     }
-    .help-button:hover,.notification-button:hover {
-      border-color:#20d6d1; background:#102b45;
-    }
-    .help-button svg,.notification-button svg {
-      width:22px; height:22px;
-    }
-    .top-profile {
-      display:flex; align-items:center; gap:12px;
-      text-decoration:none; font-weight:bold; min-width:0;
-    }
-    .top-profile-info {
-      display:flex; flex-direction:column; align-items:flex-start;
-      gap:4px; min-width:0;
-    }
+    .help-button:hover,.notification-button:hover { border-color:#20d6d1; background:#102b45; }
+    .help-button svg,.notification-button svg { width:22px; height:22px; }
+    .top-profile { display:flex; align-items:center; gap:12px; text-decoration:none; font-weight:bold; min-width:0; }
+    .top-profile-info { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
     .top-profile-name { overflow-wrap:anywhere; }
     .rank-label { color:#20d6d1; font-size:11px; font-weight:600; }
     .top-avatar {
@@ -199,8 +171,6 @@
     .top-avatar img { width:100%; height:100%; object-fit:cover; }
 
     .dashboard-main { max-width:1500px; margin:auto; padding:24px 28px 35px; }
-
-    /* WELCOME */
     .welcome-banner {
       min-height:220px; padding:30px; border:1px solid #087cc4;
       border-radius:19px;
@@ -211,34 +181,20 @@
     }
     .welcome-text { position:relative; z-index:2; min-width:0; }
     .welcome-text h1 { margin:0 0 7px; font-size:clamp(24px,4vw,35px); }
-    .welcome-text h2 {
-      margin:0 0 12px; font-size:clamp(27px,4vw,42px);
-      color:#20d6d1; overflow-wrap:anywhere;
-    }
+    .welcome-text h2 { margin:0 0 12px; font-size:clamp(27px,4vw,42px); color:#20d6d1; overflow-wrap:anywhere; }
     .welcome-text p { color:#d2e6f7; line-height:1.6; margin:0; }
-    .globe-art {
-      width:min(35%,300px); min-width:170px; flex-shrink:0;
-      position:relative; z-index:1;
-      filter:drop-shadow(0 0 18px rgba(0,180,255,.35));
-    }
+    .globe-art { width:min(35%,300px); min-width:170px; flex-shrink:0; position:relative; z-index:1; filter:drop-shadow(0 0 18px rgba(0,180,255,.35)); }
     .globe-art svg { display:block; width:100%; height:auto; }
 
-    /* PANELS */
     .panel {
       margin-top:22px; padding:23px; border-radius:18px;
       background:linear-gradient(130deg,#102b49,#07172b);
       border:1px solid #17466e; box-shadow:0 8px 25px rgba(0,0,0,.12);
     }
-    .panel-heading {
-      display:flex; align-items:center; justify-content:space-between;
-      gap:12px; margin-bottom:18px;
-    }
+    .panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
     .panel-heading h2 { margin:0; font-size:21px; }
-    .panel-heading a {
-      color:#20d6d1; text-decoration:none; font-size:14px; font-weight:bold;
-    }
+    .panel-heading a { color:#20d6d1; text-decoration:none; font-size:14px; font-weight:bold; }
 
-    /* SHORTCUTS */
     .quick-shortcuts {
       display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
       margin-top:22px; padding:22px 12px;
@@ -248,8 +204,7 @@
     .quick-shortcut {
       display:flex; flex-direction:column; align-items:center;
       justify-content:center; gap:12px; min-width:0; padding:12px 4px;
-      color:#f4f8ff; text-align:center; text-decoration:none;
-      transition:color .2s,transform .2s;
+      color:#f4f8ff; text-align:center; text-decoration:none; transition:color .2s,transform .2s;
     }
     .shortcut-icon {
       width:76px; height:76px; overflow:hidden;
@@ -262,7 +217,6 @@
     .quick-shortcut span { font-size:15px; font-weight:600; }
     .quick-shortcut:hover { color:#20d6d1; transform:translateY(-3px); }
 
-    /* WALLET */
     .wallet-panel {
       display:flex; align-items:center; justify-content:space-between;
       gap:18px; flex-wrap:wrap; border-color:#087fbd;
@@ -280,10 +234,9 @@
     .wallet-amount-row { display:flex; align-items:center; gap:8px; }
     .wallet-amount { margin:0; font-size:clamp(29px,5vw,40px); }
     .balance-toggle {
-      width:40px; height:40px; display:inline-flex;
-      align-items:center; justify-content:center; background:transparent;
-      color:#b9cde1; border:none; border-radius:50%; padding:7px;
-      cursor:pointer; transition:color .2s,background .2s;
+      width:40px; height:40px; display:inline-flex; align-items:center;
+      justify-content:center; background:transparent; color:#b9cde1;
+      border:none; border-radius:50%; padding:7px; cursor:pointer;
     }
     .balance-toggle:hover { color:#20d6d1; background:rgba(32,214,209,.1); }
     .balance-toggle svg { width:23px; height:23px; display:block; }
@@ -292,25 +245,15 @@
       gap:9px; padding:15px 25px; border-radius:30px;
       text-decoration:none; font-weight:bold; font-size:14px; transition:.2s;
     }
-    .primary-button {
-      color:#041526; background:linear-gradient(110deg,#20d6d1,#08b7ed);
-      border:none;
-    }
+    .primary-button { color:#041526; background:linear-gradient(110deg,#20d6d1,#08b7ed); border:none; }
     .outline-button { color:#20d6d1; border:1px solid #20d6d1; background:transparent; }
-    .primary-button:hover,.outline-button:hover {
-      transform:translateY(-2px); box-shadow:0 0 15px rgba(32,214,209,.2);
-    }
+    .primary-button:hover,.outline-button:hover { transform:translateY(-2px); box-shadow:0 0 15px rgba(32,214,209,.2); }
 
-    /* TRANSACTIONS */
     .activity-panel { overflow:hidden; }
     .activity-icon { color:#20d6d1; margin-right:8px; }
-    .empty-activity {
-      text-align:center; padding:28px 12px; color:#b9cde1;
-      line-height:1.7; background:#0a1c31; border-radius:12px;
-    }
+    .empty-activity { text-align:center; padding:28px 12px; color:#b9cde1; line-height:1.7; background:#0a1c31; border-radius:12px; }
     .empty-activity span { display:block; font-size:30px; margin-bottom:9px; }
 
-    /* MARKETPLACE */
     .marketplace-panel {
       display:flex; align-items:center; justify-content:space-between;
       gap:25px; flex-wrap:wrap; background:linear-gradient(115deg,#102e4d,#06172b);
@@ -319,12 +262,7 @@
     .marketplace-content h2 { margin:0 0 9px; }
     .marketplace-content p { color:#b9cde1; line-height:1.6; margin:0; }
     .marketplace-buttons { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
-
-    /* GIFT CARD PICTURES */
-    .gift-card-art {
-      display:flex; align-items:center; justify-content:center;
-      gap:9px; min-width:310px; padding:22px 15px; perspective:1000px;
-    }
+    .gift-card-art { display:flex; align-items:center; justify-content:center; gap:9px; min-width:310px; padding:22px 15px; perspective:1000px; }
     .gift-card {
       width:116px; height:158px; flex-shrink:0; overflow:hidden;
       position:relative; border-radius:13px; background:#fff;
@@ -334,16 +272,12 @@
     }
     .gift-card img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
     .gift-card.google { transform:rotate(-8deg) translateY(5px); z-index:1; }
-    .gift-card.apple {
-      width:124px; height:170px; transform:translateY(-5px) scale(1.04);
-      z-index:3; box-shadow:0 20px 38px rgba(0,0,0,.5);
-    }
+    .gift-card.apple { width:124px; height:170px; transform:translateY(-5px) scale(1.04); z-index:3; box-shadow:0 20px 38px rgba(0,0,0,.5); }
     .gift-card.steam { transform:rotate(8deg) translateY(5px); z-index:1; }
     .gift-card-art:hover .gift-card.google { transform:rotate(-5deg) translateY(0); }
     .gift-card-art:hover .gift-card.apple { transform:translateY(-9px) scale(1.07); }
     .gift-card-art:hover .gift-card.steam { transform:rotate(5deg) translateY(0); }
 
-    /* FOOTER */
     .dashboard-footer {
       margin-top:0; padding:25px 30px; border-top:1px solid #173957;
       background:#030e1c; display:flex; justify-content:space-between;
@@ -359,96 +293,43 @@
       padding:100px 20px; color:#ffb1b1;
     }
     #authError a { color:#20d6d1; }
+    #authError button {
+      margin-top:15px; padding:12px 20px; border-radius:9px;
+      border:1px solid #20d6d1; background:#102b49; color:#20d6d1;
+      font-weight:bold; cursor:pointer;
+    }
 
-    /* LOGOUT CONFIRMATION WINDOW */
     .logout-modal {
-      position:fixed;
-      inset:0;
-      z-index:10000;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:20px;
-      background:rgba(0,8,18,.82);
-      backdrop-filter:blur(7px);
+      position:fixed; inset:0; z-index:10000;
+      display:flex; align-items:center; justify-content:center;
+      padding:20px; background:rgba(0,8,18,.82); backdrop-filter:blur(7px);
     }
     .logout-dialog {
-      width:100%;
-      max-width:410px;
-      padding:30px 25px;
-      border:1px solid #245477;
-      border-radius:20px;
+      width:100%; max-width:410px; padding:30px 25px;
+      border:1px solid #245477; border-radius:20px;
       background:linear-gradient(145deg,#102b49,#061426);
-      box-shadow:0 25px 70px rgba(0,0,0,.55);
-      text-align:center;
+      box-shadow:0 25px 70px rgba(0,0,0,.55); text-align:center;
     }
     .logout-modal-icon {
-      width:65px;
-      height:65px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      margin:0 auto 20px;
-      border-radius:18px;
-      color:#ff929d;
-      background:rgba(255,85,100,.12);
+      width:65px; height:65px; display:flex; align-items:center;
+      justify-content:center; margin:0 auto 20px; border-radius:18px;
+      color:#ff929d; background:rgba(255,85,100,.12);
       border:1px solid rgba(255,100,115,.3);
     }
-    .logout-modal-icon svg {
-      width:30px;
-      height:30px;
-    }
-    .logout-dialog h2 {
-      margin:0 0 12px;
-      color:#f4f8ff;
-      font-size:23px;
-    }
-    .logout-dialog p {
-      margin:0;
-      color:#b9cde1;
-      font-size:14px;
-      line-height:1.7;
-    }
-    .logout-modal-actions {
-      display:flex;
-      gap:12px;
-      margin-top:26px;
-    }
+    .logout-modal-icon svg { width:30px; height:30px; }
+    .logout-dialog h2 { margin:0 0 12px; color:#f4f8ff; font-size:23px; }
+    .logout-dialog p { margin:0; color:#b9cde1; font-size:14px; line-height:1.7; }
+    .logout-modal-actions { display:flex; gap:12px; margin-top:26px; }
     .logout-modal-actions button {
-      flex:1;
-      min-height:48px;
-      padding:12px;
-      border-radius:11px;
-      font-size:14px;
-      font-weight:700;
-      cursor:pointer;
-      transition:.2s;
+      flex:1; min-height:48px; padding:12px; border-radius:11px;
+      font-size:14px; font-weight:700; cursor:pointer; transition:.2s;
     }
-    .logout-cancel {
-      background:#1a3450;
-      border:1px solid #456486;
-      color:#e1edfa;
-    }
-    .logout-confirm {
-      background:linear-gradient(110deg,#ed596b,#c93650);
-      border:1px solid #ff7181;
-      color:white;
-    }
-    .logout-modal-actions button:disabled {
-      opacity:.6;
-      cursor:wait;
-    }
-    .logout-cancel:hover {
-      background:#254563;
-    }
-    .logout-confirm:hover {
-      filter:brightness(1.12);
-    }
-    .logout-modal-error {
-      color:#ff929d !important;
-      margin-top:15px !important;
-      font-size:13px !important;
-    }
+    .logout-cancel { background:#1a3450; border:1px solid #456486; color:#e1edfa; }
+    .logout-confirm { background:linear-gradient(110deg,#ed596b,#c93650); border:1px solid #ff7181; color:white; }
+    .logout-modal-actions button:disabled { opacity:.6; cursor:wait; }
+    .logout-cancel:hover { background:#254563; }
+    .logout-confirm:hover { filter:brightness(1.12); }
+    .logout-modal-error { color:#ff929d !important; margin-top:15px !important; font-size:13px !important; }
 
     @media(max-width:850px) {
       .dashboard-main { padding:20px 17px 30px; }
@@ -504,10 +385,7 @@
       .gift-card.apple { width:86px; height:119px; }
     }
     @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after {
-        animation-duration:.01ms !important;
-        transition-duration:.01ms !important;
-      }
+      *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
     }
   </style>
 </head>
@@ -524,6 +402,7 @@
 <div id="authError">
   <p id="authErrorMessage">Unable to verify your account.</p>
   <p><a href="login.html">Go to Login</a></p>
+  <button type="button" id="retryAuthButton">Try Again</button>
 </div>
 
 <div class="dashboard-layout" id="dashboardContent" hidden>
@@ -533,186 +412,52 @@
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
 
     <div class="sidebar-header">
-      <a href="dashboard.html" class="brand">
-        CARD<span>ONIOR</span>
-      </a>
+      <a href="dashboard.html" class="brand">CARD<span>ONIOR</span></a>
       <p class="sidebar-caption">Member navigation</p>
     </div>
 
-    <button
-      type="button"
-      class="cardonior-nav-toggle"
-      id="cardoniorNavToggle"
-      aria-expanded="false"
+    <button type="button" class="cardonior-nav-toggle"
+      id="cardoniorNavToggle" aria-expanded="false"
       aria-controls="cardoniorNavPanel">
-
       <span class="cardonior-nav-toggle-label">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
         Cardonior Navigation
       </span>
-
       <svg class="cardonior-nav-chevron" viewBox="0 0 24 24"
-           fill="none" stroke="currentColor" stroke-width="2.5"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        fill="none" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="m9 18 6-6-6-6"/>
       </svg>
     </button>
 
-    <nav class="cardonior-nav-panel" id="cardoniorNavPanel" hidden
-         aria-label="Cardonior navigation links">
-
+    <nav class="cardonior-nav-panel" id="cardoniorNavPanel"
+      hidden aria-label="Cardonior navigation links">
       <p class="cardonior-nav-heading">Cardonior Navigation</p>
 
-      <a href="dashboard.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/>
-        </svg>
-        Home
-      </a>
-
-      <a href="rates.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/>
-        </svg>
-        Rates
-      </a>
-
-      <a href="countries.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
-        </svg>
-        Countries
-      </a>
-
-      <a href="dashboard.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <rect x="3" y="3" width="8" height="8" rx="1"/>
-          <rect x="13" y="3" width="8" height="5" rx="1"/>
-          <rect x="13" y="10" width="8" height="11" rx="1"/>
-          <rect x="3" y="13" width="8" height="8" rx="1"/>
-        </svg>
-        Dashboard
-      </a>
-
-      <a href="help.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/>
-          <path d="M12 17.5h.01"/>
-        </svg>
-        Help
-      </a>
-
-      <a href="about.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 11v5M12 7h.01"/>
-        </svg>
-        About Cardonior
-      </a>
-
+      <a href="dashboard.html">Home</a>
+      <a href="rates.html">Rates</a>
+      <a href="countries.html">Countries</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="help.html">Help</a>
+      <a href="about.html">About Cardonior</a>
     </nav>
 
     <p class="nav-section-label">Main menu</p>
 
     <nav class="side-nav">
-
-      <a href="dashboard.html" class="active" aria-current="page">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="8" height="8" rx="2"/>
-            <rect x="13" y="3" width="8" height="5" rx="2"/>
-            <rect x="13" y="10" width="8" height="11" rx="2"/>
-            <rect x="3" y="13" width="8" height="8" rx="2"/>
-          </svg>
-        </span>
-        Dashboard
-      </a>
-
-      <a href="profile.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21c0-4.2 3.3-7 8-7s8 2.8 8 7"/>
-          </svg>
-        </span>
-        Profile
-      </a>
-
-      <a href="wallet.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="15" rx="3"/>
-            <path d="M3 9h18M15 14h6"/>
-            <circle cx="15" cy="14" r=".7" fill="currentColor"/>
-            <path d="M6 5V4a2 2 0 0 1 2-2h11"/>
-          </svg>
-        </span>
-        Wallet
-      </a>
-
-      <a href="transactions.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/>
-            <path d="M3 3v5h5M12 7v5l3 2"/>
-          </svg>
-        </span>
-        Transactions
-      </a>
-
-      <a href="buy.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"/>
-            <circle cx="10" cy="21" r="1"/>
-            <circle cx="18" cy="21" r="1"/>
-          </svg>
-        </span>
-        Marketplace
-      </a>
-
-      <a href="settings.html">
-        <span class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z"/>
-          </svg>
-        </span>
-        Settings
-      </a>
-
+      <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="wallet.html">Wallet</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="buy.html">Marketplace</a>
+      <a href="settings.html">Settings</a>
     </nav>
 
     <div class="sidebar-bottom">
       <button type="button" class="logout-button" id="logoutButton">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-             aria-hidden="true">
-          <path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
-        </svg>
         Log Out
       </button>
     </div>
@@ -722,35 +467,14 @@
   <div class="main-area">
 
     <header class="topbar">
-
       <button type="button" class="menu-button" id="menuButton"
-        aria-label="Open menu" aria-expanded="false"
-        aria-controls="sidebar" title="Open menu">
+        aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
         <span></span><span></span><span></span>
       </button>
 
       <div class="topbar-actions">
-
-        <a href="help.html" class="help-button"
-           aria-label="Help and support" title="Help and support">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-               aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3"/>
-            <path d="M12 17.5h.01"/>
-          </svg>
-        </a>
-
-        <a href="notification.html" class="notification-button"
-           aria-label="Notifications" title="Notifications">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="1.8" stroke-linecap="round"
-               stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-            <path d="M10 21h4"/>
-          </svg>
-        </a>
+        <a href="help.html" class="help-button" aria-label="Help and support">?</a>
+        <a href="notification.html" class="notification-button" aria-label="Notifications">♧</a>
 
         <a href="profile.html" class="top-profile">
           <div class="top-avatar" id="topAvatar">C</div>
@@ -759,7 +483,6 @@
             <span class="rank-label">Rank: Not assigned yet</span>
           </div>
         </a>
-
       </div>
     </header>
 
@@ -784,14 +507,10 @@
                 <stop stop-color="#20d6d1"/>
                 <stop offset="1" stop-color="#168bff"/>
               </linearGradient>
-              <clipPath id="globeClip">
-                <circle cx="150" cy="120" r="88"/>
-              </clipPath>
+              <clipPath id="globeClip"><circle cx="150" cy="120" r="88"/></clipPath>
             </defs>
-            <circle cx="150" cy="120" r="91" fill="url(#globeFill)"
-              stroke="#1ebeff" stroke-width="2"/>
-            <g clip-path="url(#globeClip)" fill="none"
-              stroke="#65d9ff" stroke-opacity=".55">
+            <circle cx="150" cy="120" r="91" fill="url(#globeFill)" stroke="#1ebeff" stroke-width="2"/>
+            <g clip-path="url(#globeClip)" fill="none" stroke="#65d9ff" stroke-opacity=".55">
               <ellipse cx="150" cy="120" rx="42" ry="88"/>
               <ellipse cx="150" cy="120" rx="72" ry="88"/>
               <ellipse cx="150" cy="120" rx="88" ry="35"/>
@@ -804,9 +523,8 @@
               <path d="M105 137l17-4 13 12-5 19-15 8-12-15z"/>
               <path d="M182 153l15-8 16 8-6 18-19 9-9-13z"/>
             </g>
-            <ellipse cx="150" cy="120" rx="137" ry="34"
-              transform="rotate(-25 150 120)" fill="none"
-              stroke="url(#globeLine)" stroke-width="3"/>
+            <ellipse cx="150" cy="120" rx="137" ry="34" transform="rotate(-25 150 120)"
+              fill="none" stroke="url(#globeLine)" stroke-width="3"/>
             <circle cx="272" cy="62" r="4" fill="#7ceaff"/>
             <circle cx="35" cy="178" r="3" fill="#20d6d1"/>
           </svg>
@@ -814,79 +532,24 @@
       </section>
 
       <section class="quick-shortcuts" aria-label="Quick shortcuts">
-
-        <a href="coupon.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#f5c542"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 9h24v10a7 7 0 0 0 0 14v10H20V33a7 7 0 0 0 0-14V9Z"/>
-              <path d="M28 17h8M28 25h8M28 33h8"/>
-              <path d="m25 49 7 6 7-6"/>
-            </svg>
-          </div>
-          <span>Coupon</span>
-        </a>
-
-        <a href="insider.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#b58aff"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="32" cy="20" r="10"/>
-              <path d="M13 53c1-12 8-19 19-19s18 7 19 19M22 49h20"/>
-            </svg>
-          </div>
-          <span>Insider</span>
-        </a>
-
-        <a href="scan.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#ff626f"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M32 7 52 15v15c0 13-8 22-20 28C20 52 12 43 12 30V15L32 7Z"/>
-              <path d="M32 20v15"/>
-              <circle cx="32" cy="43" r="1.8" fill="#ff626f" stroke="none"/>
-            </svg>
-          </div>
-          <span>Scan</span>
-        </a>
-
-        <a href="ranking.html" class="quick-shortcut">
-          <div class="shortcut-icon">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#f5c542"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M25 10h14v9a7 7 0 0 1-14 0v-9Z"/>
-              <path d="M25 14H15v5a10 10 0 0 0 10 10M39 14h10v5a10 10 0 0 1-10 10"/>
-              <path d="M32 26v12M23 39h18M27 39v7h10v-7M14 53h36"/>
-              <path d="M12 45h12v8H12zM26 45h12v8H26zM40 45h12v8H40z"/>
-            </svg>
-          </div>
-          <span>Ranking</span>
-        </a>
-
+        <a href="coupon.html" class="quick-shortcut"><div class="shortcut-icon">🎟️</div><span>Coupon</span></a>
+        <a href="insider.html" class="quick-shortcut"><div class="shortcut-icon">♙</div><span>Insider</span></a>
+        <a href="scan.html" class="quick-shortcut"><div class="shortcut-icon">◈</div><span>Scan</span></a>
+        <a href="ranking.html" class="quick-shortcut"><div class="shortcut-icon">🏆</div><span>Ranking</span></a>
       </section>
 
       <section class="panel wallet-panel">
         <div class="wallet-information">
-          <div class="wallet-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" fill="none" stroke="#62baff"
-              stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="8" y="15" width="48" height="36" rx="7"/>
-              <path d="M8 23h48M40 32h16v12H40a6 6 0 0 1 0-12Z"/>
-              <circle cx="43" cy="38" r="1.5" fill="#62baff" stroke="none"/>
-            </svg>
-          </div>
-
+          <div class="wallet-icon">▣</div>
           <div>
             <p>Wallet Balance</p>
             <div class="wallet-amount-row">
               <h2 class="wallet-amount" data-balance-value="₦0.00"
-                  data-balance-mask="••••••">₦0.00</h2>
+                data-balance-mask="••••••">₦0.00</h2>
               <button type="button" class="balance-toggle" id="balanceToggle"
                 aria-label="Hide balance" aria-pressed="false" title="Hide balance">
                 <svg id="balanceEyeIcon" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round"
-                  aria-hidden="true">
+                  stroke="currentColor" stroke-width="1.8">
                   <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
                   <circle cx="12" cy="12" r="3"/>
                 </svg>
@@ -894,7 +557,6 @@
             </div>
           </div>
         </div>
-
         <a href="wallet.html" class="primary-button">My Wallet &nbsp; →</a>
       </section>
 
@@ -919,19 +581,15 @@
           </div>
         </div>
 
-        <div class="gift-card-art"
-             aria-label="Apple, Google Play and Steam gift card pictures">
+        <div class="gift-card-art" aria-label="Apple, Google Play and Steam gift card pictures">
           <div class="gift-card google">
-            <img src="https://media.shopmyexchange.com/is/image/aafes/3722706_0002%3A2000-full-web?fmt=jpg&hei=1134&wid=1134"
-              alt="Google Play gift card" loading="lazy" decoding="async">
+            <img src="https://media.shopmyexchange.com/is/image/aafes/3722706_0002%3A2000-full-web?fmt=jpg&hei=1134&wid=1134" alt="Google Play gift card" loading="lazy" decoding="async">
           </div>
           <div class="gift-card apple">
-            <img src="https://m.media-amazon.com/images/I/51eDjXbjMpL._AC_US1400_.jpg"
-              alt="Apple gift card" loading="lazy" decoding="async">
+            <img src="https://m.media-amazon.com/images/I/51eDjXbjMpL._AC_US1400_.jpg" alt="Apple gift card" loading="lazy" decoding="async">
           </div>
           <div class="gift-card steam">
-            <img src="https://titan.com.pa/cdn/shop/files/tarjeta-digital-steam-de-100-steam-30224382-7226298.jpg?v=1773202749&width=1946"
-              alt="Steam gift card" loading="lazy" decoding="async">
+            <img src="https://titan.com.pa/cdn/shop/files/tarjeta-digital-steam-de-100-steam-30224382-7226298.jpg?v=1773202749&width=1946" alt="Steam gift card" loading="lazy" decoding="async">
           </div>
         </div>
       </section>
@@ -943,60 +601,30 @@
         <div class="footer-brand">CARD<span>ONIOR</span></div>
         <p>Trade · Buy · Sell · Globally</p>
       </div>
-      <div class="footer-powered">
-        Powered by <strong>TWENTY TWO LABS</strong>
-      </div>
+      <div class="footer-powered">Powered by <strong>TWENTY TWO LABS</strong></div>
     </footer>
 
   </div>
 </div>
 
-<!-- LOGOUT CONFIRMATION WINDOW -->
 <div class="logout-modal" id="logoutModal" hidden>
-  <section class="logout-dialog"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="logoutTitle"
-    aria-describedby="logoutDescription">
-
-    <div class="logout-modal-icon">
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round"
-        aria-hidden="true">
-        <path d="M10 17l5-5-5-5M15 12H3"/>
-        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
-      </svg>
-    </div>
-
+  <section class="logout-dialog" role="dialog" aria-modal="true"
+    aria-labelledby="logoutTitle" aria-describedby="logoutDescription">
+    <div class="logout-modal-icon">↪</div>
     <h2 id="logoutTitle">Log Out?</h2>
-
     <p id="logoutDescription">
       Are you sure you want to log out of your Cardonior account?
-      You will need to enter your email address and password
-      the next time you log in.
+      You will need to enter your email address and password the next time you log in.
     </p>
-
     <div class="logout-modal-actions">
-      <button type="button" class="logout-cancel"
-        id="cancelLogoutButton">
-        Cancel
-      </button>
-
-      <button type="button" class="logout-confirm"
-        id="confirmLogoutButton">
-        Yes, Log Out
-      </button>
+      <button type="button" class="logout-cancel" id="cancelLogoutButton">Cancel</button>
+      <button type="button" class="logout-confirm" id="confirmLogoutButton">Yes, Log Out</button>
     </div>
-
-    <p class="logout-modal-error" id="logoutModalError"
-      role="alert" hidden></p>
-
+    <p class="logout-modal-error" id="logoutModalError" role="alert" hidden></p>
   </section>
 </div>
 
 <script>
-  // SIDEBAR MENU
   const menuButton = document.getElementById("menuButton");
   const sidebar = document.getElementById("sidebar");
   const sidebarBackdrop = document.getElementById("sidebarBackdrop");
@@ -1006,7 +634,6 @@
     sidebarBackdrop.hidden = false;
     menuButton.setAttribute("aria-expanded", "true");
     menuButton.setAttribute("aria-label", "Close menu");
-    menuButton.title = "Close menu";
   }
 
   function closeMenu() {
@@ -1014,7 +641,6 @@
     sidebarBackdrop.hidden = true;
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open menu");
-    menuButton.title = "Open menu";
   }
 
   menuButton.addEventListener("click", () => {
@@ -1023,21 +649,8 @@
 
   sidebarBackdrop.addEventListener("click", closeMenu);
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeMenu();
-      closeCardoniorNavigation();
-    }
-  });
-
-  // CARDONIOR NAVIGATION EXPANDER
   const cardoniorNavToggle = document.getElementById("cardoniorNavToggle");
   const cardoniorNavPanel = document.getElementById("cardoniorNavPanel");
-
-  function openCardoniorNavigation() {
-    cardoniorNavPanel.hidden = false;
-    cardoniorNavToggle.setAttribute("aria-expanded", "true");
-  }
 
   function closeCardoniorNavigation() {
     cardoniorNavPanel.hidden = true;
@@ -1045,14 +658,20 @@
   }
 
   cardoniorNavToggle.addEventListener("click", () => {
-    if (cardoniorNavPanel.hidden) {
-      openCardoniorNavigation();
-    } else {
+    cardoniorNavPanel.hidden = !cardoniorNavPanel.hidden;
+    cardoniorNavToggle.setAttribute(
+      "aria-expanded",
+      String(!cardoniorNavPanel.hidden)
+    );
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeMenu();
       closeCardoniorNavigation();
     }
   });
 
-  // BALANCE VISIBILITY
   const BALANCE_VISIBILITY_KEY = "cardonior_balance_visible";
   const balanceToggle = document.getElementById("balanceToggle");
   const balanceEyeIcon = document.getElementById("balanceEyeIcon");
@@ -1128,11 +747,16 @@
   const authErrorMessage = document.getElementById("authErrorMessage");
   const dashboardContent = document.getElementById("dashboardContent");
   const logoutButton = document.getElementById("logoutButton");
+  const retryAuthButton = document.getElementById("retryAuthButton");
 
   const logoutModal = document.getElementById("logoutModal");
   const cancelLogoutButton = document.getElementById("cancelLogoutButton");
   const confirmLogoutButton = document.getElementById("confirmLogoutButton");
   const logoutModalError = document.getElementById("logoutModalError");
+
+  let authCheckStarted = false;
+  let authCheckFinished = false;
+  let authCheckTimer;
 
   function showError(message) {
     authLoading.hidden = true;
@@ -1155,26 +779,53 @@
     }
   }
 
-  // CHECK THE SAVED FIREBASE LOGIN BEFORE SHOWING THE DASHBOARD
-  onAuthStateChanged(auth, async user => {
+  function startAuthTimeout() {
+    clearTimeout(authCheckTimer);
+
+    authCheckTimer = setTimeout(() => {
+      if (!authCheckFinished) {
+        authCheckFinished = true;
+        showError(
+          "Account verification is taking too long. Check your internet connection and try again."
+        );
+      }
+    }, 15000);
+  }
+
+  async function verifyAndShowDashboard(user) {
     if (!user) {
+      authCheckFinished = true;
       window.location.replace("login.html");
       return;
     }
 
     try {
-      await user.reload();
+      // Limit the account refresh check so the screen cannot spin forever.
+      await Promise.race([
+        user.reload(),
+        new Promise((_, reject) => {
+          setTimeout(() => reject(new Error("AUTH_CHECK_TIMEOUT")), 12000);
+        })
+      ]);
+
+      if (authCheckFinished) return;
 
       const currentUser = auth.currentUser;
 
-      if (!currentUser || !currentUser.emailVerified) {
+      if (!currentUser) {
+        authCheckFinished = true;
+        window.location.replace("login.html");
+        return;
+      }
+
+      if (!currentUser.emailVerified) {
+        authCheckFinished = true;
         await signOut(auth);
         window.location.replace("login.html");
         return;
       }
 
       const displayName = currentUser.displayName || "Cardonior User";
-
       const savedPicture = localStorage.getItem("cardonior_profile_photo");
       const picture = savedPicture || currentUser.photoURL || "";
 
@@ -1187,13 +838,50 @@
         displayName
       );
 
+      authCheckFinished = true;
+      clearTimeout(authCheckTimer);
+
       authLoading.hidden = true;
       authError.style.display = "none";
       dashboardContent.hidden = false;
 
     } catch (error) {
       console.error("Dashboard authentication error:", error);
-      showError("We couldn't verify your account. Please log in again.");
+
+      if (authCheckFinished) return;
+
+      authCheckFinished = true;
+      clearTimeout(authCheckTimer);
+
+      showError(
+        error.message === "AUTH_CHECK_TIMEOUT"
+          ? "Account verification is taking too long. Check your internet connection and try again."
+          : "We couldn't verify your account. Please refresh the page or log in again."
+      );
+    }
+  }
+
+  // Start a timer in case Firebase does not finish its initial check.
+  startAuthTimeout();
+
+  onAuthStateChanged(auth, user => {
+    if (authCheckStarted) return;
+    authCheckStarted = true;
+    verifyAndShowDashboard(user);
+  });
+
+  retryAuthButton.addEventListener("click", () => {
+    authCheckFinished = false;
+    authCheckStarted = false;
+    authLoading.hidden = false;
+    authError.style.display = "none";
+    startAuthTimeout();
+
+    if (auth.currentUser) {
+      authCheckStarted = true;
+      verifyAndShowDashboard(auth.currentUser);
+    } else {
+      window.location.replace("login.html");
     }
   });
 
@@ -1213,13 +901,10 @@
   }
 
   logoutButton.addEventListener("click", openLogoutModal);
-
   cancelLogoutButton.addEventListener("click", closeLogoutModal);
 
   logoutModal.addEventListener("click", event => {
-    if (event.target === logoutModal) {
-      closeLogoutModal();
-    }
+    if (event.target === logoutModal) closeLogoutModal();
   });
 
   document.addEventListener("keydown", event => {
@@ -1228,34 +913,26 @@
     }
   });
 
-  // CONFIRM LOGOUT
   confirmLogoutButton.addEventListener("click", async () => {
     confirmLogoutButton.disabled = true;
     cancelLogoutButton.disabled = true;
     logoutButton.disabled = true;
-
     confirmLogoutButton.textContent = "Signing Out...";
     logoutModalError.hidden = true;
 
     try {
       await signOut(auth);
-
-      // Firebase session is ended.
-      // The member must manually log in next time.
       window.location.replace("login.html");
-
     } catch (error) {
       console.error("Logout error:", error);
 
       confirmLogoutButton.disabled = false;
       cancelLogoutButton.disabled = false;
       logoutButton.disabled = false;
-
       confirmLogoutButton.textContent = "Yes, Log Out";
 
       logoutModalError.textContent =
         "We couldn't log you out. Please check your connection and try again.";
-
       logoutModalError.hidden = false;
     }
   });
