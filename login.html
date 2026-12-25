@@ -494,7 +494,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFKEqMKKDkf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -512,8 +512,6 @@
   const resendButton = document.getElementById("resendButton");
   const loginLoader = document.getElementById("loginLoader");
 
-  let authFlowInProgress = false;
-
   function showLoginLoader() {
     loginLoader.classList.add("active");
     loginLoader.setAttribute("aria-hidden", "false");
@@ -525,7 +523,6 @@
   }
 
   // Always show the login form when this page opens.
-  // An existing Firebase session must not skip the login form.
   hideLoginLoader();
 
   loginForm.addEventListener("submit", async function(event) {
@@ -539,7 +536,6 @@
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
-    authFlowInProgress = true;
     loginButton.disabled = true;
     resendButton.hidden = true;
     message.textContent = "";
@@ -599,7 +595,6 @@
         " (Error code: " + errorCode + ")";
 
     } finally {
-      authFlowInProgress = false;
       loginButton.disabled = false;
     }
   });
@@ -614,7 +609,6 @@
       return;
     }
 
-    authFlowInProgress = true;
     resendButton.disabled = true;
     message.textContent = "";
 
@@ -644,10 +638,10 @@
       console.error("Verification resend error:", error);
 
       message.textContent =
-        "We couldn't send the verification email. Check your email and password, then try again.";
+        "We couldn't send the verification email. (Error code: " +
+        (error.code || "unknown") + ")";
 
     } finally {
-      authFlowInProgress = false;
       resendButton.disabled = false;
     }
   });
