@@ -235,7 +235,6 @@
       color: #b9c6d8;
     }
 
-    /* Login-only transition screen */
     .login-loader {
       position: fixed;
       inset: 0;
@@ -434,7 +433,6 @@
   <small>© 2026 Twenty Two Labs. All Rights Reserved.</small>
 </footer>
 
-<!-- This screen is used only by the login page -->
 <div class="login-loader" id="loginLoader" aria-live="polite"
      aria-hidden="true">
   <div class="loader-content">
@@ -527,9 +525,19 @@
     loginLoader.setAttribute("aria-hidden", "true");
   }
 
-  // An already signed-in verified member goes to Dashboard.
+  // Show loading while Firebase checks the saved session.
+  showLoginLoader();
+
+  // Check whether a member already has an active session.
   onAuthStateChanged(auth, async function(user) {
-    if (!user || authFlowInProgress) return;
+
+    if (authFlowInProgress) return;
+
+    // No signed-in member: show the normal Login page.
+    if (!user) {
+      hideLoginLoader();
+      return;
+    }
 
     try {
       await user.reload();
@@ -537,12 +545,16 @@
       if (user.emailVerified) {
         showLoginLoader();
         window.location.replace("dashboard.html");
-      } else {
-        await signOut(auth);
+        return;
       }
+
+      // Unverified accounts cannot enter the Dashboard.
+      await signOut(auth);
+      hideLoginLoader();
 
     } catch (error) {
       console.error("Session check error:", error);
+      hideLoginLoader();
     }
   });
 
