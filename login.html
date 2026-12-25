@@ -490,12 +490,11 @@
     sendEmailVerification,
     signOut,
     setPersistence,
-    browserLocalPersistence,
-    onAuthStateChanged
+    browserLocalPersistence
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFKEqMKKDkf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -525,38 +524,9 @@
     loginLoader.setAttribute("aria-hidden", "true");
   }
 
-  // Show loading while Firebase checks the saved session.
-  showLoginLoader();
-
-  // Check whether a member already has an active session.
-  onAuthStateChanged(auth, async function(user) {
-
-    if (authFlowInProgress) return;
-
-    // No signed-in member: show the normal Login page.
-    if (!user) {
-      hideLoginLoader();
-      return;
-    }
-
-    try {
-      await user.reload();
-
-      if (user.emailVerified) {
-        showLoginLoader();
-        window.location.replace("dashboard.html");
-        return;
-      }
-
-      // Unverified accounts cannot enter the Dashboard.
-      await signOut(auth);
-      hideLoginLoader();
-
-    } catch (error) {
-      console.error("Session check error:", error);
-      hideLoginLoader();
-    }
-  });
+  // Always show the login form when this page opens.
+  // An existing Firebase session must not skip the login form.
+  hideLoginLoader();
 
   loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -596,7 +566,6 @@
         return;
       }
 
-      // Every successful login goes to Dashboard first.
       window.location.replace("dashboard.html");
 
     } catch (error) {
