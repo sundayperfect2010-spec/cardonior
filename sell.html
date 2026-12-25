@@ -307,119 +307,128 @@
     </a>
     <h1>Sell Card</h1>
   </header>
+
   <section class="settlement">
     <div class="settlement-label">Settlement Amount</div>
     <div class="settlement-amount">₦ 0</div>
   </section>
+
   <main class="form-area">
     <form id="sellForm">
-  <div class="field-row">
-    <div class="field">
-      <label for="category">Category</label>
-      <select id="category" required>
-        <option value="" selected disabled>Category</option>
-        <option value="Amazon">Amazon</option>
-        <option value="Apple (iTunes)">Apple (iTunes)</option>
-        <option value="Google Play">Google Play</option>
-        <option value="Steam">Steam</option>
-        <option value="PlayStation">PlayStation</option>
-        <option value="Xbox">Xbox</option>
-        <option value="Sephora">Sephora</option>
-        <option value="Walmart">Walmart</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="country">Country</label>
-      <select id="country" required disabled>
-        <option value="" selected disabled>Country</option>
-        <option>United States</option>
-        <option>United Kingdom</option>
-        <option>Canada</option>
-        <option>Australia</option>
-        <option>Germany</option>
-        <option>France</option>
-        <option>Singapore</option>
-        <option>Japan</option>
-        <option>Italy</option>
-        <option>Spain</option>
-        <option>Taiwan</option>
-        <option>Brazil</option>
-        <option>Mexico</option>
-        <option>Philippines</option>
-      </select>
-    </div>
-  </div>
-  <div class="field balance-field">
-    <label for="balance">Balance</label>
-    <input
-      type="number"
-      id="balance"
-      placeholder="Please enter the card balance"
-      min="0.01"
-      step="0.01"
-      required
-    >
-  </div>
-  <div class="extra-options" id="extraOptions">
-    <section class="option-section">
-      <span class="option-title">Type</span>
-      <div class="choice-row">
-        <div>
-          <input class="choice-input" type="radio"
-                 name="cardType" id="physical" value="Physical">
-          <label class="choice-button" for="physical">
-            Physical
-          </label>
+      <div class="field-row">
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="" selected disabled>Category</option>
+            <option value="Amazon">Amazon</option>
+            <option value="Apple (iTunes)">Apple (iTunes)</option>
+            <option value="Google Play">Google Play</option>
+            <option value="Steam">Steam</option>
+            <option value="PlayStation">PlayStation</option>
+            <option value="Xbox">Xbox</option>
+            <option value="Sephora">Sephora</option>
+            <option value="Walmart">Walmart</option>
+          </select>
         </div>
-        <div>
-          <input class="choice-input" type="radio"
-                 name="cardType" id="codeType" value="Code">
-          <label class="choice-button" for="codeType">
-            Code
-          </label>
+
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" required disabled>
+            <option value="" selected disabled>Country</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Germany</option>
+            <option>France</option>
+            <option>Singapore</option>
+            <option>Japan</option>
+            <option>Italy</option>
+            <option>Spain</option>
+            <option>Taiwan</option>
+            <option>Brazil</option>
+            <option>Mexico</option>
+            <option>Philippines</option>
+          </select>
         </div>
       </div>
-    </section>
-    <section class="option-section">
-      <span class="option-title">Speed</span>
-      <div class="choice-row">
-        <div>
-          <input class="choice-input" type="radio"
-                 name="speed" id="fast" value="Fast" checked>
-          <label class="choice-button" for="fast">
-            Fast
-          </label>
-        </div>
+
+      <div class="field balance-field">
+        <label for="balance">Balance</label>
+        <input
+          type="number"
+          id="balance"
+          placeholder="Please enter the card balance"
+          min="0.01"
+          step="0.01"
+          required
+        >
       </div>
-    </section>
-    <div class="field code-field">
-      <label for="cardCode">
-        Code <span class="optional">Optional</span>
-      </label>
-      <input
-        type="text"
-        id="cardCode"
-        placeholder="Please enter the Code optional"
-        autocomplete="off"
-      >
-    </div>
-    <section class="upload-section">
-      <label class="upload-title" for="cardImage">
-        Upload card image
-      </label>
-      <label for="cardImage" class="upload-button">
-        <svg id="cameraIcon" viewBox="0 0 24 24"
-             fill="currentColor" aria-hidden="true">
-          <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-        </svg>
-        <img id="imagePreview" alt="Selected card image">
-      </label>
-      <input type="file" id="cardImage"
-             accept="image/jpeg,image/png,image/webp">
-    </section>
-  </div>
-</form>
+
+      <div class="extra-options" id="extraOptions">
+        <section class="option-section">
+          <span class="option-title">Type</span>
+          <div class="choice-row">
+            <div>
+              <input class="choice-input" type="radio"
+                name="cardType" id="physical" value="Physical">
+              <label class="choice-button" for="physical">
+                Physical
+              </label>
+            </div>
+            <div>
+              <input class="choice-input" type="radio"
+                name="cardType" id="codeType" value="Code">
+              <label class="choice-button" for="codeType">
+                Code
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="option-section">
+          <span class="option-title">Speed</span>
+          <div class="choice-row">
+            <div>
+              <input class="choice-input" type="radio"
+                name="speed" id="fast" value="Fast" checked>
+              <label class="choice-button" for="fast">
+                Fast
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="field code-field">
+          <label for="cardCode">
+            Code <span class="optional">Optional</span>
+          </label>
+          <input
+            type="text"
+            id="cardCode"
+            placeholder="Please enter the Code optional"
+            autocomplete="off"
+          >
+        </div>
+
+        <section class="upload-section">
+          <label class="upload-title" for="cardImage">
+            Upload card image
+          </label>
+          <label for="cardImage" class="upload-button">
+            <svg id="cameraIcon" viewBox="0 0 24 24"
+                 fill="currentColor" aria-hidden="true">
+              <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            </svg>
+            <img id="imagePreview" alt="Selected card image">
+          </label>
+          <input type="file" id="cardImage"
+            accept="image/jpeg,image/png,image/webp">
+        </section>
+      </div>
+    </form>
   </main>
+
   <div class="bottom-action">
     <div class="bottom-inner">
       <button type="button" class="sell-button" id="sellButton">
@@ -428,6 +437,7 @@
     </div>
   </div>
 </div>
+
 <script>
   const category = document.getElementById("category");
   const country = document.getElementById("country");
@@ -437,62 +447,77 @@
   const imagePreview = document.getElementById("imagePreview");
   const cameraIcon = document.getElementById("cameraIcon");
   const sellButton = document.getElementById("sellButton");
+
   category.addEventListener("change", function() {
     const selected = Boolean(category.value);
     country.disabled = !selected;
     extraOptions.classList.toggle("visible", selected);
+
     if (!selected) {
       country.value = "";
     }
   });
+
   cardImage.addEventListener("change", function() {
     const file = cardImage.files[0];
     if (!file) return;
+
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       alert("Please select a JPG, PNG or WEBP image.");
       cardImage.value = "";
       return;
     }
+
     if (file.size > 5 * 1024 * 1024) {
       alert("Please select an image smaller than 5MB.");
       cardImage.value = "";
       return;
     }
+
     const reader = new FileReader();
+
     reader.onload = function(event) {
       imagePreview.src = event.target.result;
       imagePreview.style.display = "block";
       cameraIcon.style.display = "none";
     };
+
     reader.readAsDataURL(file);
   });
+
   sellButton.addEventListener("click", function() {
     const form = document.getElementById("sellForm");
+
     if (!form.reportValidity()) return;
     if (!category.value || !country.value) return;
+
     if (Number(balance.value) <= 0) {
       balance.setCustomValidity("Enter a valid card balance.");
       balance.reportValidity();
       balance.setCustomValidity("");
       return;
     }
+
     if (!document.querySelector('input[name="cardType"]:checked')) {
       alert("Please select Physical or Code.");
       return;
     }
   });
 </script>
+
 <script type="module">
   import {
     initializeApp,
     getApps
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
   import {
-    getAuth,
-    onAuthStateChanged
+    getAuth
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  // EXACT FIREBASE CONFIGURATION FROM DASHBOARD
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5ZxHDSKFEQmKDKhf0Rja6",
+    apiKey: "AIzaSyAJrJT7Wu98X5ZxHdsKFEQmKDKhf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -500,33 +525,44 @@
     appId: "1:65699987413:web:f5682ca243be8bf57c075c",
     measurementId: "G-PQ1GR8XCC9"
   };
+
   async function checkMemberAccess() {
     try {
       const app = getApps().length
         ? getApps()[0]
         : initializeApp(firebaseConfig);
+
       const auth = getAuth(app);
-      // Wait for Firebase to restore the saved login session.
+
+      // Wait until Firebase restores the saved login session.
       await auth.authStateReady();
+
       const user = auth.currentUser;
+
       if (!user) {
         window.location.replace("login.html");
         return;
       }
+
       await user.reload();
+
       const currentUser = auth.currentUser;
+
       if (!currentUser) {
         window.location.replace("login.html");
         return;
       }
+
       if (!currentUser.emailVerified) {
         window.location.replace("login.html");
+        return;
       }
+
     } catch (error) {
       console.error("Sell authentication check:", error);
-      // Do not sign out or redirect because of a temporary error.
     }
   }
+
   checkMemberAccess();
 </script>
 </body>
