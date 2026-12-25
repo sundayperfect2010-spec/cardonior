@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#08111f">
   <title>Sell Card | Cardonior</title>
-
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     body {
       min-height: 100vh;
       background: #08111f;
@@ -20,14 +18,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
         Roboto, Arial, sans-serif;
     }
-
     .page {
       max-width: 850px;
       min-height: 100vh;
       margin: 0 auto;
       padding-bottom: 125px;
     }
-
     .top-bar {
       height: 76px;
       display: flex;
@@ -36,7 +32,6 @@
       position: relative;
       border-bottom: 1px solid #1e3045;
     }
-
     .back-button {
       position: absolute;
       left: 22px;
@@ -50,50 +45,41 @@
       border: 1px solid #30445e;
       border-radius: 12px;
     }
-
     .back-button svg {
       width: 23px;
       height: 23px;
     }
-
     .top-bar h1 {
       font-size: 21px;
       font-weight: 750;
     }
-
     .settlement {
       padding: 28px 22px 25px;
       border-bottom: 1px solid #1e3045;
     }
-
     .settlement-label {
       color: #aebed0;
       font-size: 16px;
       margin-bottom: 4px;
     }
-
     .settlement-amount {
       color: #20d6b1;
       font-size: 42px;
       line-height: 1.2;
       font-weight: 800;
     }
-
     .form-area {
       padding: 26px 22px 30px;
     }
-
     .field {
       min-width: 0;
       margin-bottom: 25px;
     }
-
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 15px;
     }
-
     .field label {
       display: block;
       color: #f1f5f9;
@@ -101,7 +87,6 @@
       font-weight: 700;
       margin-bottom: 11px;
     }
-
     .field select,
     .field input[type="number"],
     .field input[type="text"] {
@@ -116,7 +101,6 @@
       font-size: 15px;
       outline: none;
     }
-
     .field select {
       appearance: none;
       -webkit-appearance: none;
@@ -126,40 +110,32 @@
       background-position: right 13px center;
       background-size: 20px;
     }
-
     .field select:focus,
     .field input:focus {
       border-color: #20d6b1;
       box-shadow: 0 0 0 2px rgba(32, 214, 177, 0.1);
     }
-
     .field input::placeholder {
       color: #8295aa;
     }
-
     .field select option {
       background: #101d30;
       color: #fff;
     }
-
     .balance-field {
       margin-bottom: 26px;
     }
-
     .balance-field input {
       height: 62px !important;
       font-size: 16px !important;
     }
-
     .extra-options {
       display: none;
       animation: appear 0.25s ease;
     }
-
     .extra-options.visible {
       display: block;
     }
-
     @keyframes appear {
       from {
         opacity: 0;
@@ -170,11 +146,9 @@
         transform: translateY(0);
       }
     }
-
     .option-section {
       margin-bottom: 25px;
     }
-
     .option-title {
       display: block;
       font-size: 16px;
@@ -182,19 +156,16 @@
       color: #f1f5f9;
       margin-bottom: 12px;
     }
-
     .choice-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
-
     .choice-input {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
-
     .choice-button {
       min-width: 125px;
       min-height: 53px;
@@ -211,44 +182,36 @@
       cursor: pointer;
       transition: 0.2s ease;
     }
-
     .choice-input:checked + .choice-button {
       color: #06151b;
       background: #20d6b1;
       border-color: #20d6b1;
     }
-
     .choice-input:focus-visible + .choice-button {
       outline: 2px solid #fff;
       outline-offset: 3px;
     }
-
     .code-field {
       margin-top: 23px;
     }
-
     .code-field input {
       height: 60px !important;
     }
-
     .optional {
       color: #8295aa;
       font-size: 12px;
       font-weight: 500;
       margin-left: 5px;
     }
-
     .upload-section {
       margin-top: 27px;
     }
-
     .upload-title {
       display: block;
       font-size: 16px;
       font-weight: 750;
       margin-bottom: 13px;
     }
-
     .upload-button {
       width: 145px;
       height: 145px;
@@ -261,28 +224,23 @@
       cursor: pointer;
       overflow: hidden;
     }
-
     .upload-button:hover {
       border-color: #20d6b1;
     }
-
     .upload-button svg {
       width: 38px;
       height: 38px;
       color: #20d6b1;
     }
-
     .upload-button img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: none;
     }
-
     #cardImage {
       display: none;
     }
-
     .bottom-action {
       position: fixed;
       bottom: 0;
@@ -293,12 +251,10 @@
       border-top: 1px solid #1e3045;
       z-index: 10;
     }
-
     .bottom-inner {
       max-width: 806px;
       margin: 0 auto;
     }
-
     .sell-button {
       width: 100%;
       height: 59px;
@@ -311,32 +267,26 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     @media (max-width: 380px) {
       .form-area {
         padding-left: 16px;
         padding-right: 16px;
       }
-
       .settlement {
         padding-left: 16px;
         padding-right: 16px;
       }
-
       .field-row {
         gap: 10px;
       }
-
       .field select {
         padding-left: 10px;
         font-size: 13px;
       }
-
       .choice-button {
         min-width: 110px;
         padding: 0 17px;
       }
-
       .bottom-action {
         padding-left: 16px;
         padding-right: 16px;
@@ -344,11 +294,8 @@
     }
   </style>
 </head>
-
 <body>
-
 <div class="page">
-
   <header class="top-bar">
     <a href="dashboard.html" class="back-button"
        aria-label="Back to Dashboard">
@@ -360,134 +307,119 @@
     </a>
     <h1>Sell Card</h1>
   </header>
-
   <section class="settlement">
     <div class="settlement-label">Settlement Amount</div>
     <div class="settlement-amount">₦ 0</div>
   </section>
-
   <main class="form-area">
     <form id="sellForm">
-
-      <div class="field-row">
-        <div class="field">
-          <label for="category">Category</label>
-          <select id="category" required>
-            <option value="" selected disabled>Category</option>
-            <option value="Amazon">Amazon</option>
-            <option value="Apple (iTunes)">Apple (iTunes)</option>
-            <option value="Google Play">Google Play</option>
-            <option value="Steam">Steam</option>
-            <option value="PlayStation">PlayStation</option>
-            <option value="Xbox">Xbox</option>
-            <option value="Sephora">Sephora</option>
-            <option value="Walmart">Walmart</option>
-          </select>
+  <div class="field-row">
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" required>
+        <option value="" selected disabled>Category</option>
+        <option value="Amazon">Amazon</option>
+        <option value="Apple (iTunes)">Apple (iTunes)</option>
+        <option value="Google Play">Google Play</option>
+        <option value="Steam">Steam</option>
+        <option value="PlayStation">PlayStation</option>
+        <option value="Xbox">Xbox</option>
+        <option value="Sephora">Sephora</option>
+        <option value="Walmart">Walmart</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" required disabled>
+        <option value="" selected disabled>Country</option>
+        <option>United States</option>
+        <option>United Kingdom</option>
+        <option>Canada</option>
+        <option>Australia</option>
+        <option>Germany</option>
+        <option>France</option>
+        <option>Singapore</option>
+        <option>Japan</option>
+        <option>Italy</option>
+        <option>Spain</option>
+        <option>Taiwan</option>
+        <option>Brazil</option>
+        <option>Mexico</option>
+        <option>Philippines</option>
+      </select>
+    </div>
+  </div>
+  <div class="field balance-field">
+    <label for="balance">Balance</label>
+    <input
+      type="number"
+      id="balance"
+      placeholder="Please enter the card balance"
+      min="0.01"
+      step="0.01"
+      required
+    >
+  </div>
+  <div class="extra-options" id="extraOptions">
+    <section class="option-section">
+      <span class="option-title">Type</span>
+      <div class="choice-row">
+        <div>
+          <input class="choice-input" type="radio"
+                 name="cardType" id="physical" value="Physical">
+          <label class="choice-button" for="physical">
+            Physical
+          </label>
         </div>
-
-        <div class="field">
-          <label for="country">Country</label>
-          <select id="country" required disabled>
-            <option value="" selected disabled>Country</option>
-            <option>United States</option>
-            <option>United Kingdom</option>
-            <option>Canada</option>
-            <option>Australia</option>
-            <option>Germany</option>
-            <option>France</option>
-            <option>Singapore</option>
-            <option>Japan</option>
-            <option>Italy</option>
-            <option>Spain</option>
-            <option>Taiwan</option>
-            <option>Brazil</option>
-            <option>Mexico</option>
-            <option>Philippines</option>
-          </select>
+        <div>
+          <input class="choice-input" type="radio"
+                 name="cardType" id="codeType" value="Code">
+          <label class="choice-button" for="codeType">
+            Code
+          </label>
         </div>
       </div>
-
-      <div class="field balance-field">
-        <label for="balance">Balance</label>
-        <input
-          type="number"
-          id="balance"
-          placeholder="Please enter the card balance"
-          min="0.01"
-          step="0.01"
-          required
-        >
-      </div>
-
-      <div class="extra-options" id="extraOptions">
-
-        <section class="option-section">
-          <span class="option-title">Type</span>
-          <div class="choice-row">
-            <div>
-              <input class="choice-input" type="radio"
-                     name="cardType" id="physical" value="Physical">
-              <label class="choice-button" for="physical">
-                Physical
-              </label>
-            </div>
-
-            <div>
-              <input class="choice-input" type="radio"
-                     name="cardType" id="codeType" value="Code">
-              <label class="choice-button" for="codeType">
-                Code
-              </label>
-            </div>
-          </div>
-        </section>
-
-        <section class="option-section">
-          <span class="option-title">Speed</span>
-          <div class="choice-row">
-            <div>
-              <input class="choice-input" type="radio"
-                     name="speed" id="fast" value="Fast" checked>
-              <label class="choice-button" for="fast">
-                Fast
-              </label>
-            </div>
-          </div>
-        </section>
-
-        <div class="field code-field">
-          <label for="cardCode">
-            Code <span class="optional">Optional</span>
+    </section>
+    <section class="option-section">
+      <span class="option-title">Speed</span>
+      <div class="choice-row">
+        <div>
+          <input class="choice-input" type="radio"
+                 name="speed" id="fast" value="Fast" checked>
+          <label class="choice-button" for="fast">
+            Fast
           </label>
-          <input
-            type="text"
-            id="cardCode"
-            placeholder="Please enter the Code optional"
-            autocomplete="off"
-          >
         </div>
-
-        <section class="upload-section">
-          <label class="upload-title" for="cardImage">
-            Upload card image
-          </label>
-
-          <label for="cardImage" class="upload-button">
-            <svg id="cameraIcon" viewBox="0 0 24 24"
-                 fill="currentColor" aria-hidden="true">
-              <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-            </svg>
-            <img id="imagePreview" alt="Selected card image">
-          </label>
-
-          <input type="file" id="cardImage"
-                 accept="image/jpeg,image/png,image/webp">
-        </section>
-
       </div>
-    </form>
+    </section>
+    <div class="field code-field">
+      <label for="cardCode">
+        Code <span class="optional">Optional</span>
+      </label>
+      <input
+        type="text"
+        id="cardCode"
+        placeholder="Please enter the Code optional"
+        autocomplete="off"
+      >
+    </div>
+    <section class="upload-section">
+      <label class="upload-title" for="cardImage">
+        Upload card image
+      </label>
+      <label for="cardImage" class="upload-button">
+        <svg id="cameraIcon" viewBox="0 0 24 24"
+             fill="currentColor" aria-hidden="true">
+          <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+        </svg>
+        <img id="imagePreview" alt="Selected card image">
+      </label>
+      <input type="file" id="cardImage"
+             accept="image/jpeg,image/png,image/webp">
+    </section>
+  </div>
+</form>
   </main>
-
   <div class="bottom-action">
     <div class="bottom-inner">
       <button type="button" class="sell-button" id="sellButton">
@@ -495,9 +427,7 @@
       </button>
     </div>
   </div>
-
 </div>
-
 <script>
   const category = document.getElementById("category");
   const country = document.getElementById("country");
@@ -507,136 +437,97 @@
   const imagePreview = document.getElementById("imagePreview");
   const cameraIcon = document.getElementById("cameraIcon");
   const sellButton = document.getElementById("sellButton");
-
   category.addEventListener("change", function() {
     const selected = Boolean(category.value);
     country.disabled = !selected;
     extraOptions.classList.toggle("visible", selected);
-
     if (!selected) {
       country.value = "";
     }
   });
-
   cardImage.addEventListener("change", function() {
     const file = cardImage.files[0];
     if (!file) return;
-
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       alert("Please select a JPG, PNG or WEBP image.");
       cardImage.value = "";
       return;
     }
-
     if (file.size > 5 * 1024 * 1024) {
       alert("Please select an image smaller than 5MB.");
       cardImage.value = "";
       return;
     }
-
     const reader = new FileReader();
-
     reader.onload = function(event) {
       imagePreview.src = event.target.result;
       imagePreview.style.display = "block";
       cameraIcon.style.display = "none";
     };
-
     reader.readAsDataURL(file);
   });
-
   sellButton.addEventListener("click", function() {
     const form = document.getElementById("sellForm");
-
     if (!form.reportValidity()) return;
-
     if (!category.value || !country.value) return;
-
     if (Number(balance.value) <= 0) {
       balance.setCustomValidity("Enter a valid card balance.");
       balance.reportValidity();
       balance.setCustomValidity("");
       return;
     }
-
     if (!document.querySelector('input[name="cardType"]:checked')) {
       alert("Please select Physical or Code.");
       return;
     }
   });
-
-  // Firebase authentication.
-  // This page never signs the member out.
-  (async function() {
-    try {
-      const [
-        firebaseAppModule,
-        firebaseAuthModule
-      ] = await Promise.all([
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-      ]);
-
-      const { initializeApp, getApps } = firebaseAppModule;
-
-      const {
-        getAuth,
-        onAuthStateChanged,
-        setPersistence,
-        browserLocalPersistence
-      } = firebaseAuthModule;
-
-      const firebaseConfig = {
-        apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6",
-        authDomain: "cardonior-a7552.firebaseapp.com",
-        projectId: "cardonior-a7552",
-        storageBucket: "cardonior-a7552.firebasestorage.app",
-        messagingSenderId: "65699987413",
-        appId: "1:65699987413:web:f5682ca243be8bf57c075c",
-        measurementId: "G-PQ1GR8XCC9"
-      };
-
-      const existingApp = getApps().find(
-        item => item.name === "[DEFAULT]"
-      );
-
-      const app = existingApp || initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-
-      await setPersistence(auth, browserLocalPersistence);
-
-      onAuthStateChanged(auth, async function(user) {
-        if (!user) {
-          window.location.replace("login.html");
-          return;
-        }
-
-        try {
-          await user.reload();
-
-          const currentUser = auth.currentUser;
-
-          if (!currentUser) {
-            window.location.replace("login.html");
-            return;
-          }
-
-          if (!currentUser.emailVerified) {
-            window.location.replace("login.html");
-          }
-
-        } catch (error) {
-          console.error("Sell page authentication check:", error);
-          // Do not sign out because of a temporary refresh error.
-        }
-      });
-
-    } catch (error) {
-      console.error("Firebase initialization error:", error);
-      // Do not sign out or redirect because of an initialization error.
-    }
-  })();
 </script>
-
+<script type="module">
+  import {
+    initializeApp,
+    getApps
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  const firebaseConfig = {
+    apiKey: "AIzaSyAJrJT7Wu98X5ZxHDSKFEQmKDKhf0Rja6",
+    authDomain: "cardonior-a7552.firebaseapp.com",
+    projectId: "cardonior-a7552",
+    storageBucket: "cardonior-a7552.firebasestorage.app",
+    messagingSenderId: "65699987413",
+    appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+    measurementId: "G-PQ1GR8XCC9"
+  };
+  async function checkMemberAccess() {
+    try {
+      const app = getApps().length
+        ? getApps()[0]
+        : initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      // Wait for Firebase to restore the saved login session.
+      await auth.authStateReady();
+      const user = auth.currentUser;
+      if (!user) {
+        window.location.replace("login.html");
+        return;
+      }
+      await user.reload();
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        window.location.replace("login.html");
+        return;
+      }
+      if (!currentUser.emailVerified) {
+        window.location.replace("login.html");
+      }
+    } catch (error) {
+      console.error("Sell authentication check:", error);
+      // Do not sign out or redirect because of a temporary error.
+    }
+  }
+  checkMemberAccess();
+</script>
 </body>
 </html>
