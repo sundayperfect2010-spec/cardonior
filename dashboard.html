@@ -809,7 +809,6 @@
 
   import {
     getAuth,
-    onAuthStateChanged,
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -840,7 +839,6 @@
   const logoutProgress = document.getElementById("logoutProgress");
   const logoutProgressMessage = document.getElementById("logoutProgressMessage");
 
-  let authCheckStarted = false;
   let authCheckFinished = false;
   let authCheckTimer;
   let logoutInProgress = false;
@@ -874,113 +872,88 @@
       if (!authCheckFinished && !logoutInProgress) {
         authCheckFinished = true;
         showError(
-          "Account verification is taking too long. Check your internet connection and try again."
+          "Your session is taking longer than expected to load. Check your internet connection and try again."
         );
       }
-    }, 15000);
+    }, 20000);
   }
 
-  async function verifyAndShowDashboard(user) {
-    if (!user) {
-      if (logoutInProgress || logoutCompleted) return;
-
+  function showDashboard(user) {
+    if (!user || !user.emailVerified) {
       authCheckFinished = true;
       window.location.replace("login.html");
       return;
     }
 
+    const displayName = user.displayName || "Cardonior User";
+    const savedPicture = localStorage.getItem("cardonior_profile_photo");
+    const picture = savedPicture || user.photoURL || "";
+
+    document.getElementById("welcomeName").textContent = displayName + "!";
+    document.getElementById("topProfileName").textContent = displayName;
+
+    setTopAvatar(
+      document.getElementById("topAvatar"),
+      picture,
+      displayName
+    );
+
+    authCheckFinished = true;
+    clearTimeout(authCheckTimer);
+
+    authLoading.hidden = true;
+    authError.style.display = "none";
+    dashboardContent.hidden = false;
+  }
+
+  async function checkAuthentication() {
+    if (logoutInProgress || logoutCompleted) return;
+
+    authCheckFinished = false;
+    authLoading.hidden = false;
+    authError.style.display = "none";
+    dashboardContent.hidden = true;
+
+    startAuthTimeout();
+
     try {
-      await Promise.race([
-        user.reload(),
-        new Promise((_, reject) => {
-          setTimeout(() => reject(new Error("AUTH_CHECK_TIMEOUT")), 12000);
-        })
-      ]);
+      // Wait for Firebase to finish restoring the saved browser session.
+      await auth.authStateReady();
 
-      if (authCheckFinished || logoutInProgress || logoutCompleted) return;
+      if (logoutInProgress || logoutCompleted || authCheckFinished) return;
 
-      const currentUser = auth.currentUser;
+      const user = auth.currentUser;
 
-      if (!currentUser) {
+      if (!user) {
         authCheckFinished = true;
+        clearTimeout(authCheckTimer);
         window.location.replace("login.html");
         return;
       }
 
-      if (!currentUser.emailVerified) {
-        authCheckFinished = true;
-        await signOut(auth);
-
-        if (!logoutInProgress && !logoutCompleted) {
-          window.location.replace("login.html");
-        }
-        return;
-      }
-
-      const displayName = currentUser.displayName || "Cardonior User";
-      const savedPicture = localStorage.getItem("cardonior_profile_photo");
-      const picture = savedPicture || currentUser.photoURL || "";
-
-      document.getElementById("welcomeName").textContent = displayName + "!";
-      document.getElementById("topProfileName").textContent = displayName;
-
-      setTopAvatar(
-        document.getElementById("topAvatar"),
-        picture,
-        displayName
-      );
-
-      authCheckFinished = true;
-      clearTimeout(authCheckTimer);
-
-      authLoading.hidden = true;
-      authError.style.display = "none";
-      dashboardContent.hidden = false;
+      // Use the restored Firebase session without forcing a network reload.
+      showDashboard(user);
 
     } catch (error) {
       console.error("Dashboard authentication error:", error);
 
-      if (authCheckFinished || logoutInProgress || logoutCompleted) return;
+      if (logoutInProgress || logoutCompleted || authCheckFinished) return;
 
       authCheckFinished = true;
       clearTimeout(authCheckTimer);
 
       showError(
-        error.message === "AUTH_CHECK_TIMEOUT"
-          ? "Account verification is taking too long. Check your internet connection and try again."
-          : "We couldn't verify your account. Please refresh the page or log in again."
+        "We couldn't restore your login session. Please check your internet connection and try again."
       );
     }
   }
 
-  startAuthTimeout();
-
-  onAuthStateChanged(auth, user => {
-    // Important: Firebase fires this listener after signOut().
-    // Wait for the logout handler to finish its loading state and redirect.
-    if (logoutInProgress || logoutCompleted) return;
-
-    if (authCheckStarted) return;
-
-    authCheckStarted = true;
-    verifyAndShowDashboard(user);
-  });
+  // Restore the Firebase session before deciding whether to show the Dashboard.
+  checkAuthentication();
 
   retryAuthButton.addEventListener("click", () => {
     if (logoutInProgress || logoutCompleted) return;
-
-    authCheckFinished = false;
-    authCheckStarted = false;
-    authLoading.hidden = false;
-    authError.style.display = "none";
-    startAuthTimeout();
-
-    if (auth.currentUser) {
-      authCheckStarted = true;
-      verifyAndShowDashboard(auth.currentUser);
-    } else {
-      window.location.replace("login.html");
-    }
+    checkAuthentication();
   });
 
   function openLogoutModal() {
@@ -1030,8 +1003,6 @@
   confirmLogoutButton.addEventListener("click", async () => {
     if (logoutInProgress || logoutCompleted) return;
 
-    // Set this flag before calling Firebase so its auth listener
-    // cannot redirect the page prematurely.
     logoutInProgress = true;
 
     confirmLogoutButton.disabled = true;
@@ -1046,7 +1017,6 @@
       "Connecting to Firebase and signing you out...";
 
     try {
-      // Firebase must finish signing out before the redirect.
       await signOut(auth);
 
       logoutCompleted = true;
@@ -1056,7 +1026,6 @@
 
       confirmLogoutButton.textContent = "Logged Out";
 
-      // Give the success message a moment to appear.
       await new Promise(resolve => setTimeout(resolve, 900));
 
       window.location.replace("login.html");
