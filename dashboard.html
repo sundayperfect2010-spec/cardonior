@@ -773,7 +773,11 @@
   `;
 
   function isBalanceVisible() {
-    return localStorage.getItem(BALANCE_VISIBILITY_KEY) !== "false";
+    try {
+      return localStorage.getItem(BALANCE_VISIBILITY_KEY) !== "false";
+    } catch {
+      return true;
+    }
   }
 
   function updateBalanceVisibility() {
@@ -792,7 +796,11 @@
   }
 
   balanceToggle.addEventListener("click", () => {
-    localStorage.setItem(BALANCE_VISIBILITY_KEY, String(!isBalanceVisible()));
+    try {
+      localStorage.setItem(BALANCE_VISIBILITY_KEY, String(!isBalanceVisible()));
+    } catch (error) {
+      console.warn("Balance visibility preference could not be saved.", error);
+    }
     updateBalanceVisibility();
   });
 
@@ -809,6 +817,7 @@
 
   import {
     getAuth,
+    onAuthStateChanged,
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -840,13 +849,17 @@
   const logoutProgressMessage = document.getElementById("logoutProgressMessage");
 
   let authCheckFinished = false;
-  let authCheckTimer;
+  let authCheckTimer = null;
   let logoutInProgress = false;
   let logoutCompleted = false;
+  let dashboardIsVisible = false;
+  let authStateKnown = false;
+  let latestUser = null;
 
   function showError(message) {
     authLoading.hidden = true;
     dashboardContent.hidden = true;
+    dashboardIsVisible = false;
     authError.style.display = "block";
     authErrorMessage.textContent = message;
   }
@@ -869,7 +882,7 @@
     clearTimeout(authCheckTimer);
 
     authCheckTimer = setTimeout(() => {
-      if (!authCheckFinished && !logoutInProgress) {
+      if (!authStateKnown && !logoutInProgress) {
         authCheckFinished = true;
         showError(
           "Your session is taking longer than expected to load. Check your internet connection and try again."
@@ -879,14 +892,24 @@
   }
 
   function showDashboard(user) {
-    if (!user || !user.emailVerified) {
+    if (!user) return;
+
+    if (!user.emailVerified) {
       authCheckFinished = true;
-      window.location.replace("login.html");
+      clearTimeout(authCheckTimer);
+      window.location.replace("email-verification.html");
       return;
     }
 
     const displayName = user.displayName || "Cardonior User";
-    const savedPicture = localStorage.getItem("cardonior_profile_photo");
+
+    let savedPicture = "";
+    try {
+      savedPicture = localStorage.getItem("cardonior_profile_photo") || "";
+    } catch (error) {
+      console.warn("Saved profile photo could not be read.", error);
+    }
+
     const picture = savedPicture || user.photoURL || "";
 
     document.getElementById("welcomeName").textContent = displayName + "!";
@@ -904,58 +927,121 @@
     authLoading.hidden = true;
     authError.style.display = "none";
     dashboardContent.hidden = false;
+    dashboardIsVisible = true;
   }
 
-  async function checkAuthentication() {
+  function handleAuthState(user) {
+    if (logoutInProgress || logoutCompleted) return;
+
+    authStateKnown = true;
+    latestUser = user;
+    authCheckFinished = true;
+    clearTimeout(authCheckTimer);
+
+    if (!user) {
+      dashboardIsVisible = false;
+      window.location.replace("login.html");
+      return;
+    }
+
+    showDashboard(user);
+  }
+
+  /*
+    This listener is the primary authentication check.
+    Firebase calls it after restoring the persisted session.
+    It works across modern browsers, not only Safari.
+  */
+  const unsubscribeAuth = onAuthStateChanged(
+    auth,
+    handleAuthState,
+    error => {
+      console.error("Firebase authentication listener error:", error);
+
+      if (!authStateKnown && !logoutInProgress) {
+        authCheckFinished = true;
+        clearTimeout(authCheckTimer);
+
+        showError(
+          "We couldn't check your login session. Please check your internet connection and try again."
+        );
+      }
+    }
+  );
+
+  startAuthTimeout();
+
+  /*
+    Retry the authentication check after a loading error.
+    Do not redirect merely because currentUser is temporarily null.
+  */
+  retryAuthButton.addEventListener("click", async () => {
     if (logoutInProgress || logoutCompleted) return;
 
     authCheckFinished = false;
     authLoading.hidden = false;
     authError.style.display = "none";
-    dashboardContent.hidden = true;
-
     startAuthTimeout();
 
     try {
-      // Wait for Firebase to finish restoring the saved browser session.
       await auth.authStateReady();
 
-      if (logoutInProgress || logoutCompleted || authCheckFinished) return;
+      if (logoutInProgress || logoutCompleted) return;
 
       const user = auth.currentUser;
 
-      if (!user) {
-        authCheckFinished = true;
-        clearTimeout(authCheckTimer);
-        window.location.replace("login.html");
-        return;
+      if (user) {
+        handleAuthState(user);
+      } else if (authStateKnown) {
+        handleAuthState(null);
       }
-
-      // Use the restored Firebase session without forcing a network reload.
-      showDashboard(user);
-
     } catch (error) {
-      console.error("Dashboard authentication error:", error);
-
-      if (logoutInProgress || logoutCompleted || authCheckFinished) return;
-
-      authCheckFinished = true;
+      console.error("Authentication retry error:", error);
       clearTimeout(authCheckTimer);
-
       showError(
-        "We couldn't restore your login session. Please check your internet connection and try again."
+        "Unable to restore your session. Please check your connection and try again."
       );
+    }
+  });
+
+  /*
+    Browser restoration: when a suspended or cached page returns,
+    wait for Firebase's initialized auth state before refreshing the UI.
+  */
+  async function restoreDashboardAfterBrowserReturn() {
+    if (logoutInProgress || logoutCompleted || !authStateKnown) return;
+
+    try {
+      await auth.authStateReady();
+
+      if (logoutInProgress || logoutCompleted) return;
+
+      const user = auth.currentUser;
+
+      if (user) {
+        latestUser = user;
+        showDashboard(user);
+      } else {
+        handleAuthState(null);
+      }
+    } catch (error) {
+      console.error("Browser session restoration error:", error);
     }
   }
 
-  // Restore the Firebase session before deciding whether to show the Dashboard.
-  checkAuthentication();
-
-  retryAuthButton.addEventListener("click", () => {
-    if (logoutInProgress || logoutCompleted) return;
-    checkAuthentication();
+  window.addEventListener("pageshow", () => {
+    restoreDashboardAfterBrowserReturn();
   });
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      restoreDashboardAfterBrowserReturn();
+    }
+  });
+
+  /*
+    Logout modal
+  */
   function openLogoutModal() {
     if (logoutInProgress || logoutCompleted) return;
 
