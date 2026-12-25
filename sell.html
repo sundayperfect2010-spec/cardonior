@@ -59,7 +59,6 @@
     .top-bar h1 {
       font-size: 21px;
       font-weight: 750;
-      color: #fff;
     }
 
     .settlement {
@@ -95,8 +94,7 @@
       gap: 15px;
     }
 
-    .field label,
-    .section-label {
+    .field label {
       display: block;
       color: #f1f5f9;
       font-size: 15px;
@@ -262,7 +260,6 @@
       border-radius: 15px;
       cursor: pointer;
       overflow: hidden;
-      transition: border-color 0.2s;
     }
 
     .upload-button:hover {
@@ -313,11 +310,6 @@
       font-size: 17px;
       font-weight: 800;
       cursor: pointer;
-      transition: filter 0.2s;
-    }
-
-    .sell-button:active {
-      filter: brightness(0.9);
     }
 
     @media (max-width: 380px) {
@@ -366,7 +358,6 @@
         <path d="m15 18-6-6 6-6"/>
       </svg>
     </a>
-
     <h1>Sell Card</h1>
   </header>
 
@@ -376,11 +367,9 @@
   </section>
 
   <main class="form-area">
-
     <form id="sellForm">
 
       <div class="field-row">
-
         <div class="field">
           <label for="category">Category</label>
           <select id="category" required>
@@ -416,7 +405,6 @@
             <option>Philippines</option>
           </select>
         </div>
-
       </div>
 
       <div class="field balance-field">
@@ -435,51 +423,31 @@
 
         <section class="option-section">
           <span class="option-title">Type</span>
-
           <div class="choice-row">
-
             <div>
-              <input
-                class="choice-input"
-                type="radio"
-                name="cardType"
-                id="physical"
-                value="Physical"
-              >
+              <input class="choice-input" type="radio"
+                     name="cardType" id="physical" value="Physical">
               <label class="choice-button" for="physical">
                 Physical
               </label>
             </div>
 
             <div>
-              <input
-                class="choice-input"
-                type="radio"
-                name="cardType"
-                id="codeType"
-                value="Code"
-              >
+              <input class="choice-input" type="radio"
+                     name="cardType" id="codeType" value="Code">
               <label class="choice-button" for="codeType">
                 Code
               </label>
             </div>
-
           </div>
         </section>
 
         <section class="option-section">
           <span class="option-title">Speed</span>
-
           <div class="choice-row">
             <div>
-              <input
-                class="choice-input"
-                type="radio"
-                name="speed"
-                id="fast"
-                value="Fast"
-                checked
-              >
+              <input class="choice-input" type="radio"
+                     name="speed" id="fast" value="Fast" checked>
               <label class="choice-button" for="fast">
                 Fast
               </label>
@@ -509,21 +477,15 @@
                  fill="currentColor" aria-hidden="true">
               <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
             </svg>
-
             <img id="imagePreview" alt="Selected card image">
           </label>
 
-          <input
-            type="file"
-            id="cardImage"
-            accept="image/jpeg,image/png,image/webp"
-          >
+          <input type="file" id="cardImage"
+                 accept="image/jpeg,image/png,image/webp">
         </section>
 
       </div>
-
     </form>
-
   </main>
 
   <div class="bottom-action">
@@ -548,7 +510,6 @@
 
   category.addEventListener("change", function() {
     const selected = Boolean(category.value);
-
     country.disabled = !selected;
     extraOptions.classList.toggle("visible", selected);
 
@@ -559,7 +520,6 @@
 
   cardImage.addEventListener("change", function() {
     const file = cardImage.files[0];
-
     if (!file) return;
 
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
@@ -590,9 +550,7 @@
 
     if (!form.reportValidity()) return;
 
-    if (!category.value || !country.value) {
-      return;
-    }
+    if (!category.value || !country.value) return;
 
     if (Number(balance.value) <= 0) {
       balance.setCustomValidity("Enter a valid card balance.");
@@ -607,53 +565,77 @@
     }
   });
 
-  // Firebase authentication check.
-  import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")
-    .then(({ initializeApp, getApps }) => {
-      return import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-        .then(({ getAuth, onAuthStateChanged, signOut }) => {
+  // Firebase authentication.
+  // This page never signs the member out.
+  (async function() {
+    try {
+      const [
+        firebaseAppModule,
+        firebaseAuthModule
+      ] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+      ]);
 
-          const firebaseConfig = {
-            apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6",
-            authDomain: "cardonior-a7552.firebaseapp.com",
-            projectId: "cardonior-a7552",
-            storageBucket: "cardonior-a7552.firebasestorage.app",
-            messagingSenderId: "65699987413",
-            appId: "1:65699987413:web:f5682ca243be8bf57c075c",
-            measurementId: "G-PQ1GR8XCC9"
-          };
+      const { initializeApp, getApps } = firebaseAppModule;
 
-          const app = getApps().length
-            ? getApps()[0]
-            : initializeApp(firebaseConfig);
+      const {
+        getAuth,
+        onAuthStateChanged,
+        setPersistence,
+        browserLocalPersistence
+      } = firebaseAuthModule;
 
-          const auth = getAuth(app);
+      const firebaseConfig = {
+        apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6",
+        authDomain: "cardonior-a7552.firebaseapp.com",
+        projectId: "cardonior-a7552",
+        storageBucket: "cardonior-a7552.firebasestorage.app",
+        messagingSenderId: "65699987413",
+        appId: "1:65699987413:web:f5682ca243be8bf57c075c",
+        measurementId: "G-PQ1GR8XCC9"
+      };
 
-          onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-              window.location.replace("login.html");
-              return;
-            }
-
-            try {
-              await user.reload();
-
-              if (!auth.currentUser || !auth.currentUser.emailVerified) {
-                await signOut(auth);
-                window.location.replace("login.html");
-              }
-            } catch (error) {
-              console.error("Authentication refresh failed:", error);
-            }
-          });
-        });
-    })
-    .catch(error => {
-      console.error(
-        "Authentication service could not initialize:",
-        error
+      const existingApp = getApps().find(
+        item => item.name === "[DEFAULT]"
       );
-    });
+
+      const app = existingApp || initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+
+      await setPersistence(auth, browserLocalPersistence);
+
+      onAuthStateChanged(auth, async function(user) {
+        if (!user) {
+          window.location.replace("login.html");
+          return;
+        }
+
+        try {
+          await user.reload();
+
+          const currentUser = auth.currentUser;
+
+          if (!currentUser) {
+            window.location.replace("login.html");
+            return;
+          }
+
+          if (!currentUser.emailVerified) {
+            window.location.replace("login.html");
+          }
+
+        } catch (error) {
+          console.error("Sell page authentication check:", error);
+          // Do not sign out because of a temporary refresh error.
+        }
+      });
+
+    } catch (error) {
+      console.error("Firebase initialization error:", error);
+      // Do not sign out or redirect because of an initialization error.
+    }
+  })();
 </script>
 
 </body>
