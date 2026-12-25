@@ -837,47 +837,7 @@
     });
   </script>
 
-  <!-- FIREBASE SESSION CHECK -->
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-    import {
-      getAuth,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKDkf0Rja6A",
-      authDomain: "cardonior-a7552.firebaseapp.com",
-      projectId: "cardonior-a7552",
-      storageBucket: "cardonior-a7552.firebasestorage.app",
-      messagingSenderId: "65699987413",
-      appId: "1:65699987413:web:f5682ca243be8bf57c075c",
-      measurementId: "G-PQ1GR8XCC9"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        return;
-      }
-
-      try {
-        await user.reload();
-
-        const currentUser = auth.currentUser;
-
-        if (currentUser && currentUser.emailVerified) {
-          window.location.replace("dashboard.html");
-        }
-      } catch (error) {
-        console.error("Cardonior session check failed:", error);
-      }
-    });
-  </script>
+  <!-- NO AUTOMATIC FIREBASE REDIRECT ON PUBLIC HOME PAGE -->
 
 </body>
 </html>
