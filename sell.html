@@ -3,334 +3,345 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08111f">
-  <title>Sell Gift Cards | Cardonior</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#ffffff">
+  <title>Sell Card | Cardonior</title>
+
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
+
     body {
-      background: #08111f;
-      color: #fff;
+      min-height: 100vh;
+      background: #fff;
+      color: #303030;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
     }
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding-bottom: 145px;
     }
-    .back-button {
-      width: 40px;
-      height: 40px;
+
+    .top-bar {
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid #30445e;
-      border-radius: 11px;
-      color: #20d6b1;
+      position: relative;
+      padding: 0 22px;
+    }
+
+    .back-button {
+      position: absolute;
+      left: 36px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #202124;
       text-decoration: none;
-      font-size: 23px;
-      flex-shrink: 0;
     }
-    .back-button:hover {
-      background: #142b40;
+
+    .back-button svg {
+      width: 27px;
+      height: 27px;
     }
-    .plain-logo {
-      font-size: 22px;
-      font-weight: 800;
-      color: #fff;
+
+    .top-bar h1 {
+      font-size: 27px;
+      font-weight: 750;
+      color: #080808;
     }
-    .plain-logo span {
-      color: #20d6b1;
+
+    .settlement {
+      padding: 45px 36px 39px;
+      border-bottom: 1px solid #ededed;
     }
-    .sell-page {
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 25px 16px 40px;
-    }
-    .sell-heading {
-      margin: 15px 0 25px;
-    }
-    .sell-heading .tag {
-      color: #20d6b1;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-    }
-    .sell-heading h1 {
-      font-size: clamp(27px, 5vw, 36px);
-      margin: 10px 0;
-    }
-    .sell-heading p {
-      color: #aebed0;
-      line-height: 1.7;
-      font-size: 14px;
-    }
-    .sell-form-card {
-      background: #101d30;
-      border: 1px solid #263951;
-      border-radius: 19px;
-      padding: 24px;
-    }
-    .form-title {
-      margin-bottom: 7px;
-      font-size: 21px;
-    }
-    .form-description {
-      color: #9aacc1;
-      font-size: 13px;
-      line-height: 1.6;
-      margin-bottom: 23px;
-    }
-    .field {
-      margin-bottom: 19px;
-    }
-    .field label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 14px;
-      font-weight: 650;
-    }
-    .field input,
-    .field select {
-      width: 100%;
-      min-height: 51px;
-      padding: 13px 14px;
-      background: #08111f;
-      color: #fff;
-      border: 1px solid #30445e;
-      border-radius: 11px;
-      font-size: 15px;
-    }
-    .field input:focus,
-    .field select:focus {
-      outline: 2px solid #20d6b1;
-      border-color: #20d6b1;
-    }
-    .field input::placeholder {
-      color: #71839a;
-    }
-    .field select option {
-      background: #101d30;
-      color: #fff;
-    }
-    .amount-field input {
+
+    .settlement-label {
       font-size: 20px;
-      font-weight: 700;
-      min-height: 58px;
+      color: #3c3c3c;
+      margin-bottom: 3px;
     }
-    .two-column {
+
+    .settlement-amount {
+      font-size: 49px;
+      line-height: 1.2;
+      font-weight: 750;
+      color: #333;
+    }
+
+    .form-area {
+      padding: 36px 36px 20px;
+    }
+
+    .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 15px;
+      gap: 16px;
     }
-    .field-hint {
+
+    .field {
+      margin-bottom: 35px;
+      min-width: 0;
+    }
+
+    .field label {
       display: block;
-      color: #8295aa;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-top: 7px;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #383838;
     }
-    .upload-area {
-      background: #081725;
-      border: 1px dashed #3c6072;
-      border-radius: 14px;
-      padding: 23px 15px;
-      text-align: center;
-      margin-top: 7px;
-    }
-    .upload-icon {
-      font-size: 29px;
-      margin-bottom: 9px;
-    }
-    .upload-area h3 {
-      font-size: 15px;
-      margin-bottom: 7px;
-    }
-    .upload-area p {
-      color: #91a4b9;
-      font-size: 12px;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-    .upload-area input {
-      display: block;
+
+    .field select,
+    .field input {
       width: 100%;
-      max-width: 270px;
-      margin: 0 auto;
-      color: #aebed0;
-      font-size: 12px;
+      height: 75px;
+      border: 2px solid #e5e5e5;
+      border-radius: 16px;
+      background: #fff;
+      padding: 0 25px;
+      font-family: inherit;
+      font-size: 18px;
+      color: #222;
+      outline: none;
     }
-    .upload-warning {
-      color: #f0c47a;
-      font-size: 12px;
-      line-height: 1.6;
-      margin-top: 12px;
+
+    .field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 22px;
+      padding-right: 48px;
     }
-    .image-preview {
+
+    .field select:disabled {
+      background-color: #f4f4f4;
+      color: #c9c9c9;
+      border-color: #d8d8d8;
+      opacity: 1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23d0d0d0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: #bcbcbc;
+    }
+
+    .field input::placeholder,
+    .field select:invalid {
+      color: #bcbcbc;
+    }
+
+    .balance-field label {
+      margin-bottom: 20px;
+    }
+
+    .balance-field input {
+      height: 80px;
+      font-size: 19px;
+    }
+
+    .upload-field {
+      margin-top: 34px;
+    }
+
+    .upload-field label {
+      margin-bottom: 17px;
+    }
+
+    .upload-button {
+      width: 168px;
+      height: 168px;
+      border-radius: 17px;
+      background: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .upload-button svg {
+      width: 43px;
+      height: 43px;
+      color: #000;
+    }
+
+    .upload-button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: none;
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 11px;
-      margin: 15px auto 0;
     }
-    .primary-action {
+
+    #cardImage {
+      display: none;
+    }
+
+    .bottom-action {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 36px max(28px, env(safe-area-inset-bottom));
+      background: #fff;
+    }
+
+    .sell-button {
       width: 100%;
-      min-height: 54px;
-      margin-top: 23px;
+      height: 109px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(100deg, #20d6b1, #12b99d);
-      color: #06151b;
-      font-size: 15px;
-      font-weight: 800;
+      border-radius: 60px;
+      background: #1d2022;
+      color: #fff;
+      font-family: inherit;
+      font-size: 29px;
+      font-weight: 400;
       cursor: pointer;
     }
-    .primary-action:hover {
-      filter: brightness(1.08);
+
+    .sell-button:active {
+      background: #303438;
     }
-    .result-card {
-      display: none;
-      background: #0b2630;
-      border: 1px solid #246052;
-      border-radius: 13px;
-      padding: 17px;
-      margin-top: 20px;
-    }
-    .result-card h3 {
-      color: #20d6b1;
-      margin-bottom: 10px;
-      font-size: 16px;
-    }
-    .result-card p {
-      color: #c5d2df;
-      line-height: 1.7;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-    .availability-notice {
-      margin-top: 22px;
-      background: #101d30;
-      border: 1px solid #263951;
-      border-left: 4px solid #20d6b1;
-      border-radius: 13px;
-      padding: 18px;
-    }
-    .availability-notice h3 {
-      margin-bottom: 8px;
-      font-size: 15px;
-    }
-    .availability-notice p {
-      color: #aebed0;
-      font-size: 13px;
-      line-height: 1.7;
-    }
-    footer {
-      margin-top: 35px;
-      padding: 24px 10px;
-      text-align: center;
-      border-top: 1px solid #263951;
-    }
-    footer h2 {
-      margin-bottom: 12px;
-    }
-    footer p {
-      margin-bottom: 12px;
-      line-height: 2;
-    }
-    footer a {
-      color: #20d6b1;
-      text-decoration: none;
-      margin: 0 5px;
-      font-size: 13px;
-    }
-    footer small {
-      color: #71839a;
-    }
+
     @media (max-width: 600px) {
-      .sell-form-card {
-        padding: 19px 15px;
+      .top-bar {
+        height: 92px;
       }
-      .two-column {
-        grid-template-columns: 1fr 1fr;
+
+      .back-button {
+        left: 35px;
+      }
+
+      .top-bar h1 {
+        font-size: 27px;
+      }
+
+      .settlement {
+        padding: 45px 36px 39px;
+      }
+
+      .form-area {
+        padding: 36px 36px 20px;
+      }
+
+      .field-row {
+        gap: 16px;
+      }
+
+      .field label {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+
+      .field select,
+      .field input {
+        height: 75px;
+        padding-left: 25px;
+        font-size: 18px;
+      }
+
+      .bottom-action {
+        padding-left: 36px;
+        padding-right: 36px;
+      }
+
+      .sell-button {
+        height: 109px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .settlement,
+      .form-area {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .field-row {
         gap: 10px;
       }
-      .field input,
+
       .field select {
-        padding: 12px 10px;
-        font-size: 13px;
+        padding-left: 12px;
+        font-size: 15px;
       }
-    }
-    @media (max-width: 360px) {
-      .two-column {
-        grid-template-columns: 1fr;
+
+      .field input {
+        padding-left: 16px;
+        font-size: 16px;
+      }
+
+      .bottom-action {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .upload-button {
+        width: 150px;
+        height: 150px;
       }
     }
   </style>
 </head>
+
 <body>
+<div class="page">
 
-<header class="header">
-  <a href="dashboard.html" class="back-button"
-     aria-label="Back to Dashboard">←</a>
-  <div class="plain-logo" aria-label="Cardonior">
-    Cardonior<span>.</span>
-  </div>
-</header>
+  <header class="top-bar">
+    <a href="dashboard.html" class="back-button"
+       aria-label="Back to Dashboard">
+      <svg viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6"/>
+      </svg>
+    </a>
 
-<main class="sell-page">
+    <h1>Sell Card</h1>
+  </header>
 
-  <section class="sell-heading">
-    <p class="tag">CARDONIOR MARKETPLACE</p>
-    <h1>Sell Your Gift Card</h1>
-    <p>
-      Enter your gift card information below to prepare your
-      selling details. Cardonior's selling service is not
-      available yet.
-    </p>
+  <section class="settlement">
+    <div class="settlement-label">Settlement Amount</div>
+    <div class="settlement-amount">₦ 0</div>
   </section>
 
-  <section class="sell-form-card">
-    <h2 class="form-title">Gift Card Details</h2>
-    <p class="form-description">
-      Provide the basic details of your gift card. Never enter
-      a gift card code, PIN or password.
-    </p>
-
+  <main class="form-area">
     <form id="sellForm">
 
-      <div class="field amount-field">
-        <label for="amount">Card Amount</label>
-        <input
-          type="number"
-          id="amount"
-          min="0.01"
-          step="0.01"
-          placeholder="Enter card amount"
-          required
-        >
-      </div>
-
-      <div class="two-column">
+      <div class="field-row">
         <div class="field">
-          <label for="brand">Gift Card Category</label>
-          <select id="brand" required>
-            <option value="">Select category</option>
-            <option>Amazon</option>
-            <option>Apple</option>
-            <option>Google Play</option>
-            <option>Steam</option>
-            <option>PlayStation</option>
-            <option>Xbox</option>
-            <option>Sephora</option>
-            <option>Walmart</option>
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="" selected disabled>Category</option>
+            <option value="Amazon">Amazon</option>
+            <option value="Apple">Apple</option>
+            <option value="Google Play">Google Play</option>
+            <option value="Steam">Steam</option>
+            <option value="PlayStation">PlayStation</option>
+            <option value="Xbox">Xbox</option>
+            <option value="Sephora">Sephora</option>
+            <option value="Walmart">Walmart</option>
           </select>
         </div>
 
         <div class="field">
           <label for="country">Country</label>
-          <select id="country" required>
-            <option value="">Select country</option>
+          <select id="country" required disabled>
+            <option value="" selected disabled>Country</option>
             <option>United States</option>
             <option>United Kingdom</option>
             <option>Canada</option>
@@ -349,129 +360,69 @@
         </div>
       </div>
 
-      <div class="two-column">
-        <div class="field">
-          <label for="currency">Card Currency</label>
-          <select id="currency" required>
-            <option value="">Select currency</option>
-            <option value="USD">USD - US Dollar</option>
-            <option value="GBP">GBP - British Pound</option>
-            <option value="CAD">CAD - Canadian Dollar</option>
-            <option value="AUD">AUD - Australian Dollar</option>
-            <option value="EUR">EUR - Euro</option>
-            <option value="SGD">SGD - Singapore Dollar</option>
-            <option value="JPY">JPY - Japanese Yen</option>
-            <option value="TWD">TWD - Taiwan Dollar</option>
-            <option value="BRL">BRL - Brazilian Real</option>
-            <option value="MXN">MXN - Mexican Peso</option>
-            <option value="PHP">PHP - Philippine Peso</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="balance">Card Balance</label>
-          <input
-            type="number"
-            id="balance"
-            min="0"
-            step="0.01"
-            placeholder="Enter balance"
-            required
-          >
-          <span class="field-hint">
-            Enter the remaining balance.
-          </span>
-        </div>
+      <div class="field balance-field">
+        <label for="balance">Balance</label>
+        <input
+          type="number"
+          id="balance"
+          placeholder="Please enter the card balance"
+          min="0.01"
+          step="0.01"
+          required
+        >
       </div>
 
-      <div class="field">
-        <label for="cardImage">Card Image</label>
+      <div class="field upload-field">
+        <label>Upload card image</label>
 
-        <div class="upload-area">
-          <div class="upload-icon">▧</div>
-          <h3>Select Card Image</h3>
-          <p>
-            Choose an image of your gift card for a local preview.
-          </p>
+        <label for="cardImage" class="upload-button">
+          <svg id="cameraIcon" viewBox="0 0 24 24"
+               fill="currentColor" aria-hidden="true">
+            <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+          </svg>
 
-          <input
-            type="file"
-            id="cardImage"
-            accept="image/jpeg,image/png,image/webp"
-          >
+          <img id="imagePreview" alt="Selected card image">
+        </label>
 
-          <img
-            id="imagePreview"
-            class="image-preview"
-            alt="Selected gift card image preview"
-          >
-
-          <div class="upload-warning">
-            Do not select images showing gift card codes,
-            PINs, barcodes or other redeemable information.
-            Images are previewed only and are not uploaded.
-          </div>
-        </div>
+        <input
+          type="file"
+          id="cardImage"
+          accept="image/jpeg,image/png,image/webp"
+        >
       </div>
-
-      <button type="submit" class="primary-action">
-        Review Selling Details
-      </button>
 
     </form>
+  </main>
 
-    <div class="result-card" id="resultCard" aria-live="polite">
-      <h3>Details Reviewed</h3>
-      <p id="result"></p>
-    </div>
-  </section>
+  <div class="bottom-action">
+    <button type="button" class="sell-button" id="sellButton">
+      Sell
+    </button>
+  </div>
 
-  <section class="availability-notice">
-    <h3>Sell Gift Cards — Not Available Yet</h3>
-    <p>
-      Cardonior's gift card selling service is currently in
-      development. Verified selling rates, card verification,
-      submissions and payouts are not available yet.
-      This page does not process gift card sales.
-    </p>
-  </section>
-
-  <footer>
-    <h2>Cardonior.</h2>
-    <p>
-      <a href="rates.html">Rates</a> |
-      <a href="countries.html">Countries</a> |
-      <a href="help.html">Help</a> |
-      <a href="about.html">About</a>
-    </p>
-    <small>Powered by Twenty Two Labs</small>
-  </footer>
-
-</main>
+</div>
 
 <script>
-  const sellForm = document.getElementById("sellForm");
-  const resultCard = document.getElementById("resultCard");
-  const result = document.getElementById("result");
+  const category = document.getElementById("category");
+  const country = document.getElementById("country");
+  const balance = document.getElementById("balance");
   const cardImage = document.getElementById("cardImage");
   const imagePreview = document.getElementById("imagePreview");
+  const cameraIcon = document.getElementById("cameraIcon");
+  const sellButton = document.getElementById("sellButton");
 
-  let previewUrl = null;
+  category.addEventListener("change", function() {
+    country.disabled = !category.value;
+    country.value = "";
+  });
 
   cardImage.addEventListener("change", function() {
     const file = cardImage.files[0];
 
-    if (previewUrl) {
-      URL.revokeObjectURL(previewUrl);
-      previewUrl = null;
-    }
-
-    imagePreview.style.display = "none";
-    imagePreview.removeAttribute("src");
-
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      alert("Please select a JPG, PNG or WEBP image.");
       cardImage.value = "";
       return;
     }
@@ -482,52 +433,39 @@
       return;
     }
 
-    previewUrl = URL.createObjectURL(file);
-    imagePreview.src = previewUrl;
-    imagePreview.style.display = "block";
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      imagePreview.src = event.target.result;
+      imagePreview.style.display = "block";
+      cameraIcon.style.display = "none";
+    };
+
+    reader.readAsDataURL(file);
   });
 
-  sellForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+  sellButton.addEventListener("click", function() {
+    const form = document.getElementById("sellForm");
 
-    const amount = Number(document.getElementById("amount").value);
-    const brand = document.getElementById("brand").value;
-    const country = document.getElementById("country").value;
-    const currency = document.getElementById("currency").value;
-    const balance = Number(document.getElementById("balance").value);
+    if (!form.reportValidity()) return;
 
-    if (
-      !brand ||
-      !country ||
-      !currency ||
-      !Number.isFinite(amount) ||
-      !Number.isFinite(balance) ||
-      amount <= 0 ||
-      balance < 0 ||
-      balance > amount
-    ) {
-      resultCard.style.display = "block";
-      result.textContent =
-        "Please check your information. The balance must be between zero and the card amount.";
+    if (Number(balance.value) <= 0) {
+      balance.setCustomValidity("Enter a valid card balance.");
+      balance.reportValidity();
+      balance.setCustomValidity("");
       return;
     }
 
-    resultCard.style.display = "block";
-    result.textContent =
-      brand + " gift card | " +
-      country + " | Card amount: " +
-      amount.toFixed(2) + " " + currency +
-      " | Remaining balance: " +
-      balance.toFixed(2) + " " + currency +
-      ". Verified selling rates and actual selling are not available yet.";
+    // The selling submission and settlement calculation
+    // will be connected when the backend is added.
   });
 
   // Firebase authentication check.
-  // Uses the same Firebase project configuration as Dashboard.
+  // Uses the same project configuration as Dashboard.
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")
     .then(({ initializeApp, getApps }) => {
       return import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-        .then(({ getAuth, onAuthStateChanged, reload, signOut }) => {
+        .then(({ getAuth, onAuthStateChanged, signOut }) => {
 
           const firebaseConfig = {
             apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
@@ -546,24 +484,21 @@
           const auth = getAuth(app);
 
           onAuthStateChanged(auth, async (user) => {
-
             if (!user) {
               window.location.replace("login.html");
               return;
             }
 
             try {
-              await reload(user);
+              await user.reload();
 
               if (!auth.currentUser || !auth.currentUser.emailVerified) {
                 await signOut(auth);
                 window.location.replace("login.html");
               }
-
             } catch (error) {
-              console.error("Authentication check failed:", error);
+              console.error("Authentication refresh failed:", error);
             }
-
           });
         });
     })
