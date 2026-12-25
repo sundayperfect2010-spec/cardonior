@@ -436,7 +436,6 @@
     <nav class="cardonior-nav-panel" id="cardoniorNavPanel"
       hidden aria-label="Cardonior navigation links">
       <p class="cardonior-nav-heading">Cardonior Navigation</p>
-
       <a href="dashboard.html">Home</a>
       <a href="rates.html">Rates</a>
       <a href="countries.html">Countries</a>
@@ -730,7 +729,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEqMKKDkf0Rja6A",
+    apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
     authDomain: "cardonior-a7552.firebaseapp.com",
     projectId: "cardonior-a7552",
     storageBucket: "cardonior-a7552.firebasestorage.app",
@@ -800,7 +799,6 @@
     }
 
     try {
-      // Limit the account refresh check so the screen cannot spin forever.
       await Promise.race([
         user.reload(),
         new Promise((_, reject) => {
@@ -861,7 +859,6 @@
     }
   }
 
-  // Start a timer in case Firebase does not finish its initial check.
   startAuthTimeout();
 
   onAuthStateChanged(auth, user => {
@@ -885,7 +882,6 @@
     }
   });
 
-  // LOGOUT CONFIRMATION
   function openLogoutModal() {
     logoutModal.hidden = false;
     logoutModalError.hidden = true;
