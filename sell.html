@@ -286,14 +286,6 @@
       display: none;
     }
 
-    .image-note {
-      margin-top: 9px;
-      color: #8295aa;
-      font-size: 12px;
-      line-height: 1.5;
-      max-width: 320px;
-    }
-
     .bottom-action {
       position: fixed;
       bottom: 0;
@@ -526,11 +518,6 @@
             id="cardImage"
             accept="image/jpeg,image/png,image/webp"
           >
-
-          <p class="image-note">
-            Select an image of your gift card. Do not include
-            redeemable codes or PINs in the image.
-          </p>
         </section>
 
       </div>
@@ -559,7 +546,6 @@
   const cameraIcon = document.getElementById("cameraIcon");
   const sellButton = document.getElementById("sellButton");
 
-  // Show the additional selling options after category selection.
   category.addEventListener("change", function() {
     const selected = Boolean(category.value);
 
@@ -571,7 +557,6 @@
     }
   });
 
-  // Preview the selected card image locally.
   cardImage.addEventListener("change", function() {
     const file = cardImage.files[0];
 
@@ -600,9 +585,6 @@
     reader.readAsDataURL(file);
   });
 
-  // Validate the visible form fields.
-  // Sale submission and settlement calculation will be
-  // connected when the backend is added.
   sellButton.addEventListener("click", function() {
     const form = document.getElementById("sellForm");
 
@@ -626,14 +608,13 @@
   });
 
   // Firebase authentication check.
-  // Uses the same Firebase project as Dashboard.
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")
     .then(({ initializeApp, getApps }) => {
       return import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
         .then(({ getAuth, onAuthStateChanged, signOut }) => {
 
           const firebaseConfig = {
-            apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6A",
+            apiKey: "AIzaSyAJrJT7Wu98X5zXHdsKFEQmKDKhf0Rja6",
             authDomain: "cardonior-a7552.firebaseapp.com",
             projectId: "cardonior-a7552",
             storageBucket: "cardonior-a7552.firebasestorage.app",
