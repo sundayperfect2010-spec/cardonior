@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#08111f">
   <title>Sell Card | Cardonior</title>
 
   <style>
@@ -15,169 +15,264 @@
 
     body {
       min-height: 100vh;
-      background: #fff;
-      color: #303030;
+      background: #08111f;
+      color: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
         Roboto, Arial, sans-serif;
     }
 
     .page {
-      width: 100%;
+      max-width: 850px;
       min-height: 100vh;
-      padding-bottom: 145px;
+      margin: 0 auto;
+      padding-bottom: 125px;
     }
 
     .top-bar {
-      height: 92px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: 0 22px;
+      border-bottom: 1px solid #1e3045;
     }
 
     .back-button {
       position: absolute;
-      left: 36px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
+      left: 22px;
+      width: 42px;
       height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #202124;
+      color: #20d6b1;
       text-decoration: none;
+      border: 1px solid #30445e;
+      border-radius: 12px;
     }
 
     .back-button svg {
-      width: 27px;
-      height: 27px;
+      width: 23px;
+      height: 23px;
     }
 
     .top-bar h1 {
-      font-size: 27px;
+      font-size: 21px;
       font-weight: 750;
-      color: #080808;
+      color: #fff;
     }
 
     .settlement {
-      padding: 45px 36px 39px;
-      border-bottom: 1px solid #ededed;
+      padding: 28px 22px 25px;
+      border-bottom: 1px solid #1e3045;
     }
 
     .settlement-label {
-      font-size: 20px;
-      color: #3c3c3c;
-      margin-bottom: 3px;
+      color: #aebed0;
+      font-size: 16px;
+      margin-bottom: 4px;
     }
 
     .settlement-amount {
-      font-size: 49px;
+      color: #20d6b1;
+      font-size: 42px;
       line-height: 1.2;
-      font-weight: 750;
-      color: #333;
+      font-weight: 800;
     }
 
     .form-area {
-      padding: 36px 36px 20px;
+      padding: 26px 22px 30px;
+    }
+
+    .field {
+      min-width: 0;
+      margin-bottom: 25px;
     }
 
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 15px;
     }
 
-    .field {
-      margin-bottom: 35px;
-      min-width: 0;
-    }
-
-    .field label {
+    .field label,
+    .section-label {
       display: block;
-      font-size: 20px;
+      color: #f1f5f9;
+      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 20px;
-      color: #383838;
+      margin-bottom: 11px;
     }
 
     .field select,
-    .field input {
+    .field input[type="number"],
+    .field input[type="text"] {
       width: 100%;
-      height: 75px;
-      border: 2px solid #e5e5e5;
-      border-radius: 16px;
-      background: #fff;
-      padding: 0 25px;
+      height: 57px;
+      padding: 0 15px;
+      border: 1px solid #30445e;
+      border-radius: 12px;
+      background: #101d30;
+      color: #fff;
       font-family: inherit;
-      font-size: 18px;
-      color: #222;
+      font-size: 15px;
       outline: none;
     }
 
     .field select {
       appearance: none;
       -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      padding-right: 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%2320d6b1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 20px center;
-      background-size: 22px;
-      padding-right: 48px;
-    }
-
-    .field select:disabled {
-      background-color: #f4f4f4;
-      color: #c9c9c9;
-      border-color: #d8d8d8;
-      opacity: 1;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23d0d0d0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-position: right 13px center;
+      background-size: 20px;
     }
 
     .field select:focus,
     .field input:focus {
-      border-color: #bcbcbc;
+      border-color: #20d6b1;
+      box-shadow: 0 0 0 2px rgba(32, 214, 177, 0.1);
     }
 
-    .field input::placeholder,
-    .field select:invalid {
-      color: #bcbcbc;
+    .field input::placeholder {
+      color: #8295aa;
     }
 
-    .balance-field label {
-      margin-bottom: 20px;
+    .field select option {
+      background: #101d30;
+      color: #fff;
+    }
+
+    .balance-field {
+      margin-bottom: 26px;
     }
 
     .balance-field input {
-      height: 80px;
-      font-size: 19px;
+      height: 62px !important;
+      font-size: 16px !important;
     }
 
-    .upload-field {
-      margin-top: 34px;
+    .extra-options {
+      display: none;
+      animation: appear 0.25s ease;
     }
 
-    .upload-field label {
-      margin-bottom: 17px;
+    .extra-options.visible {
+      display: block;
     }
 
-    .upload-button {
-      width: 168px;
-      height: 168px;
-      border-radius: 17px;
-      background: #f1f1f1;
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .option-section {
+      margin-bottom: 25px;
+    }
+
+    .option-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 750;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .choice-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice-button {
+      min-width: 125px;
+      min-height: 53px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      border: 1px solid #30445e;
+      border-radius: 12px;
+      background: #101d30;
+      color: #c4d1df;
+      font-size: 15px;
+      font-weight: 650;
       cursor: pointer;
-      position: relative;
+      transition: 0.2s ease;
+    }
+
+    .choice-input:checked + .choice-button {
+      color: #06151b;
+      background: #20d6b1;
+      border-color: #20d6b1;
+    }
+
+    .choice-input:focus-visible + .choice-button {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .code-field {
+      margin-top: 23px;
+    }
+
+    .code-field input {
+      height: 60px !important;
+    }
+
+    .optional {
+      color: #8295aa;
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 5px;
+    }
+
+    .upload-section {
+      margin-top: 27px;
+    }
+
+    .upload-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 750;
+      margin-bottom: 13px;
+    }
+
+    .upload-button {
+      width: 145px;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #101d30;
+      border: 1px dashed #456077;
+      border-radius: 15px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .upload-button:hover {
+      border-color: #20d6b1;
     }
 
     .upload-button svg {
-      width: 43px;
-      height: 43px;
-      color: #000;
+      width: 38px;
+      height: 38px;
+      color: #20d6b1;
     }
 
     .upload-button img {
@@ -191,84 +286,57 @@
       display: none;
     }
 
+    .image-note {
+      margin-top: 9px;
+      color: #8295aa;
+      font-size: 12px;
+      line-height: 1.5;
+      max-width: 320px;
+    }
+
     .bottom-action {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 20px 36px max(28px, env(safe-area-inset-bottom));
-      background: #fff;
+      padding: 15px 22px max(20px, env(safe-area-inset-bottom));
+      background: rgba(8, 17, 31, 0.97);
+      border-top: 1px solid #1e3045;
+      z-index: 10;
+    }
+
+    .bottom-inner {
+      max-width: 806px;
+      margin: 0 auto;
     }
 
     .sell-button {
       width: 100%;
-      height: 109px;
+      height: 59px;
       border: none;
-      border-radius: 60px;
-      background: #1d2022;
-      color: #fff;
+      border-radius: 14px;
+      background: linear-gradient(100deg, #20d6b1, #12b99d);
+      color: #06151b;
       font-family: inherit;
-      font-size: 29px;
-      font-weight: 400;
+      font-size: 17px;
+      font-weight: 800;
       cursor: pointer;
+      transition: filter 0.2s;
     }
 
     .sell-button:active {
-      background: #303438;
-    }
-
-    @media (max-width: 600px) {
-      .top-bar {
-        height: 92px;
-      }
-
-      .back-button {
-        left: 35px;
-      }
-
-      .top-bar h1 {
-        font-size: 27px;
-      }
-
-      .settlement {
-        padding: 45px 36px 39px;
-      }
-
-      .form-area {
-        padding: 36px 36px 20px;
-      }
-
-      .field-row {
-        gap: 16px;
-      }
-
-      .field label {
-        font-size: 20px;
-        margin-bottom: 20px;
-      }
-
-      .field select,
-      .field input {
-        height: 75px;
-        padding-left: 25px;
-        font-size: 18px;
-      }
-
-      .bottom-action {
-        padding-left: 36px;
-        padding-right: 36px;
-      }
-
-      .sell-button {
-        height: 109px;
-      }
+      filter: brightness(0.9);
     }
 
     @media (max-width: 380px) {
-      .settlement,
       .form-area {
-        padding-left: 22px;
-        padding-right: 22px;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .settlement {
+        padding-left: 16px;
+        padding-right: 16px;
       }
 
       .field-row {
@@ -276,29 +344,25 @@
       }
 
       .field select {
-        padding-left: 12px;
-        font-size: 15px;
+        padding-left: 10px;
+        font-size: 13px;
       }
 
-      .field input {
-        padding-left: 16px;
-        font-size: 16px;
+      .choice-button {
+        min-width: 110px;
+        padding: 0 17px;
       }
 
       .bottom-action {
-        padding-left: 22px;
-        padding-right: 22px;
-      }
-
-      .upload-button {
-        width: 150px;
-        height: 150px;
+        padding-left: 16px;
+        padding-right: 16px;
       }
     }
   </style>
 </head>
 
 <body>
+
 <div class="page">
 
   <header class="top-bar">
@@ -320,15 +384,17 @@
   </section>
 
   <main class="form-area">
+
     <form id="sellForm">
 
       <div class="field-row">
+
         <div class="field">
           <label for="category">Category</label>
           <select id="category" required>
             <option value="" selected disabled>Category</option>
             <option value="Amazon">Amazon</option>
-            <option value="Apple">Apple</option>
+            <option value="Apple (iTunes)">Apple (iTunes)</option>
             <option value="Google Play">Google Play</option>
             <option value="Steam">Steam</option>
             <option value="PlayStation">PlayStation</option>
@@ -358,6 +424,7 @@
             <option>Philippines</option>
           </select>
         </div>
+
       </div>
 
       <div class="field balance-field">
@@ -372,32 +439,112 @@
         >
       </div>
 
-      <div class="field upload-field">
-        <label>Upload card image</label>
+      <div class="extra-options" id="extraOptions">
 
-        <label for="cardImage" class="upload-button">
-          <svg id="cameraIcon" viewBox="0 0 24 24"
-               fill="currentColor" aria-hidden="true">
-            <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-          </svg>
+        <section class="option-section">
+          <span class="option-title">Type</span>
 
-          <img id="imagePreview" alt="Selected card image">
-        </label>
+          <div class="choice-row">
 
-        <input
-          type="file"
-          id="cardImage"
-          accept="image/jpeg,image/png,image/webp"
-        >
+            <div>
+              <input
+                class="choice-input"
+                type="radio"
+                name="cardType"
+                id="physical"
+                value="Physical"
+              >
+              <label class="choice-button" for="physical">
+                Physical
+              </label>
+            </div>
+
+            <div>
+              <input
+                class="choice-input"
+                type="radio"
+                name="cardType"
+                id="codeType"
+                value="Code"
+              >
+              <label class="choice-button" for="codeType">
+                Code
+              </label>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="option-section">
+          <span class="option-title">Speed</span>
+
+          <div class="choice-row">
+            <div>
+              <input
+                class="choice-input"
+                type="radio"
+                name="speed"
+                id="fast"
+                value="Fast"
+                checked
+              >
+              <label class="choice-button" for="fast">
+                Fast
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="field code-field">
+          <label for="cardCode">
+            Code <span class="optional">Optional</span>
+          </label>
+          <input
+            type="text"
+            id="cardCode"
+            placeholder="Please enter the Code optional"
+            autocomplete="off"
+          >
+        </div>
+
+        <section class="upload-section">
+          <label class="upload-title" for="cardImage">
+            Upload card image
+          </label>
+
+          <label for="cardImage" class="upload-button">
+            <svg id="cameraIcon" viewBox="0 0 24 24"
+                 fill="currentColor" aria-hidden="true">
+              <path d="M9 3.5 7.5 5.5H4A2.5 2.5 0 0 0 1.5 8v11A2.5 2.5 0 0 0 4 21.5h16a2.5 2.5 0 0 0 2.5-2.5V8A2.5 2.5 0 0 0 20 5.5h-3.5L15 3.5H9Zm3 4a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+            </svg>
+
+            <img id="imagePreview" alt="Selected card image">
+          </label>
+
+          <input
+            type="file"
+            id="cardImage"
+            accept="image/jpeg,image/png,image/webp"
+          >
+
+          <p class="image-note">
+            Select an image of your gift card. Do not include
+            redeemable codes or PINs in the image.
+          </p>
+        </section>
+
       </div>
 
     </form>
+
   </main>
 
   <div class="bottom-action">
-    <button type="button" class="sell-button" id="sellButton">
-      Sell
-    </button>
+    <div class="bottom-inner">
+      <button type="button" class="sell-button" id="sellButton">
+        Sell
+      </button>
+    </div>
   </div>
 
 </div>
@@ -405,17 +552,26 @@
 <script>
   const category = document.getElementById("category");
   const country = document.getElementById("country");
+  const extraOptions = document.getElementById("extraOptions");
   const balance = document.getElementById("balance");
   const cardImage = document.getElementById("cardImage");
   const imagePreview = document.getElementById("imagePreview");
   const cameraIcon = document.getElementById("cameraIcon");
   const sellButton = document.getElementById("sellButton");
 
+  // Show the additional selling options after category selection.
   category.addEventListener("change", function() {
-    country.disabled = !category.value;
-    country.value = "";
+    const selected = Boolean(category.value);
+
+    country.disabled = !selected;
+    extraOptions.classList.toggle("visible", selected);
+
+    if (!selected) {
+      country.value = "";
+    }
   });
 
+  // Preview the selected card image locally.
   cardImage.addEventListener("change", function() {
     const file = cardImage.files[0];
 
@@ -444,10 +600,17 @@
     reader.readAsDataURL(file);
   });
 
+  // Validate the visible form fields.
+  // Sale submission and settlement calculation will be
+  // connected when the backend is added.
   sellButton.addEventListener("click", function() {
     const form = document.getElementById("sellForm");
 
     if (!form.reportValidity()) return;
+
+    if (!category.value || !country.value) {
+      return;
+    }
 
     if (Number(balance.value) <= 0) {
       balance.setCustomValidity("Enter a valid card balance.");
@@ -456,12 +619,14 @@
       return;
     }
 
-    // The selling submission and settlement calculation
-    // will be connected when the backend is added.
+    if (!document.querySelector('input[name="cardType"]:checked')) {
+      alert("Please select Physical or Code.");
+      return;
+    }
   });
 
   // Firebase authentication check.
-  // Uses the same project configuration as Dashboard.
+  // Uses the same Firebase project as Dashboard.
   import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js")
     .then(({ initializeApp, getApps }) => {
       return import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
